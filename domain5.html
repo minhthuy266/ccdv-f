@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F Domain 5 – Model Selection and Optimization (5.1 · 5.2 · 5.3) – bản nhớ lâu</title>
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+
+.p31{background:linear-gradient(135deg,#1f5a6b,#0f2f3d)}
+.p32{background:linear-gradient(135deg,#6b3a1f,#3d1f0f)}
+.sorter .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card2);border:2px solid #3b4388;border-radius:12px;padding:8px 10px;margin:6px 0}
+.sorter .item .txt{flex:1;min-width:220px}
+.sorter .item button{background:#555ea8;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.sorter .item.ok{border-color:var(--grn);background:#0e3a2c}
+.sorter .item.no{border-color:var(--red);background:#3a1226}
+.sorter .fb{width:100%;font-size:13px;color:var(--yel);display:none}
+.sorter .item.ok .fb,.sorter .item.no .fb{display:block}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin:10px 0}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(2,1fr)}}
+.rung{border-radius:14px;padding:8px;text-align:center;border:3px solid #3b4388;background:var(--card2)}
+.rung .e{font-size:30px;display:block}
+.rung small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+
+.p51{background:linear-gradient(135deg,#1f6b4a,#0f3d2a)}
+.p52{background:linear-gradient(135deg,#23408f,#141d5a)}
+.p53{background:linear-gradient(135deg,#8b1f5a,#4a0f3d)}
+input.num{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px;width:120px;font:inherit}
+.bars .r{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bars .r .l{width:210px;flex:none}
+.bars .r .b{height:22px;border-radius:8px;min-width:4px}
+.bars .r .v{font-weight:800;color:var(--yel)}
+.ladder5{grid-template-columns:repeat(5,1fr)}
+.ladder4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.ladder5,.ladder4{grid-template-columns:repeat(2,1fr)}}
+.sheet h2{font-size:22px}
+@media print{nav,.score,button.btn,.sorter,.quiz{display:none}body{background:#fff}.sheet{border:0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="pa" href="index.html">🏠 Trang chủ</a>
+  <a class="pa" href="#p51">🎓 5.1</a><a href="#a1">🪙 Token</a><a href="#a2">🎒 Context</a><a href="#a3">🎲 Lấy mẫu</a><a href="#a4">🧠 Thinking + effort</a>
+  <a class="pa" href="#p52">📧 5.2</a><a href="#b1">🏷️ Chọn bậc</a><a href="#b2">🇺🇸 Ràng buộc cứng</a><a href="#b3">🔧 Migration</a><a href="#b4">📊 Regression + rollout</a>
+  <a class="pa" href="#p53">🐶 5.3</a><a href="#c1">🧾 Đọc usage</a><a href="#c2">🚩 Breakpoint</a><a href="#c3">🔍 Cache trượt</a><a href="#c4">💰 Tiết kiệm</a><a href="#c5">📦 Batch · effort · budget</a>
+  <a class="pa" href="#tc">🎯 Chọn gì</a><a class="pa" href="#quizSec">🎮 Quiz</a><a class="pa" href="#sheet">📄 Cheat sheet</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🪙🐻‍❄️🎲🏷️💸</div>
+  <h1>DOMAIN 5: GẤU ĐI CHỢ ĐẾM XU, CHỌN XE, CẮT HOÁ ĐƠN</h1>
+  <p><b>CCDV-F · Domain 5 · Model Selection and Optimization · 12% đề (khoảng 7 câu tính điểm)</b><br>
+  🐻‍❄️ <b>Gấu (Claude)</b> không biết đếm từ, chỉ đếm <b>token</b>. Gấu tung xúc xắc ở <b>mỗi token</b>, tự quyết <b>nghĩ bao lâu</b>, ba lô càng đầy thì càng lục nhầm đồ. Bạn phải đoán được Gấu sẽ làm gì, chọn đúng con Gấu (bậc model) với giá rẻ nhất mà vẫn đạt, và tìm ra khoản nào đang ngốn tiền.</p>
+  <div class="grid g3" style="max-width:980px;margin:16px auto 0;text-align:left">
+    <a href="#p51" class="card" style="text-decoration:none;color:inherit;border-color:var(--grn)"><span class="big-em">🎓</span><br><b>5.1 Quỹ Học Bổng Nghệ An</b><br><span class="sg">Token, context window, lấy mẫu, adaptive thinking và effort giải thích hành vi lạ</span></a>
+    <a href="#p52" class="card" style="text-decoration:none;color:inherit;border-color:var(--blu)"><span class="big-em">📧</span><br><b>5.2 Tổng Đài Quy Nhơn</b><br><span class="sg">Chọn bậc model theo ngưỡng, loại ràng buộc cứng, đổi model bằng regression eval</span></a>
+    <a href="#p53" class="card" style="text-decoration:none;color:inherit;border-color:var(--pink)"><span class="big-em">🐶</span><br><b>5.3 Phòng Khám Thú Y</b><br><span class="sg">Đọc usage, đặt cache breakpoint, cache trượt, batch, effort, task budget</span></a>
+  </div>
+  <div class="mnemo" style="max-width:980px;margin:16px auto"><div class="t">Sợi chỉ đỏ của cả Domain 5</div><div class="q">"TO HƠN cho chắc" là BẪY 🎒🦣⏰📏 → ĐỌC SỐ · SỬA ĐÚNG CƠ CHẾ · ĐO LẠI 📊🔧📏<br><span style="font-size:15px;font-weight:600">Context window to hơn, model xịn nhất, cache sống lâu hơn, max_tokens to hơn ở mọi nơi: đều là đáp án sai quen thuộc. Đáp án đúng luôn bắt đầu bằng đọc số (stop_reason, thinking_tokens, usage, bảng eval), sửa đúng cơ chế gây ra chuyện, rồi đo lại.</span></div></div>
+  <p class="sg">👉 Bấm thẻ để lật · 8 trò tương tác (đoán cơ chế, chọn núm, chọn bậc model, đúng/sai khi migration, máy tính hoá đơn, cache mất từ đâu, TTL, chọn cách tối ưu) · Phòng khám, quiz và cheat sheet ở cuối trang.</p>
+</header>
+
+<!-- ############################## 5.1 ############################## -->
+<div class="part p51" id="p51"><span class="em">🎓📝</span><h2>5.1 · QUỸ HỌC BỔNG NGHỆ AN</h2>
+<p>Generation Mechanics and Model Options: đoán trước, giải thích và điều khiển một hành vi lạ</p>
+<p class="sg" style="color:#d6ffe9">Bối cảnh: quỹ khuyến học xét khoảng <b>3.000 hồ sơ</b>/năm (lá đơn tự viết, bảng điểm PDF 2–4 trang, thư giới thiệu của GVCN). Khánh (lập trình viên duy nhất) viết trợ lý chạy <b>Claude Sonnet 5.5</b>: chức năng <b>chấm điểm</b> (4 tiêu chí: hoàn cảnh, học tập, nghị lực, thư giới thiệu → thang 100 + nhận xét) và <b>hỏi đáp</b> cho hội đồng (5 giáo viên về hưu, cô Lan thư ký). <b>Dưới 60 điểm bị loại</b>.</p></div>
+
+<div class="card"><h3>🗺️ 4 cơ chế → 4 kiểu hành vi lạ (đề ít hỏi "token là gì", hay kể hành vi lạ rồi hỏi cách sửa)</h3>
+  <div class="grid g4">
+    <div class="card" style="background:var(--card2);margin:0"><b>🪙 1. Token</b><br><span class="sg">Tokenizer cắt chữ, PDF, ảnh thành token; số token tuỳ model, tuỳ ngôn ngữ</span><br>➡️ <b style="color:var(--red)">Lệch dự tính</b>: độ dài, hoá đơn</div>
+    <div class="card" style="background:var(--card2);margin:0"><b>🎒 2. Context window</b><br><span class="sg">system, rubric, PDF, tool, thinking lượt trước, cả phần đã cache</span><br>➡️ <b style="color:var(--red)">Context rot</b>: chat dài, nhớ lẫn</div>
+    <div class="card" style="background:var(--card2);margin:0"><b>🎲 3. Lấy mẫu</b><br><span class="sg">Claude chọn từng token một theo xác suất</span><br>➡️ <b style="color:var(--red)">Kết quả lệch</b> với cùng một input</div>
+    <div class="card" style="background:var(--card2);margin:0"><b>🧠 4. Thinking + effort</b><br><span class="sg">effort low … max; thinking adaptive; max_tokens chặn cả hai</span><br>➡️ <b style="color:var(--red)">Bị cắt, chậm</b> (hết max_tokens)</div>
+  </div>
+  <div class="mnemo"><div class="t">4 cơ chế · 4 triệu chứng</div><div class="q">"TOKEN lệch TIỀN · BA LÔ lẫn NGƯỜI · XÚC XẮC lệch ĐIỂM · NGHĨ nhiều CỤT CHỮ" 🪙🎒🎲🧠</div></div>
+  <div class="card sorter" id="sortMech" style="margin-bottom:0"><h3>🎮 Hành vi lạ này do cơ chế nào?</h3></div>
+</div>
+
+<section id="a1">
+  <div class="ch"><div class="num">A1</div><h2>Gấu không biết đếm từ 🪙<small>Model đếm theo token, không theo từ</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 3: prompt dặn "nhận xét tối đa 120 từ", cô Lan đếm 50 nhận xét thấy dài từ 90 tới 170 từ. Hoá đơn API cao hơn dự toán khoảng 40%</h3>
+    <div class="vs">
+      <div class="fighter f-bear"><span class="em">🐻‍❄️</span><h3>Gấu viết từng TOKEN</h3><p>Token = đơn vị nhỏ nhất model đọc và viết: <b>một từ, một mẩu từ, một ký tự, hay một byte</b>. Gấu viết từng token một và <b>không đếm từ</b> lúc viết → "tối đa 120 từ" không đáng tin.</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-robot"><span class="em">🧮</span><h3>Khánh dự toán theo KÝ TỰ</h3><p>Quy tắc "<b>1 token ≈ 3,5 ký tự</b>" chỉ đúng với <b>tiếng Anh trên model đời trước</b>. Lá đơn tiếng Việt trên Sonnet 5.5 thì lệch.</p></div>
+    </div>
+    <ul>
+      <li>👕 <b>Từ Claude Opus 4.7 trở đi</b> model dùng <b>tokenizer mới</b>: cùng một đoạn văn ra <b>nhiều hơn khoảng 30% token</b> so với model trước. Số ký tự/token tuỳ model và tuỳ ngôn ngữ.</li>
+      <li>✂️ Giới hạn độ dài bằng <b>số câu hoặc số đoạn</b>. Khánh sửa: "nhận xét gồm <b>đúng ba câu</b>: một câu điểm mạnh nhất, một câu điểm yếu nhất, một câu giải thích tổng điểm".</li>
+      <li>⚖️ Dự toán lại bằng <b>token counting</b> (endpoint đếm token trước khi gửi), đếm <b>200 hồ sơ mẫu</b> bằng <b>chính model sẽ dùng</b>.</li>
+    </ul>
+<pre>dem = client.messages.<span class="hl">count_tokens</span>(
+    <span class="hl">model="claude-sonnet-5-5"</span>,        <span class="c"># đếm theo tokenizer của đúng model này</span>
+    system=prompt_cham,
+    messages=[{"role": "user", "content": [don, bang_diem_pdf, thu_gioi_thieu]}],
+)
+print(dem.<span class="hl">input_tokens</span>)</pre>
+    <div class="grid g4">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📦</span><b>Gửi gì?</b></div><div class="b">Đúng những gì request thật có: system prompt, PDF, ảnh…</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🆓</span><b>Tốn tiền không?</b></div><div class="b"><b>Miễn phí</b>, và có <b>rate limit riêng</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎯</span><b>Chính xác 100%?</b></div><div class="b">Không: là <b>ước lượng</b>, có thể lệch chút ít so với lúc gửi thật.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧬</span><b>Đếm theo gì?</b></div><div class="b">Theo <b>tokenizer của model bạn chỉ định</b> → đếm bằng đúng model sẽ dùng.</div></div></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Gấu đếm XU 🪙 chứ không đếm CHỮ → dặn theo CÂU, cân bằng đúng CÁI CÂN sẽ dùng ⚖️"<br><span style="font-size:15px">Tokenizer mới (Opus 4.7+) = chiếc áo béo thêm 30% 👕: quy tắc 3,5 ký tự của áo cũ không vừa nữa.</span></div></div>
+  </div>
+</section>
+
+<section id="a2">
+  <div class="ch"><div class="num">A2</div><h2>Ba lô 1 triệu chỗ 🎒<small>Context window: mọi thứ trong request đều chiếm chỗ · context rot</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 4: cô Lan mở MỘT cuộc chat từ đầu đợt xét và hỏi mọi hồ sơ trong đó. Tới hồ sơ thứ 90 hỏi về em Đức, trợ lý kể hoàn cảnh gia đình của một em khác hỏi từ tuần trước. Mỗi request lúc đó mang hơn 600.000 input token</h3>
+    <p><b>Context window</b> = toàn bộ văn bản model nhìn thấy khi sinh câu trả lời, <b>kể cả câu trả lời đang viết</b>. Giống <b>bộ nhớ làm việc</b>, khác với dữ liệu huấn luyện.</p>
+    <div class="flow">
+      <div class="node">🧾 System prompt</div><div class="arrow">+</div>
+      <div class="node">🔧 Định nghĩa tool</div><div class="arrow">+</div>
+      <div class="node">💬 Mọi message<small>kể cả kết quả tool, ảnh, PDF</small></div><div class="arrow">+</div>
+      <div class="node n-claude">✍️ Output lượt này<small>gồm cả thinking (nghĩ nháp)</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="trap"><b class="h">🧠 Thinking các lượt trước</b><br>Trên Sonnet 5.5 được <b>giữ lại trong hội thoại</b> và <b>tính như input</b>.</div>
+      <div class="trap"><b class="h">🧊 Phần đã prompt caching</b><br>Chỉ <b>rẻ đi</b>, vẫn <b>chiếm chỗ</b> trong context window như thường.</div>
+    </div>
+    <div class="mnemo"><div class="t">Thứ chiếm ba lô: "SƯ TỬ MẶC ÁO" 🦁👔</div><div class="q">System · Tool · Message · Output (+ thinking)<br><span style="font-size:15px">Áo cache rẻ hơn nhưng vẫn to như cũ · thinking cũ của Sonnet 5.5 bị nhét lại vào ba lô như input.</span></div></div>
+    <ul>
+      <li>📏 Sonnet 5.5 có context window <b>1 triệu token</b> → 600.000 token <b>chưa chạm trần</b>.</li>
+      <li>🧟 Lỗi là <b>context rot</b>: token càng nhiều thì model càng <b>kém chính xác</b> và càng khó nhớ lại đúng chi tiết. <b>Model context window lớn hơn không chữa được</b> → phải <b>chọn lọc</b> thứ đưa vào context.</li>
+    </ul>
+    <table>
+      <tr><th>Khi chạm trần thật</th><th>API làm gì</th></tr>
+      <tr><td>🚪 Riêng <b>input</b> đã vượt context window</td><td>Lỗi <b>400 <code>invalid_request_error</code></b>, thông báo <b>"prompt is too long"</b></td></tr>
+      <tr><td>🚪 Input lọt, nhưng <b>input + max_tokens</b> vượt</td><td>Vẫn <b>nhận request</b>; câu trả lời có thể dừng giữa chừng, <code>stop_reason</code> = <b><code>"model_context_window_exceeded"</code></b></td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ 2 kiểu chạm trần</div><div class="q">"Đồ không lọt cửa → bảo vệ đuổi về (400) 🚫 · Lọt cửa nhưng hết chỗ đứng nói → nói dở thì im (model_context_window_exceeded) 🤐"</div></div>
+    <h3>✅ Khánh sửa</h3>
+    <div class="grid g2">
+      <div class="card n-bad" style="border:3px solid var(--red);background:#3a1226;margin:0"><b>❌ TRƯỚC</b>: một chat cho cả đợt, cứ hỏi là nạp thêm PDF + nhận xét → hồ sơ 90 bị kể nhầm hoàn cảnh em khác.</div>
+      <div class="card" style="border:3px solid var(--grn);background:#0e3a2c;margin:0"><b>✅ SAU: mỗi hồ sơ một chat</b>, chỉ nạp <b>rubric + đúng hồ sơ đó</b>. So hai em → nạp <b>đúng hai hồ sơ</b>. Chat nào vẫn dài → bật <b>compaction</b> (beta: server tự tóm tắt phần hội thoại cũ). Model chỉ thấy thứ cần dùng → trả lời đúng em đang hỏi.</div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Ba lô TO HƠN không chữa bệnh BỪA BỘN 🎒🧹 → DỌN BỚT, không MUA BA LÔ MỚI"</div></div>
+  </div>
+</section>
+
+<section id="a3">
+  <div class="ch"><div class="num">A3</div><h2>Gấu tung xúc xắc 🎲<small>Lấy mẫu (sampling) · non-determinism · temperature đã bị tháo</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 5: phụ huynh xin phúc khảo. Lần đầu 57 điểm (dưới ngưỡng 60), bấm "chấm lại" ra 63. Khánh chấm lại 10 lần: dao động 56 tới 64. Lệch nhiều nhất ở tiêu chí "nghị lực", rubric chỉ ghi "đánh giá nghị lực vượt khó, 0–20 điểm"</h3>
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ Bước 1<small>tính xác suất mọi token có thể đứng tiếp</small></div><div class="arrow">→</div>
+      <div class="node">🎲 Chọn ngẫu nhiên<small>theo các xác suất đó = <b>lấy mẫu</b></small></div><div class="arrow">→</div>
+      <div class="node n-bad">🌪️ Khác ở 1 token<small>càng về sau càng khác</small></div><div class="arrow">→</div>
+      <div class="node n-bad">Non-deterministic<small>cùng input, khác output (mặc định)</small></div>
+    </div>
+    <ul>
+      <li>🌡️ <b>Temperature</b> chỉnh độ ngẫu nhiên; thấp thì bám lựa chọn xác suất cao nhất. Nhưng <b>ngay cả temperature 0 cũng không cho kết quả giống hệt</b> giữa các lần gọi API.</li>
+      <li>🚫 Khánh thêm <code>temperature: 0</code> → <b>lỗi 400</b>. Sonnet 5.5, như <b>mọi model từ Claude Opus 4.7 trở đi</b>, trả 400 khi <code>temperature</code>, <code>top_p</code> hay <code>top_k</code> <b>khác giá trị mặc định</b>.</li>
+      <li>🔒 Từ <b>API version 2026-10-21</b> chặt hơn: <b>chỉ cần gửi một trong ba tham số, ở bất kỳ giá trị nào</b>, là 400. <b>Không có tham số nào thay chỗ</b>.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Núm temperature đã bị THÁO 🔧: Opus 4.7+ vặn lệch mặc định → 400 · API 2026-10-21 CHẠM vào thôi → 400 · không có núm thay"</div></div>
+    <h3>🛠️ Còn lại 2 việc: bớt chỗ model phải đoán + quy trình chịu được dao động</h3>
+    <div class="grid g3">
+      <div class="pick"><b class="h">📏 MỐC</b><br>Rubric có mốc cho <b>từng mức điểm</b>, mỗi mốc kèm <b>một ví dụ</b> (ví dụ cụ thể hiệu quả hơn chỉ dẫn chung). "Nghị lực" chia <b>5 mức</b>, vd "<b>16–20 điểm</b>: vừa đi làm phụ gia đình vừa giữ học lực khá trở lên, có chi tiết cụ thể trong đơn hoặc thư".</div>
+      <div class="pick"><b class="h">🧩 KHUÔN</b><br><b>Structured outputs</b> (buộc output khớp một JSON schema): model trả <b>điểm từng tiêu chí</b>, <b>code tự cộng tổng</b>.</div>
+      <div class="pick"><b class="h">✂️ TÁCH</b><br>Chấm <b>mỗi tiêu chí một bước riêng</b> thay vì dồn cả 4 vào một prompt. Hỏi đáp: trả lời dựa trên <b>một bộ tài liệu cố định</b>.</div>
+      <div class="pick"><b class="h">1️⃣ ĐẦU</b><br><b>Điểm lần chấm đầu là điểm chính thức</b>. "Chấm lại" = <b>hội đồng chấm tay</b>, không gọi model lần nữa. Hồ sơ <b>55–65 điểm</b> (sát ngưỡng 60) luôn có một thành viên đọc lại.</div>
+      <div class="pick"><b class="h">📐 ĐO</b><br>Mỗi lần sửa prompt: chạy <b>30 hồ sơ mẫu × 5 lần</b>, xem điểm lệch bao nhiêu.</div>
+      <div class="card" style="background:#0e3a2c;border-color:var(--grn);margin:0"><b>🎉 Kết quả</b><br>Với rubric mới, 10 lần chấm lại hồ sơ phúc khảo <b>chỉ chênh nhau 2 điểm</b> (trước: 56–64).</div>
+    </div>
+    <div class="mnemo"><div class="t">5 cách giảm dao động: "MẸ KHÉO TÁCH ĐẬU ĐỎ" 🫘</div><div class="q">Mốc (rubric + ví dụ) · Khuôn (JSON schema) · Tách (mỗi tiêu chí một bước) · Đầu (lấy lần đầu, người đọc ca 55–65) · Đo (30 × 5)</div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: cùng một hồ sơ chấm 10 lần ra 56–64, quanh ngưỡng loại 60</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Đặt temperature: 0</b> <span class="sg">(set temperature to 0 for deterministic output)</span><br>Tài liệu cũ hay khuyên, nhưng Sonnet 5.5 trả <b>400</b> với mọi temperature khác mặc định. Kể cả model còn nhận temperature 0, kết quả <b>vẫn không giống hệt</b>.</div>
+      <div class="trap"><b class="h">❌ Chuyển sang snapshot cố định</b> <span class="sg">(pin a fixed model snapshot)</span><br>Chỉ hợp lý nếu lệch do Anthropic cập nhật model. Nhưng <code>claude-sonnet-5-5</code> <b>vốn đã là snapshot cố định</b>; lệch là do <b>lấy mẫu ở mỗi lần gọi</b>.</div>
+      <div class="trap"><b class="h">❌ Gọi lại tới khi hai lần trùng điểm</b> <span class="sg">(retry until two runs agree)</span><br>Hai lần trùng vẫn chỉ là <b>hai mẫu ngẫu nhiên tình cờ giống nhau</b>. Tốn tiền gấp mấy lần, rubric mơ hồ vẫn còn nguyên.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> bớt chỗ model phải tự đoán bằng <b>rubric có mốc, có ví dụ</b> và <b>schema cho điểm từng tiêu chí</b>; rồi thiết kế quy trình chịu dao động: <b>lấy điểm lần đầu</b>, <b>người đọc lại hồ sơ sát ngưỡng</b>, <b>đo độ dao động</b> trên bộ mẫu.</div>
+  </div>
+</section>
+
+<section id="a4">
+  <div class="ch"><div class="num">A4</div><h2>Hộp cơm 2.000 chỗ 🍱<small>Adaptive thinking · max_tokens (trần cứng) · effort (tín hiệu mềm)</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 6: khoảng 4% hồ sơ có nhận xét bị cụt (thiếu luôn điểm tiêu chí cuối). Hỏi đáp trung bình mất 20 giây một câu</h3>
+<pre>{
+  <span class="hl">"stop_reason": "max_tokens"</span>,
+  "usage": {
+    "input_tokens": 9120,
+    "output_tokens": <span class="hl">2000</span>,
+    "output_tokens_details": { <span class="hl">"thinking_tokens": 1850</span> }
+  }
+}</pre>
+    <ul>
+      <li>🍱 <code>max_tokens</code> = <b>2.000</b> (chép từ bản thử nghiệm đầu tiên). Trong 2.000 token output thì <b>1.850 là thinking</b> → câu trả lời chỉ còn chỗ cho 150.</li>
+      <li>🧐 Hồ sơ bị cụt đều có <b>chỗ mâu thuẫn</b>: thư giới thiệu khen học lực giỏi trong khi bảng điểm chỉ trung bình.</li>
+      <li>🧠 Sonnet 5.5 mặc định dùng <b>adaptive thinking</b>: mỗi request, model <b>tự quyết</b> có cần nghĩ không và nghĩ bao nhiêu. Hồ sơ đơn giản có thể <b>không có thinking nào</b>, hồ sơ mâu thuẫn thì nghĩ dài.</li>
+      <li>🔎 Response là <b>danh sách block</b>, mỗi block có field <code>type</code> (thinking hay câu trả lời). Số block thinking đổi theo hồ sơ → <b>lọc block theo type</b>, đừng mặc định block đầu là gì.</li>
+    </ul>
+    <div class="vs">
+      <div class="fighter f-robot"><span class="em">🏠</span><h3>max_tokens = TRẦN CỨNG</h3><p>Trần cho <b>toàn bộ output</b> của request, <b>gồm cả thinking lẫn câu trả lời</b>. Model không bao giờ viết quá. <b>Thinking token tính vào max_tokens</b> và <b>tính tiền như output token</b>, kể cả khi app không hiển thị thinking.</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-bear"><span class="em">🎚️</span><h3>effort = TÍN HIỆU MỀM</h3><p>Cho model biết nên dồn bao nhiêu công sức. Ảnh hưởng <b>mọi token output</b>: chữ, <b>tool call</b>, thinking. Effort thấp → nghĩ ít hơn, gọi ít tool hơn. <b>Không bảo đảm</b> con số token nào, <b>không phải nút chỉnh độ dài</b>. Muốn ngắn hơn → <b>dặn trong prompt</b>.</p></div>
+    </div>
+    <div class="ladder ladder5">
+      <div class="rung" style="border-color:var(--grn)"><span class="e">😴</span><b>low</b><small>Chat, việc cần trả lời nhanh</small></div>
+      <div class="rung" style="border-color:var(--blu)"><span class="e">🙂</span><b>medium</b><small>&nbsp;</small></div>
+      <div class="rung" style="border-color:var(--yel);background:#3a3410"><span class="e">💪</span><b>high</b><small><b>Mặc định trên Sonnet 5.5</b></small></div>
+      <div class="rung" style="border-color:var(--org)"><span class="e">🔥</span><b>xhigh</b><small>&nbsp;</small></div>
+      <div class="rung" style="border-color:var(--red)"><span class="e">🤯</span><b>max</b><small>&nbsp;</small></div>
+    </div>
+    <div class="mnemo"><div class="t">5 mức effort: "LƯỜI · MỀM · HĂNG · XỊN · MAX"</div><div class="q">low · medium · high · xhigh · max — Sonnet 5.5 mặc định HĂNG (high) 💪<br><span style="font-size:15px">max_tokens là TRẦN NHÀ 🏠 (thinking và câu trả lời ở chung một nhà) · effort là LỜI KHUYÊN 🎚️</span></div></div>
+    <h3>✅ Hai chức năng, hai cấu hình</h3>
+<pre><span class="c"># Chấm hồ sơ: cần suy luận (đối chiếu thư với bảng điểm) → giữ effort, nới trần</span>
+cham = client.messages.create(model="claude-sonnet-5-5", <span class="hl">max_tokens=16000</span>,
+    <span class="hl">output_config={"effort": "high"}</span>, system=prompt_cham, messages=ho_so)
+
+<span class="c"># Hỏi đáp: chỉ tra lại nhận xét đã có, cần nhanh → hạ effort</span>
+hoi = client.messages.create(model="claude-sonnet-5-5", max_tokens=2000,
+    <span class="hl">output_config={"effort": "low"}</span>, system=prompt_hoi_dap, messages=cuoc_chat)</pre>
+    <div class="grid g2">
+      <div class="pick"><b class="h">📝 Chấm hồ sơ</b>: effort <b>high</b>, max_tokens <b>2.000 → 16.000</b> → <b>600 hồ sơ sau đó không hồ sơ nào cụt</b>.</div>
+      <div class="pick"><b class="h">💬 Hỏi đáp</b>: effort <b>high → low</b>, giữ max_tokens 2.000 → trả lời còn <b>khoảng 6 giây thay vì 20 giây</b>.</div>
+    </div>
+    <div class="trap"><b class="h">🧊 Giữ MỘT mức effort cho mỗi cuộc chat</b><br>Đổi effort của request giữa một cuộc chat <b>có thể làm mất prompt cache</b> của các lượt trước. Thật cần mỗi lượt một mức → <b>per-message effort</b> (đặt effort riêng cho từng message, <b>beta</b>, <b>không làm mất cache</b>).</div>
+    <div class="mnemo"><div class="t">Gặp stop_reason: "max_tokens" → xem thinking_tokens</div><div class="q">"Việc cần NGHĨ → nới TRẦN 🏠⬆️ · Việc cần NHANH → hạ EFFORT 🎚️⬇️ · Muốn NGẮN → DẶN prompt ✍️"</div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: 4% hồ sơ dừng ở max_tokens (1.850/2.000 là thinking), hỏi đáp 20 giây</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Dặn system prompt "không cần suy nghĩ lâu, trả lời ngay"</b> <span class="sg">(prompt the model to think less)</span><br>Trên Sonnet 5.5, dặn trong system prompt <b>chưa chắc làm thinking giảm</b>. <b>Effort</b> mới là tham số làm ra để điều khiển chuyện này.</div>
+      <div class="trap"><b class="h">❌ <code>thinking: {"type": "disabled"}</code></b> <span class="sg">(disable thinking)</span><br>Sonnet 5.5 trả <b>lỗi 400</b>. Giá trị thấp nhất nhận là <b><code>between_tools</code></b> (không nghĩ trước khi trả lời). Hơn nữa chấm hồ sơ mâu thuẫn cần đúng phần suy nghĩ đó.</div>
+      <div class="trap"><b class="h">❌ Tăng max_tokens cho mọi request</b> <span class="sg">(raise max_tokens everywhere)</span><br>Hết cụt thật, nhưng <b>hỏi đáp vẫn chậm</b>, và quỹ vẫn trả tiền cho thinking mà câu tra cứu không cần.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> đọc <code>stop_reason</code> và <code>thinking_tokens</code>, chỉnh <b>theo từng việc</b>: việc cần suy nghĩ kỹ → giữ effort, tăng max_tokens; việc cần nhanh → hạ effort; giữ một mức effort mỗi cuộc chat.</div>
+  </div>
+  <div class="card sorter" id="sortKnob51"><h3>🎮 Vặn núm nào?</h3></div>
+  <div class="grid g4">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🪙</span><b>Token</b></div><div class="b">Đơn vị nhỏ nhất model đọc và viết: từ, mẩu từ, ký tự hay byte.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎒</span><b>Context window</b></div><div class="b">Mọi văn bản model thấy khi sinh câu trả lời, kể cả câu trả lời đang viết. Bộ nhớ làm việc.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧟</span><b>Context rot</b></div><div class="b">Token càng nhiều, model càng kém chính xác, khó nhớ đúng chi tiết, dù chưa chạm trần.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎲</span><b>Sampling</b></div><div class="b">Chọn ngẫu nhiên token tiếp theo theo xác suất → output không cố định.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧠</span><b>Adaptive thinking</b></div><div class="b">Mặc định trên Sonnet 5.5: model tự quyết có nghĩ không và nghĩ bao nhiêu.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🗜️</span><b>Compaction</b></div><div class="b">Beta: server tự tóm tắt phần hội thoại cũ khi chat vẫn dài.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧩</span><b>Structured outputs</b></div><div class="b">Buộc output khớp đúng một JSON schema.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">💬</span><b>Per-message effort</b></div><div class="b">Beta: effort riêng cho từng message, không làm mất cache.</div></div></div>
+  </div>
+  <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ (5.1):</b>
+    <ul>
+      <li>🪙 Độ dài hay chi phí lệch dự toán → <b>token</b>: giới hạn theo <b>số câu/số đoạn</b>, <b>đếm token bằng đúng model</b> sẽ dùng.</li>
+      <li>🎒 Chat dài trả lời lẫn lộn dù chưa chạm trần → <b>context rot</b>: <b>chọn lọc context</b>; không phải context window lớn hơn hay đổi temperature.</li>
+      <li>🎲 Cùng input khác kết quả → <b>lấy mẫu</b>, không phải lỗi: <b>siết rubric, thêm ví dụ, dùng schema, quy trình chịu dao động</b>.</li>
+      <li>🧠 Bị cắt với <code>stop_reason: "max_tokens"</code> → xem <code>thinking_tokens</code>: cần nghĩ kỹ thì <b>tăng max_tokens</b>, nghĩ thừa thì <b>hạ effort</b>. <b>Dặn prompt hay tắt thinking đều sai</b>.</li>
+    </ul></div>
+</section>
+
+<!-- ############################## 5.2 ############################## -->
+<div class="part p52" id="p52"><span class="em">📧🎧</span><h2>5.2 · TỔNG ĐÀI QUY NHƠN</h2>
+<p>Model Tier Selection and Release Planning: chọn bậc model, rồi đổi model an toàn</p>
+<p class="sg" style="color:#dbe4ff">Bối cảnh: công ty chăm sóc khách hàng thuê ngoài cho một nhà bán lẻ đồ thể thao online ở <b>Mỹ</b>, khoảng <b>40.000 email tiếng Anh/ngày</b>. Pipeline cũ dùng <b>Claude Haiku 4.5</b> phân loại vào <b>12 nhóm</b> (đổi size, hoàn tiền, giao trễ…). Chị Nhi dẫn đội kỹ thuật 4 người; anh Tuấn quản lý vận hành, duyệt chi phí.</p></div>
+
+<div class="card"><h3>🔁 Chọn model HAI lần (đề có cả hai tình huống)</h3>
+  <div class="flow">
+    <div class="node n-bad">1️⃣ Binding constraints<small>loại phương án vi phạm trước</small></div><div class="arrow">→</div>
+    <div class="node">2️⃣ Quality · latency · cost<small>đặt ngưỡng cho cả ba</small></div><div class="arrow">→</div>
+    <div class="node n-ok">3️⃣ Rẻ nhất đạt cả ba<small>thử effort trước khi đổi bậc</small></div><div class="arrow">→</div>
+    <div class="node">4️⃣ Justifying the selection<small>ghi bảng số và lý do</small></div>
+  </div>
+  <div class="flow">
+    <div class="node n-claude">🆕 Có model mới / cũ bị ngừng<small>hành vi đổi giữa các bản</small></div><div class="arrow">→</div>
+    <div class="node">1️⃣ Migration checklist<small>tham số, prefill, tokenizer</small></div><div class="arrow">→</div>
+    <div class="node">2️⃣ Regression evaluation<small>đọc kết quả theo từng nhóm</small></div><div class="arrow">→</div>
+    <div class="node n-ok">3️⃣ Staged rollout<small>tăng dần, có flag quay lại</small></div>
+  </div>
+  <p class="sg">Lần 1: làm tính năng mới (đề cho bảng số, hỏi chọn phương án nào). Lần 2: Anthropic ra model mới hoặc báo ngừng model đang dùng (đề kể lần đổi model bị hỏng, hỏi lẽ ra phải làm gì). Biên bản lần 1 thành <b>mốc so sánh</b> cho lần sau.</p>
+</div>
+
+<section id="b1">
+  <div class="ch"><div class="num">B1</div><h2>"Tốt nhất" chưa phải yêu cầu 🏷️<small>Đặt ngưỡng · các bậc model · rẻ nhất đạt cả ba</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 5: thêm tính năng soạn nháp thư trả lời email khiếu nại (khoảng 4.000 email/ngày, nhân viên đọc, sửa rồi gửi). Anh Tuấn: "cứ dùng model tốt nhất". Chị Nhi chưa chọn vội</h3>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🎯 Chất lượng</b><br><b>≥ 90%</b> nháp đạt rubric của tổ khiếu nại (nêu đúng <b>chính sách hoàn tiền</b> và đúng <b>giọng thư</b>).</div>
+      <div class="pick"><b class="h">⏱️ Độ trễ</b><br><b>95%</b> nháp xong trong <b>30 giây</b> (nhân viên mở tới là nháp đã có).</div>
+      <div class="pick"><b class="h">💵 Chi phí</b><br><b>≤ 3 cent</b> một nháp.</div>
+    </div>
+    <div class="ladder ladder4">
+      <div class="rung" style="border-color:var(--grn)"><span class="e">🌶️</span><b>Haiku 5.5</b><small>Nhanh nhất, rẻ nhất · khối lượng lớn, độ trễ thấp: <b>phân loại, trích xuất, định tuyến</b><br><b>$0,10 in · $0,50 out</b></small></div>
+      <div class="rung" style="border-color:var(--blu)"><span class="e">🐦</span><b>Sonnet 5.5</b><small><b>Cân bằng tốt nhất</b> giữa tốc độ và độ thông minh<br><b>$2 in · $10 out</b></small></div>
+      <div class="rung" style="border-color:var(--pur)"><span class="e">🎻</span><b>Opus 5.5</b><small><b>Agent kéo dài</b>, phân tích và tổng hợp phức tạp · độ trễ trung bình<br><b>$4 in · $20 out</b></small></div>
+      <div class="rung" style="border-color:var(--red)"><span class="e">🧙</span><b>Fable 5.2</b><small><b>Mạnh nhất</b>: suy luận khó, agent chạy <b>hàng giờ</b> · độ trễ trung bình<br><b>$8 in · $40 out</b></small></div>
+    </div>
+    <p class="sg">Giá mỗi triệu token. Opus và Fable chậm hơn Sonnet và Haiku.</p>
+    <div class="mnemo"><div class="t">Bảng giá: "HẠT TIÊU 10 xu · SƠN CA 2 đô · ÔNG OPUS 4 đô · PHÙ THUỶ 8 đô" 🌶️🐦🎻🧙</div><div class="q">Input: 0,1 → 2 → 4 → 8 (từ Sonnet trở lên cứ GẤP ĐÔI) · Output = input × 5</div></div>
+    <ul>
+      <li>🎚️ Model mới có <b>effort</b>: nhiều khi chỉnh effort là đủ, <b>không phải đổi bậc</b> → chị Nhi thử thêm Sonnet <b>effort high</b>.</li>
+      <li>🥇 <b>Golden set</b> = bộ dữ liệu chuẩn để chấm: <b>300 email khiếu nại thật</b>, mỗi email kèm thư mẫu do tổ trưởng viết, có cả email khó (rất dài, kể 3 vấn đề cùng lúc, lời lẽ gay gắt). Chạy bằng <b>đúng prompt sẽ chạy thật</b>, chấm theo rubric.</li>
+      <li>🧮 Mỗi nháp ~<b>6.000 token input + 800 output</b>. Sonnet 5.5: 6.000 × $2 + 800 × $10 trên 1 triệu = <b>2 cent</b>.</li>
+    </ul>
+    <table>
+      <tr><th>Phương án</th><th>Đạt rubric (≥90%)</th><th>95% nháp xong (≤30s)</th><th>Chi phí/nháp (≤3c)</th><th>Kết luận</th></tr>
+      <tr><td>Haiku 5.5, effort medium</td><td>❌ 78%</td><td>✅ 6 giây</td><td>✅ 0,1 cent</td><td>Cách ngưỡng chất lượng quá xa</td></tr>
+      <tr style="background:#0e3a2c"><td><b>Sonnet 5.5, effort medium</b></td><td>✅ 92%</td><td>✅ 14 giây</td><td>✅ 2 cent</td><td>🏆 <b>Rẻ nhất đạt cả ba → CHỌN</b></td></tr>
+      <tr><td>Sonnet 5.5, effort high</td><td>✅ 93%</td><td>✅ 22 giây</td><td>✅ 2,3 cent</td><td>Chỉ hơn 1 điểm %, chậm và đắt hơn</td></tr>
+      <tr><td>Opus 5.5, effort medium</td><td>✅ 94%</td><td>✅ 25 giây</td><td>❌ 4 cent</td><td>Gấp đôi Sonnet, vượt ngân sách</td></tr>
+    </table>
+    <ul>
+      <li>📝 Chị ghi bảng + lý do vào <b>biên bản quyết định</b> để anh Tuấn duyệt, và để lần đổi model sau có mốc mà so.</li>
+      <li>💰 4.000 nháp/ngày: chọn Sonnet thay Opus tiết kiệm khoảng <b>$80 mỗi ngày</b>.</li>
+      <li>🌶️ Pipeline <b>phân loại vẫn ở bậc Haiku</b>: 40.000 email/ngày, đơn giản, khối lượng lớn, cần nhanh.</li>
+    </ul>
+    <div class="mnemo"><div class="t">4 bước chọn: "LỌ NƯỚC RẺ GHÊ" 🫙</div><div class="q">LOẠI ràng buộc cứng · chốt NGƯỠNG (chất lượng, độ trễ, chi phí) · chọn RẺ nhất đạt cả ba (thử effort trước khi đổi bậc) · GHI lý do<br><span style="font-size:15px">Điểm CAO NHẤT không phải tiêu chí. Đề không cho ngưỡng → đáp án là HỎI NGƯỠNG trước.</span></div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: anh Tuấn bảo dùng model tốt nhất. Ngưỡng ≥90% và ≤3 cent. Opus 94%/4c, Sonnet 92%/2c, Haiku 78%/0,1c</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Chọn Opus 5.5 vì điểm cao nhất</b> <span class="sg">(pick the highest-scoring model)</span><br>94% là thật, nhưng ngưỡng là 90% và Sonnet đã đạt. Opus tốn <b>gấp đôi</b>, <b>vượt ngân sách</b>, đổi lấy 2 điểm yêu cầu không đòi.</div>
+      <div class="trap"><b class="h">❌ Chọn Haiku 5.5 rẻ nhất rồi thêm ví dụ vào prompt tới khi đạt</b> <span class="sg">(start with the cheapest model and patch the prompt)</span><br>Bắt đầu từ rẻ rồi nâng bậc khi cần là cách hợp lệ, nhưng 78% còn <b>cách ngưỡng 12 điểm</b>, chưa có bằng chứng sửa prompt kéo lên được, trong khi <b>đã có phương án đạt cả ba</b>.</div>
+      <div class="trap"><b class="h">❌ Dùng một model tầm trung cho mọi việc</b> <span class="sg">(default to a mid-tier model everywhere)</span><br>Có vẻ an toàn, dễ quản lý. Nhưng phân loại 40.000 email/ngày cần nhanh và rẻ, <b>Haiku đã đủ</b>.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> chốt ngưỡng chất lượng, độ trễ, chi phí trước → chạy eval trên <b>dữ liệu thật</b> cho <b>vài bậc và vài mức effort</b> → chọn <b>rẻ nhất đạt cả ba</b> → <b>ghi lại lý do</b>.</div>
+  </div>
+  <div class="card sorter" id="sortTier"><h3>🎮 Việc này hợp bậc model nào?</h3></div>
+</section>
+
+<section id="b2">
+  <div class="ch"><div class="num">B2</div><h2>Hộ chiếu Mỹ 🇺🇸<small>Ràng buộc cứng (binding constraints) · inference_geo</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 7: nhà bán lẻ gia hạn hợp đồng, thêm điều khoản: từ 1/9, dữ liệu khách chỉ được xử lý trên hạ tầng đặt ở Mỹ</h3>
+<pre><span class="c"># Claude API: tham số chọn nơi chạy model</span>
+<span class="hl">inference_geo</span>: <span class="s">"global"</span>   <span class="c"># mặc định: chạy ở bất cứ vùng nào</span>
+<span class="hl">inference_geo</span>: <span class="s">"us"</span>       <span class="c"># buộc chạy ở Mỹ</span>
+<span class="c"># response: </span><span class="hl">usage.inference_geo</span><span class="c"> = request đã THỰC SỰ chạy ở đâu</span></pre>
+    <div class="grid g2">
+      <div class="pick"><b class="h">✅ Staging: soạn nháp trên Sonnet 5.5</b><br>Thêm <code>inference_geo: "us"</code> → chạy bình thường.</div>
+      <div class="trap"><b class="h">❌ Staging: phân loại trên Haiku 4.5</b><br><b>Lỗi 400</b>: inference_geo chỉ có <b>từ thế hệ Claude 4.6 trở đi</b>. <b>Opus 4.5, Sonnet 4.5, Haiku 4.5</b> đều không nhận.</div>
+    </div>
+    <ul>
+      <li>⛔ Ràng buộc cứng <b>không đem ra cân</b> với chất lượng hay giá: phương án vi phạm bị <b>gạch khỏi bảng ngay, trước khi so sánh</b>. Haiku 4.5 vẫn chạy tốt, nhưng từ 1/9 <b>không còn được phép</b> → phân loại phải sang model <b>4.6 trở đi</b> trước ngày đó.</li>
+      <li>📋 Ràng buộc cứng khác hay gặp: <b>nền tảng bắt buộc</b> (vd phải chạy qua <b>Amazon Bedrock</b> vì hợp đồng với AWS), <b>ngưỡng độ trễ cho chat trực tiếp</b>, tính năng model không hỗ trợ.</li>
+      <li>☁️ Chạy qua <b>Bedrock</b> hay <b>Claude Models on Google Cloud</b> (Google quản lý) → <b>inference_geo không có tác dụng</b>; vùng do <b>endpoint</b> hay <b>inference profile</b> (cấu hình chọn vùng) của nền tảng quyết định.</li>
+      <li>💸 Chạy riêng ở Mỹ: <b>mọi loại token × 1,1</b> (model 4.6 trở đi). Soạn nháp: <b>2 cent → 2,2 cent</b>, vẫn dưới 3 cent → ghi số mới vào biên bản.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Hộ chiếu 🇺🇸 chỉ cấp cho đời 4.6 trở lên · phí visa ×1,1 · đi Bedrock/Google thì hộ chiếu vô dụng, hỏi quầy của sân bay (endpoint / inference profile)"<br><span style="font-size:15px">Ràng buộc cứng = cửa soát vé 🚧: không có vé thì không vào bàn cân.</span></div></div>
+  </div>
+</section>
+
+<section id="b3">
+  <div class="ch"><div class="num">B3</div><h2>Ba cú 400 và một cái áo béo 🔧<small>Migration checklist: Haiku 4.5 → Haiku 5.5</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 8: chuyển phân loại sang Haiku 5.5 (cùng bậc, thế hệ mới, có inference_geo). Code cũ đặt temperature: 0 và dùng prefill (kết thúc messages bằng lượt assistant viết sẵn "{" để model viết tiếp thành JSON). Lần đầu trên staging chỉ đổi model ID → gặp ngay 3 lỗi</h3>
+    <table>
+      <tr><th>#</th><th>Triệu chứng</th><th>Nguyên nhân</th><th>Sửa</th></tr>
+      <tr><td>1</td><td>Mọi request <b>lỗi 400</b></td><td>Haiku 5.5 không nhận <code>temperature</code></td><td><b>Bỏ hẳn</b> temperature, cùng <code>top_p</code>, <code>top_k</code> (không gửi giá trị nào)</td></tr>
+      <tr><td>2</td><td>Bỏ temperature xong vẫn <b>lỗi 400</b></td><td>Haiku 5.5 <b>không cho prefill</b></td><td>Chuyển sang <b>structured outputs</b> (buộc response khớp JSON schema)</td></tr>
+      <tr><td>3</td><td><code>content[0].text</code> lỗi ở một số request</td><td>Response có thể <b>mở đầu bằng thinking block</b></td><td>Lấy block có <b><code>type</code> là <code>text</code></b></td></tr>
+      <tr><td>4 ⚠️</td><td>(suýt bỏ qua) dự toán sai</td><td><b>Tokenizer mới</b>: cùng email ra <b>nhiều hơn ~30% token</b></td><td>Tính lại mọi thứ theo token: <b>dự toán chi phí, max_tokens</b></td></tr>
+    </table>
+    <p>📘 Cả 3 lỗi đều có sẵn trong checklist của <b>migration guide</b> (tài liệu Anthropic viết riêng cho mỗi lần chuyển model). Đọc trước thì đã tránh được.</p>
+    <div class="mnemo"><div class="t">Checklist migration: "THÁO · BỎ · LỌC · ĐẾM"</div><div class="q">Tháo NHIỆT 🌡️ (temperature/top_p/top_k) · Bỏ MỒI 🪝 (prefill → structured outputs) · Lọc TYPE 🔎 (block text) · Đếm LẠI 🪙 (tokenizer +30%)</div></div>
+    <h3>🧮 Tính lại tiền input mỗi ngày</h3>
+    <table>
+      <tr><th></th><th>Haiku 4.5</th><th>Haiku 5.5 (vùng Mỹ)</th></tr>
+      <tr><td>Token input/email</td><td>~2.000</td><td>~2.600 (+30%)</td></tr>
+      <tr><td>Token input/ngày (40.000 email)</td><td>80 triệu</td><td>~104 triệu</td></tr>
+      <tr><td>Giá input/triệu</td><td>$1</td><td>$0,10 × 1,1 (vùng Mỹ)</td></tr>
+      <tr><td><b>Tiền input/ngày</b></td><td><b>~$80</b></td><td><b>~$11,4</b></td></tr>
+    </table>
+    <p class="sg">Haiku 5.5 tính giá cao hơn khi prompt <b>dài quá 100.000 token</b>; email ~2.600 token còn xa ngưỡng đó.</p>
+  </div>
+  <div class="card sorter" id="sortMig"><h3>🎮 Khi đổi model: đúng hay sai?</h3></div>
+</section>
+
+<section id="b4">
+  <div class="ch"><div class="num">B4</div><h2>Điểm chung tăng, một ngăn kéo tụt 📊<small>Regression eval theo nhóm · staged rollout · vòng đời model</small></h2></div>
+  <div class="card"><h3>💥 Sửa cho request chạy được mới là nửa việc: model mới vẫn có thể trả kết quả khác mà không báo lỗi gì</h3>
+    <p><b>Regression eval</b> = bộ test chạy lại <b>mỗi lần đổi model hay đổi prompt</b>, để phát hiện chỗ đang đúng bị hỏng. Bộ của đội: <b>1.200 email</b> tổ trưởng đã xếp đúng nhóm, <b>đủ 12 nhóm</b>.</p>
+    <div class="bars">
+      <div class="r"><span class="l">Tính chung · Haiku 4.5</span><span class="b" style="width:calc(96.1% * 0.45);background:var(--blu)"></span><span class="v">96,1%</span></div>
+      <div class="r"><span class="l">Tính chung · Haiku 5.5 (medium)</span><span class="b" style="width:calc(97.4% * 0.45);background:var(--grn)"></span><span class="v">97,4% 📈</span></div>
+      <div class="r"><span class="l">Nhóm "đổi size" · Haiku 4.5</span><span class="b" style="width:calc(94% * 0.45);background:var(--blu)"></span><span class="v">94%</span></div>
+      <div class="r"><span class="l">Nhóm "đổi size" · Haiku 5.5</span><span class="b" style="width:calc(88% * 0.45);background:var(--red)"></span><span class="v">88% 📉 (−6)</span></div>
+      <div class="r"><span class="l">"Đổi size" sau khi sửa prompt</span><span class="b" style="width:calc(96% * 0.45);background:var(--yel)"></span><span class="v">96% ✅</span></div>
+    </div>
+    <ul>
+      <li>🔀 Haiku 5.5 hay xếp nhầm email <b>"đổi size"</b> sang <b>"đổi hàng lỗi"</b>. Chị Nhi thêm vào prompt <b>định nghĩa hai nhóm này kèm bốn ví dụ</b> → chạy lại: "đổi size" lên <b>96%</b>, các nhóm khác <b>không tụt</b>.</li>
+      <li>🎚️ Effort mặc định của Haiku 5.5 trong eval là <b>medium</b>.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Điểm TRUNG BÌNH lớp tăng vẫn có thể giấu một EM TỤT 📉 → mở TỪNG NGĂN KÉO ra xem 🗄️"</div></div>
+    <h3>🚦 Rollout từng phần (staged rollout)</h3>
+    <div class="flow">
+      <div class="node n-ok">Tuần 1<small><b>5%</b> email qua Haiku 5.5</small></div><div class="arrow">→</div>
+      <div class="node">📈 Theo dõi<small>số email nhân viên phải <b>chuyển sang tổ khác</b> (dấu hiệu xếp nhầm)</small></div><div class="arrow">→</div>
+      <div class="node n-ok">Không tăng<small>→ <b>50%</b></small></div><div class="arrow">→</div>
+      <div class="node n-ok"><b>100%</b></div>
+    </div>
+    <div class="trap"><b class="h">🔙 Feature flag (công tắc trong cấu hình)</b> để quay lại Haiku 4.5 suốt thời gian rollout. Nhưng đường lui này chỉ dùng được <b>tới hết tháng 8</b>: từ 1/9 Haiku 4.5 không còn được phép cho nhà bán lẻ này → sửa và đo hết trước production rồi mới tăng dần.</div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"5 → 50 → 100, tay luôn đặt trên CÔNG TẮC quay về 🔙"</div></div>
+  </div>
+  <div class="card"><h3>📜 Quy trình đổi model chung của công ty (dựa trên vòng đời model của Anthropic)</h3>
+    <div class="grid g2">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📸</span><b>Model ID = snapshot cố định</b><small>kể cả ID không có ngày như claude-haiku-5-5</small></div><div class="b">Anthropic <b>không đổi weights</b> của model ID đã phát hành; bản mới luôn có <b>ID mới</b>. Nhưng hạ tầng chạy model (router, bộ lọc an toàn) vẫn có thể đổi → kết quả lệch chút ít; <b>giữ ID chưa chắc kết quả giữ nguyên</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📤</span><b>Model sắp ngừng còn được gọi ở đâu?</b></div><div class="b">Console → trang <b>Usage</b> → bấm <b>Export</b>: file cho biết <b>API key nào còn gọi model nào</b>.</div></div></div>
+    </div>
+    <div class="ladder ladder4">
+      <div class="rung" style="border-color:var(--grn)"><span class="e">💚</span><b>Active</b><small>Đang được hỗ trợ đầy đủ</small></div>
+      <div class="rung" style="border-color:var(--yel)"><span class="e">🥱</span><b>Legacy</b><small>Không còn được cập nhật, có thể bị deprecated sau này</small></div>
+      <div class="rung" style="border-color:var(--org)"><span class="e">⏳</span><b>Deprecated</b><small>Vẫn chạy nhưng <b>đã có ngày ngừng</b></small></div>
+      <div class="rung" style="border-color:var(--red)"><span class="e">🪦</span><b>Retired</b><small>Request gửi tới sẽ <b>lỗi</b></small></div>
+    </div>
+    <div class="mnemo"><div class="t">4 trạng thái: "ANH LÂM ĐI RỒI" 👋</div><div class="q">Active · Legacy · Deprecated · Retired — báo trước ÍT NHẤT 60 NGÀY trước khi ngừng một model công khai 📅</div></div>
+    <ul>
+      <li>🔁 Mỗi lần đổi model hay đổi prompt: <b>chạy lại regression eval</b>, xem <b>theo từng nhóm</b>, không chỉ con số chung.</li>
+      <li>🎚️ <b>Không mang mức effort cũ sang model mới</b>, thử lại vài mức.</li>
+      <li>🚦 Đổi trên production bằng <b>rollout từng phần + feature flag</b>, và <b>bắt đầu sớm</b>, đừng đợi sát ngày model cũ bị ngừng.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: phải chuyển Haiku 4.5 → 5.5 trước 1/9; tỉ lệ đúng chung tăng 96,1% → 97,4%</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Đổi model ID rồi theo dõi lỗi trên production</b> <span class="sg">(switch the model ID and fix failures as they surface)</span><br>Lỗi 400 vì temperature và prefill <b>chặn mọi request ngay</b>. Nhóm "đổi size" tụt 6 điểm chỉ lộ ra <b>khi khách bị chuyển nhầm tổ</b>.</div>
+      <div class="trap"><b class="h">❌ Ở lại Haiku 4.5 cho an toàn</b> <span class="sg">(stay on the older model)</span><br>Haiku 4.5 không nhận inference_geo → từ 1/9 <b>vi phạm hợp đồng</b>. Model cũ nào rồi cũng tới ngày bị ngừng.</div>
+      <div class="trap"><b class="h">❌ Sửa parser nhận mọi kiểu response</b> <span class="sg">(make the parser accept any output format)</span><br>Chỉ chữa chỗ đọc JSON, <b>không chữa chuyện xếp nhầm nhóm</b>.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> làm hết <b>checklist migration</b>, <b>đếm lại token</b>, chạy <b>regression eval</b> và đọc <b>theo từng nhóm</b>, sửa prompt ở nhóm tụt, rồi <b>rollout từng phần với feature flag</b> để quay lại model cũ.</div>
+  </div>
+  <div class="card sorter" id="sortLife"><h3>🎮 Model đang ở trạng thái nào?</h3></div>
+  <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ (5.2):</b> đề cho nhiều model + bảng số → <b>loại ràng buộc cứng trước</b> (vùng xử lý, nền tảng bắt buộc, tính năng model không hỗ trợ) → trong phần còn lại <b>chọn rẻ nhất đạt mọi ngưỡng</b>; điểm cao nhất không phải tiêu chí; <b>thử effort trước khi đổi bậc</b>; đề không cho ngưỡng → <b>hỏi ngưỡng trước</b>. Đề có model mới, model deprecated hay một lần đổi model bị hỏng → <b>regression eval trên dữ liệu thật, đọc theo từng nhóm, rollout từng phần, giữ đường quay lại</b>. Đổi ID rồi chờ lỗi lộ ra trên production, hay ở lại model cũ mãi → <b>sai</b>.</div>
+</section>
+
+<!-- ############################## 5.3 ############################## -->
+<div class="part p53" id="p53"><span class="em">🐶🩺</span><h2>5.3 · PHÒNG KHÁM THÚ Y</h2>
+<p>Cost diagnosis and optimization: tìm dominant cost driver, tối ưu đúng khoản đó, quantify the expected impact</p>
+<p class="sg" style="color:#ffd6ec">Bối cảnh: SaaS cho <b>120 phòng khám thú y</b>. Mỗi phòng khám có trợ lý trả lời tin nhắn chủ thú cưng ("Tiêm phòng dại cho mèo giá bao nhiêu, chiều nay có bác sĩ không?"). Chạy <b>Claude Sonnet 5.5</b> qua Claude API, <b>~60.000 request/ngày</b>, mỗi câu trả lời <b>~300 token</b>. Thêm một <b>job tóm tắt hội thoại mỗi đêm</b>.</p></div>
+
+<div class="card"><h3>🔄 Chẩn đoán chi phí là một VÒNG</h3>
+  <div class="flow">
+    <div class="node">1️⃣ Usage data<small>input_tokens, output_tokens, cache_creation, cache_read · Usage and Cost API cả tháng</small></div><div class="arrow">→</div>
+    <div class="node n-bad">2️⃣ Dominant cost driver<small>khoản lớn nhất: input, ghi cache, đọc cache hay output</small></div><div class="arrow">→</div>
+    <div class="node n-claude">3️⃣ Chọn cách tối ưu theo khoản đó<small>caching + breakpoint · batch · effort, token budget</small></div><div class="arrow">→</div>
+    <div class="node n-ok">4️⃣ Quantify the expected impact<small>ước tính tiết kiệm, sửa xong đo lại</small></div><div class="arrow">↩️</div>
+  </div>
+  <p class="sg">Đo lại vì khoản lớn nhất có thể đã đổi.</p>
+  <div class="flow">
+    <div class="node n-hook">🧾 System prompt + 8 tool<small><b>~9.000 token</b> · chỉ đổi khi deploy</small></div>
+    <div class="node" style="border-color:var(--yel)">💲 Bảng giá + lịch bác sĩ của phòng khám<small><b>~12.000 token</b> · đổi ~4 lần/ngày</small></div>
+    <div class="node n-bad">💬 Lịch sử + câu hỏi mới<small><b>~500 token</b> · đổi mỗi request</small></div>
+  </div>
+</div>
+
+<section id="c1">
+  <div class="ch"><div class="num">C1</div><h2>Mở ví ra xem trước khi cắt 🧾<small>Đọc usage · 4 ngăn ví · Usage and Cost API</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: tháng trước đội bật prompt caching bằng cách gắn cache_control vào khối CUỐI CÙNG của request (tức câu hỏi). Tháng này tiền input còn TĂNG</h3>
+    <p><b>Cache breakpoint</b> = chỗ gắn <code>cache_control</code>: API ghi vào cache mọi thứ <b>từ đầu prompt tới chỗ đó</b> để request sau đọc lại.</p>
+<pre>"usage": {
+  "input_tokens": 0,
+  <span class="hl">"cache_creation_input_tokens": 21500</span>,   <span class="c">← lần nào cũng ghi</span>
+  <span class="hl">"cache_read_input_tokens": 0</span>,          <span class="c">← không đọc lại được gì</span>
+  "output_tokens": 300
+}</pre>
+    <table>
+      <tr><th>Field</th><th>Ứng với phần nào</th><th>Giá Sonnet 5.5 / triệu token</th></tr>
+      <tr><td><code>cache_read_input_tokens</code></td><td>Phần trước breakpoint, <b>đọc lại</b> từ cache</td><td><b>$0,10</b> (= 0,05 × giá input)</td></tr>
+      <tr><td><code>cache_creation_input_tokens</code></td><td>Phần trước breakpoint, lần này <b>ghi mới</b></td><td><b>$2,50</b> nếu sống 5 phút · <b>$4</b> nếu sống 1 giờ</td></tr>
+      <tr><td><code>input_tokens</code></td><td>Phần <b>sau breakpoint cuối</b>, không vào cache</td><td><b>$2</b></td></tr>
+      <tr><td><code>output_tokens</code></td><td>Câu trả lời</td><td><b>$10</b></td></tr>
+    </table>
+    <ul>
+      <li>➕ <b>Cộng ba field đầu = tổng input</b> của request.</li>
+      <li>💸 Ghi cả 21.500 token mà không đọc lại → lần nào cũng trả giá ghi, <b>đắt hơn 25%</b> so với không dùng cache. Vì breakpoint nằm ngay trên <b>câu hỏi</b>, mà câu hỏi đổi ở mỗi request.</li>
+      <li>🎯 <b>Cache trúng</b> chỉ khi phần prompt từ đầu tới breakpoint <b>giống hệt</b> một request trước. Breakpoint trên phần hay đổi → thứ đã ghi không bao giờ dùng lại.</li>
+      <li>📅 Xem cả tháng: <b>Usage and Cost API</b> bằng <b>Admin API key</b> (key quản trị của tổ chức, khác key gọi model). Endpoint <code>/v1/organizations/usage_report/messages</code> trả token <b>theo ngày</b>, gom theo <b>model, workspace hoặc API key</b>; đã cũ nhưng vẫn được hỗ trợ. Tích hợp mới → nên dùng <b>Usage and Cost Analytics API</b>.</li>
+      <li>📊 Trợ lý thú y: <b>input chiếm ~95% chi phí</b> → xử lý input trước; tối ưu output lúc này chỉ chạm vào 5% còn lại.</li>
+    </ul>
+    <div class="mnemo"><div class="t">4 ngăn ví của Sonnet 5.5: "ĐỌC dime · GHI 2,5 (giờ thì 4) · THƯỜNG 2 · NÓI 10"</div><div class="q">📖 đọc cache $0,10 · ✍️ ghi cache $2,50 / $4 · 📥 input $2 · 🗣️ output $10<br><span style="font-size:15px">Ghi 5 phút = 1,25 × input · ghi 1 giờ = 2 × input · đọc = 0,05 × input</span></div></div>
+  </div>
+  <div class="card" id="calc"><h3>🧮 Máy tính hoá đơn (giá Sonnet 5.5)</h3>
+    <div class="ctl">
+      <label>cache_read <input class="num" id="cRead" type="number" value="0"></label>
+      <label>cache_creation <input class="num" id="cWrite" type="number" value="21500"></label>
+      <label>TTL ghi <select id="cTtl"><option value="5m">5 phút ($2,50)</option><option value="1h">1 giờ ($4)</option></select></label>
+      <label>input_tokens <input class="num" id="cIn" type="number" value="0"></label>
+      <label>output_tokens <input class="num" id="cOut" type="number" value="300"></label>
+      <label>Số request/ngày <input class="num" id="cN" type="number" value="60000"></label>
+    </div>
+    <div class="ctl"><button class="btn" id="cBefore">😱 Trước khi sửa</button><button class="btn" id="cAfter">😎 Sau khi sửa (request trúng cache)</button><button class="btn" id="cGo">🧮 Tính</button></div>
+    <div class="result ask" id="cRes"></div>
+    <p class="sg">Bản "sau khi sửa" chưa gồm ~$36/ngày ghi lại cache khi bảng giá đổi hoặc hết hạn (xem C4).</p>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: một breakpoint ngay sau câu hỏi, bảng giá đổi 4 lần/ngày, cache_read_input_tokens luôn bằng 0. Phải giảm chi phí mà KHÔNG làm câu trả lời khác đi</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Kéo dài thời gian sống của cache</b> <span class="sg">(extend the cache lifetime)</span><br>Mỗi lần ghi đều chứa câu hỏi riêng của request đó → <b>không request nào đọc lại được</b>, giữ lâu hơn cũng vậy.</div>
+      <div class="trap"><b class="h">❌ Chuyển sang model nhỏ hơn</b> <span class="sg">(switch to a smaller model tier)</span><br>Giá/token giảm thật, nhưng <b>chất lượng và cách trả lời đổi theo</b>, trái yêu cầu.</div>
+      <div class="trap"><b class="h">❌ Rút ngắn system prompt và mô tả tool</b> <span class="sg">(shorten the system prompt)</span><br>Tiết kiệm chút ít; phần lớn tiền vẫn mất vì cache không trúng, và cắt chỉ dẫn có thể <b>làm Claude trả lời khác</b>.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> đặt breakpoint <b>theo tần suất thay đổi</b>: một breakpoint <b>sau system prompt và tool</b>, một breakpoint <b>sau bảng giá và lịch bác sĩ</b> của từng phòng khám.</div>
+  </div>
+</section>
+
+<section id="c2">
+  <div class="ch"><div class="num">C2</div><h2>Cắm cờ ở cuối phần không đổi 🚩<small>Prefix · entry · 3 quy tắc · single / layered / rolling</small></h2></div>
+  <div class="card">
+    <div class="flow">
+      <div class="node n-hook">🔧 tools</div><div class="arrow">→</div>
+      <div class="node n-hook">🧾 system</div><div class="arrow">→</div>
+      <div class="node n-hook">💬 messages</div>
+    </div>
+    <div class="mnemo"><div class="t">Thứ tự ghép prefix (luôn cố định): "TÔI SỢ MẸ" 😱 <span class="tag">🔁 Đã gặp ở Domain 2</span></div><div class="q">Tools → System → Messages</div></div>
+    <ul>
+      <li>🗃️ Mỗi breakpoint tạo <b>đúng một entry</b> (bản lưu) trong cache. <b>Khoá của entry = hash</b> của mọi thứ từ đầu prompt tới khối có <code>cache_control</code> → đổi <b>một khối bất kỳ ở trước hoặc tại breakpoint</b> là ra khoá khác.</li>
+    </ul>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🚩 Quy tắc 1: chỗ đặt</b> <span class="sg">(checkpoint placement)</span><br>Khối <b>cuối cùng còn giống hệt</b> giữa các request muốn dùng chung cache. <b>Đừng đặt trên khối thay đổi</b>.</div>
+      <div class="pick"><b class="h">4️⃣ Quy tắc 2: tối đa 4</b><br>Tối đa <b>4 breakpoint</b>/request. Breakpoint <b>không tốn tiền</b>; chỉ trả cho phần ghi, phần đọc và phần không vào cache.</div>
+      <div class="pick"><b class="h">🤫 Quy tắc 3: im lặng</b><br>Prompt ngắn hơn mức tối thiểu → <b>không cache, không báo lỗi</b>. Sonnet 5.5: <b>512 token</b>. Kiểm bằng <code>cache_creation_input_tokens</code> và <code>cache_read_input_tokens</code>.</div>
+    </div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">1️⃣</span><b>Single breakpoint</b></div><div class="b">Một breakpoint ở <b>cuối phần không đổi</b>. Đủ khi prompt chỉ có 2 phần: không đổi + đổi mỗi request.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎂</span><b>Layered breakpoints</b></div><div class="b">Nhiều lớp đổi theo tần suất khác nhau → <b>một breakpoint cuối mỗi lớp</b>. Một lớp đổi/hết hạn thì <b>chỉ lớp đó và các lớp sau</b> phải ghi lại.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🛼</span><b>Rolling breakpoint</b></div><div class="b">Hội thoại nhiều lượt: breakpoint <b>dời theo khối cuối mỗi lượt</b>, để lượt sau đọc lại toàn bộ lịch sử.</div></div></div>
+    </div>
+    <div class="mnemo"><div class="t">3 kiểu cờ: "ĐƠN · TẦNG · LĂN" 🚩🎂🛼 · 3 con số: "4 cờ · 512 · 20 khối"</div><div class="q">Cờ cắm ở CUỐI phần KHÔNG ĐỔI. Cắm trên câu hỏi = chụp ảnh một khoảnh khắc không bao giờ lặp lại 📸</div></div>
+    <h3>🎂 Trợ lý thú y có 3 lớp → layered breakpoints</h3>
+<pre>[ tools + system  ~9.000  ]  <span class="hl">🚩 breakpoint 1</span>   <span class="c">chỉ đổi khi deploy → 1 cache cho cả 120 phòng khám</span>
+[ bảng giá + lịch ~12.000 ]  <span class="hl">🚩 breakpoint 2</span>   <span class="c">đổi ~4 lần/ngày → mỗi phòng khám 1 cache</span>
+[ câu hỏi           ~500  ]                     <span class="c">giá input thường</span></pre>
+    <div class="grid g2">
+      <div class="trap"><b class="h">❌ TRƯỚC</b>: tools+system 9.000 và bảng giá 12.000 đều <b>ghi mới $2,50/triệu</b>; khoá cache đổi theo câu hỏi → không request nào đọc lại.</div>
+      <div class="pick"><b class="h">✅ SAU</b>: 9.000 + 12.000 = <b>21.000 token chuyển từ ghi sang đọc</b> ($0,10/triệu); câu hỏi 500 token giá input thường.</div>
+    </div>
+  </div>
+  <div class="card"><h3>💬 Hội thoại nhiều lượt, agent gọi tool liên tục, request song song</h3>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🤖</span><b>Automatic caching</b></div><div class="b">Thêm field <code>cache_control</code> <b>ở cấp request</b>: API tự đặt breakpoint ở khối cuối có thể cache và dời theo hội thoại (= rolling, API làm hộ). Chiếm <b>1 trong 4 chỗ</b> → dùng chung được với 2 breakpoint thủ công.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔙</span><b>Tìm ngược 20 khối</b></div><div class="b">Khi đọc cache, API tìm ngược <b>tối đa 20 khối</b> từ breakpoint. Một lượt thêm <b>≥ 20 khối</b> (agent gọi tool liên tục) → không tới entry cũ → đặt thêm <b>breakpoint thủ công giữa hội thoại</b>, <b>ngay từ những lượt đầu</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏃</span><b>50 request song song</b></div><div class="b">Entry chỉ dùng được khi <b>response đầu tiên đã bắt đầu trả về</b>. Gửi 50 cái ngay lúc bảng giá vừa đổi → cả 50 đều ghi. Sửa: <b>gửi 1 trước, chờ response bắt đầu trả về</b>, rồi gửi số còn lại.</div></div></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Một người MỞ CỬA trước, cả đoàn mới vào ăn ké 🚪" · "Đi quá 20 bước thì GẤU QUÊN đường về → cắm thêm cờ giữa đường 🚩"</div></div>
+    <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ:</b> request nào cũng <code>cache_read_input_tokens</code> ≈ 0 còn <code>cache_creation_input_tokens</code> cao → breakpoint nằm trên phần đổi mỗi request → <b>dời breakpoint về cuối phần không đổi, mỗi tần suất thay đổi một breakpoint</b>. Caching chỉ đổi <b>cách tính tiền</b>, không đổi nội dung Claude đọc → câu trả lời giữ nguyên. Đề đòi "giảm chi phí mà không đổi hành vi" → <b>sửa chỗ đặt breakpoint</b>, không đổi model hay cắt prompt.</div>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="ch"><div class="num">C3</div><h2>Thám tử cache 🔍<small>Cache vẫn trượt · cache diagnostics · bảng làm mất cache · TTL 5 phút / 1 giờ</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: dời breakpoint xong, hầu hết request vẫn có cache_read ≈ 0. Lớp tools + system (chỉ đổi khi deploy) gần như phút nào cũng ghi lại, kéo lớp bảng giá ghi lại theo</h3>
+    <div class="grid g2">
+      <div class="trap"><b class="h">🕑 Thủ phạm 1: dòng giờ</b><br>System prompt có "Bây giờ là 14:37 thứ Năm" (để biết phòng khám còn mở cửa). Giờ đổi từng phút → khoá lớp system và mọi lớp sau đổi theo từng phút.</div>
+      <div class="trap"><b class="h">🔀 Thủ phạm 2: backend Go</b><br>Mỗi lần serialize <code>input_schema</code> của tool, <b>thứ tự key khác đi</b> → có lúc API thấy tools đã khác dù không ai sửa.</div>
+    </div>
+<pre><span class="c">// gửi object diagnostics trong MỌI request</span>
+<span class="hl">"diagnostics"</span>: { <span class="hl">"previous_message_id"</span>: null }      <span class="c">// request đầu</span>
+<span class="hl">"diagnostics"</span>: { "previous_message_id": <span class="s">"msg_A"</span> }   <span class="c">// request sau: id của response trước</span>
+<span class="c">// API so hai request → </span><span class="hl">cache_miss_reason</span><span class="c">: "system_changed" (thỉnh thoảng "tools_changed")</span></pre>
+    <div class="pick"><b class="h">✅ Sửa:</b> giữ system prompt và tool <b>giống hệt nhau tới từng byte</b>: <b>giờ hiện tại chuyển xuống tin nhắn của user</b>, schema <b>sắp xếp key trước khi serialize</b>.</div>
+    <table>
+      <tr><th>Thay đổi</th><th>Cache bị mất từ đâu</th></tr>
+      <tr><td>🔧 Định nghĩa tool (tên, mô tả, tham số, <b>thứ tự</b>)</td><td>💥 <b>Toàn bộ</b>: tools, system và messages</td></tr>
+      <tr><td>🧾 System prompt, kể cả chỉ một dòng giờ</td><td>🧱 System và messages</td></tr>
+      <tr><td>🎛️ <code>tool_choice</code>, thêm hoặc bớt ảnh</td><td>💬 Messages</td></tr>
+      <tr><td>🧠 Cấu hình thinking, <code>output_config.effort</code></td><td>💬 Messages; <b>với một số model mất cả tools và system</b></td></tr>
+      <tr><td>🔄 Đổi model, kể cả khi router hay A/B test chọn model khác</td><td>💥 <b>Toàn bộ</b> (mỗi model có cache riêng)</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhà 3 tầng: Tools (móng) · System (tầng 2) · Messages (mái)</div><div class="q">"Đào MÓNG (tool) → sập cả nhà 🏚️ · Sửa TẦNG 2 (system) → sập từ tầng 2 trở lên · Đổi tool_choice/ảnh → chỉ lật MÁI · Đổi MODEL → dọn sang NHÀ KHÁC"</div></div>
+  </div>
+  <div class="card"><h3>⏰ Nguyên nhân không nằm trong request: TTL</h3>
+    <p>10 phòng khám nhỏ chỉ nhận <b>~30 tin/ngày</b>, các tin thường cách nhau <b>hơn 5 phút</b>. Cache mặc định sống <b>5 phút</b> → lớp bảng giá luôn hết hạn trước khi tin tiếp theo tới.</p>
+    <div class="grid g2">
+      <div class="pick"><b class="h">⏰ Phòng khám nhỏ: <code>"ttl": "1h"</code></b><br>Giá ghi = <b>2 × giá input</b> (thay vì 1,25 ×), bù lại các tin sau đều đọc cache giá rẻ.</div>
+      <div class="pick"><b class="h">⏱️ Phòng khám đông: giữ 5 phút</b><br>Mỗi lần đọc lại <b>tự gia hạn</b> thời gian sống mà <b>không tốn thêm tiền</b>.</div>
+    </div>
+    <div class="trap"><b class="h">🪤 BẪY ĐỀ: ❌ Đặt cache 1 giờ cho mọi lớp và mọi phòng khám</b> <span class="sg">(use the 1-hour TTL everywhere)</span><br>Nghe như mua bảo hiểm. Nhưng lớp tools và system <b>được đọc liên tục</b> → cache 5 phút tự gia hạn miễn phí. Đổi sang 1 giờ chỉ làm mỗi lần ghi đắt <b>gấp 2 lần giá input</b> mà không thêm lần đọc nào.<br><b style="color:var(--grn)">✅ Chỉ dùng 1 giờ cho nội dung được dùng lại sau HƠN 5 PHÚT nhưng CHƯA TỚI 1 GIỜ. Nội dung đọc liên tục giữ 5 phút.</b></div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Khách ĐÔNG thì cửa tự mở 5 phút 🚪 · Khách THƯA (5 phút – 1 giờ) mới thuê bảo vệ 1 giờ 💂 (công gấp 2 thay vì 1,25)"</div></div>
+  </div>
+  <div class="card sorter" id="sortCache"><h3>🎮 Thay đổi này làm mất cache từ đâu?</h3></div>
+  <div class="card sorter" id="sortTTL"><h3>🎮 Cache 5 phút hay 1 giờ?</h3></div>
+</section>
+
+<section id="c4">
+  <div class="ch"><div class="num">C4</div><h2>Hoá đơn giảm 88% 💰<small>Quantify the expected impact · ITPM</small></h2></div>
+  <div class="card"><h3>Sau khi: dời breakpoint, bỏ dòng giờ khỏi system, sắp lại key schema, cache 1 giờ cho phòng khám nhỏ. Một ngày 60.000 request:</h3>
+    <table>
+      <tr><th>Khoản</th><th>Trước khi sửa</th><th>Sau khi sửa</th></tr>
+      <tr><td>Phần nằm trong cache (21.500 token trước, 21.000 sau)</td><td>Ghi mỗi lần: 60.000 × 21.500 × $2,50 / 1 triệu ≈ <b>$3.225</b></td><td>Đọc: 60.000 × 21.000 × $0,10 / 1 triệu ≈ <b>$126</b></td></tr>
+      <tr><td>Ghi lại cache khi bảng giá đổi hoặc hết hạn</td><td>Đã tính ở dòng trên</td><td>~1.200 lần × 12.000 × $2,50 / 1 triệu ≈ <b>$36</b></td></tr>
+      <tr><td>Phần sau breakpoint: 500 token</td><td>Đã tính ở dòng trên</td><td>60.000 × 500 × $2 / 1 triệu = <b>$60</b></td></tr>
+      <tr><td>Output: 300 token</td><td>60.000 × 300 × $10 / 1 triệu = <b>$180</b></td><td><b>$180</b></td></tr>
+      <tr style="background:#3a3410"><td><b>Cộng</b></td><td><b>≈ $3.405</b></td><td><b>≈ $402</b></td></tr>
+    </table>
+    <div class="bars">
+      <div class="r"><span class="l">TRƯỚC · tổng/ngày</span><span class="b" style="width:60%;background:var(--red)"></span><span class="v">$3.405</span></div>
+      <div class="r"><span class="l">SAU · input (126+36+60)</span><span class="b" style="width:3.9%;background:var(--blu)"></span><span class="v">$222</span></div>
+      <div class="r"><span class="l">SAU · output</span><span class="b" style="width:3.2%;background:var(--org)"></span><span class="v">$180 👑 khoản lớn nhất mới</span></div>
+    </div>
+    <ul>
+      <li>📉 Hoá đơn một ngày giảm <b>khoảng 88%</b>; <b>output $180 thành khoản lớn nhất</b> (một khoản đơn lẻ).</li>
+      <li>⚠️ Bảng chỉ tính <b>hai breakpoint thủ công</b>; số lần ghi lại và độ dài trung bình là <b>giả định</b> → chỉ là ước lượng → <b>deploy xong đo lại bằng usage</b>. Bật thêm caching tự động cho hội thoại nhiều lượt thì phần lịch sử cũng đọc từ cache, tiền còn giảm thêm.</li>
+      <li>🚰 Lợi ích ngoài tiền: <b>ITPM</b> (giới hạn input token mỗi phút) chỉ tính <b>input chưa cache + phần ghi cache</b>, <b>không tính phần đọc cache</b> → sau khi sửa trợ lý còn cách xa giới hạn.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Chặt cây TO NHẤT xong, cây to THỨ HAI thành cây to nhất 🌳🪓 → ĐO LẠI" · "Đọc cache không bị tính vào ITPM: ăn ké không tốn vé vào cổng 🎟️"</div></div>
+  </div>
+</section>
+
+<section id="c5">
+  <div class="ch"><div class="num">C5</div><h2>Khoản chi còn lại 📦🎚️🎯<small>Batch processing · effort · task budget (token budgets)</small></h2></div>
+  <div class="card"><h3>Sau khi sửa, output ($180) đã gần ngang input ($222) → lượt tối ưu tiếp phải nhìn cả hai</h3>
+    <table>
+      <tr><th>Khoản chi lớn</th><th>Dấu hiệu</th><th>Cách tối ưu phù hợp</th></tr>
+      <tr><td>🧊 Input lặp lại giữa các request</td><td>Phần đầu prompt lớn và giống nhau, <code>cache_read_input_tokens</code> thấp</td><td><b>Prompt caching</b>, đặt breakpoint đúng chỗ</td></tr>
+      <tr><td>📦 Việc không cần kết quả ngay</td><td>Job chạy đêm, báo cáo, chấm điểm hàng loạt</td><td><b>Message Batches API</b>: <b>giảm 50%</b> cả input lẫn output. Phần lớn xong trong <b>1 giờ</b>, chậm nhất <b>24 giờ</b>. <b>Cộng dồn</b> với giá cache, nhưng cache trong batch chỉ trúng kiểu <b>best-effort</b></td></tr>
+      <tr><td>🎚️ Thinking và tool call tốn nhiều token</td><td>Câu đơn giản mà Claude nghĩ lâu, gọi nhiều tool</td><td><b>Hạ <code>output_config.effort</code></b> (áp lên mọi token của response, gồm thinking và tool call)</td></tr>
+      <tr><td>🎯 Agent nhiều bước, token khó đoán</td><td>Mỗi task tốn số token rất khác nhau</td><td><b>Task budget</b> (<code>output_config.task_budget</code>): ngân sách token cho <b>cả vòng lặp agent</b>. Là <b>con số gợi ý</b> để Claude tự điều chỉnh, <b>không phải trần cứng</b>. <b>Beta</b>, cần header <code>task-budgets-2026-03-13</code></td></tr>
+    </table>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🎚️ Câu tra giá, giờ khám</b><br>Thử hạ effort xuống <b>low</b>, nhưng <b>chạy lại bộ eval trước khi áp dụng</b> (effort thấp có thể làm câu trả lời sơ sài hơn).</div>
+      <div class="pick"><b class="h">📦 Job tóm tắt mỗi đêm</b><br>Không cần kết quả ngay → <b>Batches API</b>, giảm nửa giá.</div>
+      <div class="card" style="background:var(--card2);margin:0"><b>🎯 Task budget?</b><br>Trợ lý chỉ gọi tool 1–2 lần mỗi tin, không phải agent nhiều bước → <b>chưa cần</b>.</div>
+    </div>
+    <div class="trap"><b class="h">🚫 max_tokens KHÔNG phải cách tối ưu chi phí</b><br>Chỉ là <b>trần cứng</b>: chạm trần thì câu trả lời <b>bị cắt giữa chừng</b>, <code>stop_reason</code> = <code>max_tokens</code>. Muốn gọn hơn → <b>yêu cầu trong prompt</b> hoặc <b>hạ effort</b>.</div>
+    <div class="mnemo"><div class="t">4 dao cắt chi phí: "CẤT · CHỜ · CHẬM NGHĨ · CHIA NGÂN SÁCH"</div><div class="q">🧊 Cất (cache) cái lặp lại · 📦 Chờ được thì nửa giá (batch 50%, thường 1 giờ, tối đa 24 giờ) · 🎚️ Nghĩ thừa thì hạ effort · 🎯 Agent khó đoán thì task budget (gợi ý, không phải trần)</div></div>
+    <div class="pick"><b class="h">💡 Ý chính:</b> trước khi tối ưu, <b>đọc usage</b> để biết tiền đi đâu. Sửa xong <b>đo lại</b>, vì khi khoản lớn nhất đã giảm thì một khoản khác thành lớn nhất (như output ở ví dụ thú y).</div>
+  </div>
+  <div class="card sorter" id="sortCost"><h3>🎮 Khoản chi này dùng cách tối ưu nào?</h3></div>
+  <div class="grid g4">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🚩</span><b>Cache breakpoint</b></div><div class="b">Chỗ gắn cache_control; API cache mọi thứ từ đầu prompt tới đó.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎯</span><b>Cache trúng</b></div><div class="b">Phần prompt từ đầu tới breakpoint giống hệt một request trước.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔑</span><b>Admin API key</b></div><div class="b">Key quản trị của tổ chức, dùng cho Usage and Cost API; khác key gọi model.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔍</span><b>cache_miss_reason</b></div><div class="b">Lý do trượt cache do cache diagnostics trả về: system_changed, tools_changed…</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🚰</span><b>ITPM</b></div><div class="b">Giới hạn input token/phút: tính input chưa cache + ghi cache, không tính đọc cache.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📦</span><b>Message Batches API</b></div><div class="b">−50% input và output; thường xong trong 1 giờ, tối đa 24 giờ; cache best-effort.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎯</span><b>task_budget</b></div><div class="b">output_config.task_budget, beta, header task-budgets-2026-03-13; gợi ý, không phải trần cứng.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏚️</span><b>Dominant cost driver</b></div><div class="b">Khoản chi lớn nhất: input, ghi cache, đọc cache hay output. Tối ưu nó trước.</div></div></div>
+  </div>
+</section>
+
+<!-- ############################## TỔNG HỢP ############################## -->
+<section id="tc">
+  <div class="ch"><div class="num">🎯</div><h2>Thấy gì → chọn gì (cả Domain 5)<small>Bấm vào triệu chứng, tự đoán trước rồi mới xem. Dòng đỏ là đáp án sai hay gặp</small></h2></div>
+  <div class="card">
+    <table>
+      <tr><th>Thấy (bảng Tổng quan)</th><th>Chọn</th></tr>
+      <tr><td>Model lẫn lộn dù chưa chạm giới hạn context</td><td>Chọn lọc context, không đổi sang context lớn hơn</td></tr>
+      <tr><td>Cùng input, điểm dao động quanh ngưỡng</td><td>Rubric có mốc, ví dụ, schema; quy trình chịu dao động</td></tr>
+      <tr><td>Bị cắt ở max_tokens, phần lớn là thinking</td><td>Tăng max_tokens hoặc hạ effort, tuỳ việc</td></tr>
+      <tr><td>Bảng nhiều model kèm điểm và giá</td><td>Loại ràng buộc cứng, chọn rẻ nhất đạt mọi ngưỡng</td></tr>
+      <tr><td>Model mới, model cũ bị deprecated</td><td>Regression eval theo nhóm, rollout từng phần</td></tr>
+      <tr><td>cache_read gần 0, cache_creation cao</td><td>Dời breakpoint về cuối phần không đổi</td></tr>
+    </table>
+  </div>
+  <div class="card clinic" id="d5Clinic"></div>
+</section>
+
+<section id="quizSec">
+  <div class="ch"><div class="num">🎮</div><h2>Quiz ép não Domain 5<small>Câu hỏi và đáp án được xáo mỗi lần tải trang. Trả lời xong là hiện lý do.</small></h2></div>
+  <div class="ctl"><button class="btn" id="qShuffle">🔀 Xáo lại và làm lại từ đầu</button>
+    <label>Lọc: <select id="qFilter"><option value="all">Tất cả</option><option value="5.1">5.1</option><option value="5.2">5.2</option><option value="5.3">5.3</option></select></label></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="score">Điểm: 0</div>
+</section>
+
+<section id="sheet">
+  <div class="ch"><div class="num">📄</div><h2>Cheat sheet Domain 5<small>Đọc lại trước khi vào phòng thi (in được)</small></h2></div>
+  <div class="sheet">
+    <h2 style="margin:0;color:#1f6b4a">🎓 5.1 Token · context · lấy mẫu · thinking + effort</h2>
+    <ul>
+      <li><b>Token</b>: từ, mẩu từ, ký tự hay byte; tỉ lệ ký tự/token tuỳ model và ngôn ngữ. Từ <b>Opus 4.7</b> tokenizer mới: <b>+~30% token</b>. "1 token ≈ 3,5 ký tự" chỉ đúng tiếng Anh, model cũ. Model không đếm từ → giới hạn theo <b>số câu/đoạn</b>. <code>client.messages.count_tokens(model=…)</code>: gửi đúng nội dung thật (system, PDF, ảnh), miễn phí, rate limit riêng, là ước lượng; đếm bằng <b>đúng model sẽ dùng</b>.</li>
+      <li><b>Context window</b> = mọi thứ model thấy, kể cả câu trả lời đang viết: system, tool, message (kết quả tool, ảnh, PDF), output (gồm thinking). Sonnet 5.5: thinking lượt trước giữ lại, tính như input. Phần cache vẫn chiếm chỗ. Sonnet 5.5 = <b>1 triệu token</b>. <b>Context rot</b>: nhiều token → kém chính xác dù chưa chạm trần → <b>chọn lọc context</b> (mỗi hồ sơ một chat, so hai em nạp hai hồ sơ, compaction beta). Input vượt → <b>400 invalid_request_error "prompt is too long"</b>; input + max_tokens vượt → nhận request, <code>stop_reason: "model_context_window_exceeded"</code>.</li>
+      <li><b>Lấy mẫu</b>: chọn ngẫu nhiên từng token theo xác suất → non-deterministic. Temperature 0 cũng không giống hệt. <b>Opus 4.7+ (gồm Sonnet 5.5)</b>: temperature/top_p/top_k khác mặc định → 400; <b>API 2026-10-21</b>: gửi bất kỳ giá trị → 400; không có tham số thay thế. Sửa: rubric có mốc + ví dụ (nghị lực 5 mức), structured outputs điểm từng tiêu chí + code cộng tổng, mỗi tiêu chí một bước, hỏi đáp dựa trên bộ tài liệu cố định, lấy điểm lần đầu (chấm lại = người chấm tay), ca 55–65 người đọc lại, đo 30 mẫu × 5 lần. Kết quả: lệch 2 điểm. Sai: temperature 0 · pin snapshot (claude-sonnet-5-5 đã cố định) · retry tới khi trùng.</li>
+      <li><b>Adaptive thinking</b> mặc định trên Sonnet 5.5; response là danh sách block → <b>lọc theo <code>type</code></b>. <b>max_tokens</b> = trần cứng cho thinking + trả lời; thinking tính tiền như output kể cả khi ẩn. <b>Effort</b> (<code>output_config.effort</code>) = tín hiệu mềm: low · medium · <b>high (mặc định Sonnet 5.5)</b> · xhigh · max; ảnh hưởng chữ, tool call, thinking; không bảo đảm số token, không chỉnh độ dài (muốn ngắn → dặn prompt). Log: max_tokens 2.000, thinking 1.850, stop_reason max_tokens, 4% cụt. Chấm: high + <b>16.000</b> → 600 hồ sơ không cụt. Hỏi đáp: <b>low</b> + 2.000 → 20s còn ~6s. Giữ một effort mỗi chat (đổi có thể mất cache) hoặc per-message effort (beta, không mất cache). Sai: dặn "đừng nghĩ" · <code>thinking: {"type":"disabled"}</code> (400; thấp nhất là <code>between_tools</code>) · tăng max_tokens mọi nơi.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#23408f">📧 5.2 Chọn bậc model và đổi model</h2>
+    <ul>
+      <li>Bậc: <b>Haiku 5.5</b> ($0,10/$0,50; nhanh, rẻ nhất; phân loại, trích xuất, định tuyến) · <b>Sonnet 5.5</b> ($2/$10; cân bằng nhất) · <b>Opus 5.5</b> ($4/$20; agent kéo dài, phân tích tổng hợp phức tạp) · <b>Fable 5.2</b> ($8/$40; mạnh nhất, suy luận khó, agent hàng giờ). Opus, Fable độ trễ trung bình. Output = 5 × input.</li>
+      <li>Quy trình: loại ràng buộc cứng → chốt ngưỡng chất lượng/độ trễ/chi phí → eval dữ liệu thật (golden set 300 email + thư mẫu, có ca khó, đúng prompt thật) cho vài bậc + vài mức effort → <b>rẻ nhất đạt cả ba</b> → ghi biên bản. Thử effort trước khi đổi bậc. Không có ngưỡng → hỏi ngưỡng.</li>
+      <li>Ví dụ: ngưỡng ≥90%, 95% trong 30s, ≤3c. Haiku 78%/6s/0,1c · <b>Sonnet medium 92%/14s/2c ✅</b> · Sonnet high 93%/22s/2,3c · Opus 94%/25s/4c. 6.000 in + 800 out trên Sonnet = 2c. Tiết kiệm ~$80/ngày so với Opus. Phân loại 40.000 email/ngày vẫn Haiku. Sai: chọn Opus điểm cao nhất · Haiku + vá prompt (cách 12 điểm) · tầm trung mọi nơi.</li>
+      <li>Ràng buộc cứng: gạch trước khi so. <code>inference_geo</code>: "global" (mặc định) / "us"; <code>usage.inference_geo</code> cho biết chạy ở đâu. Chỉ từ <b>thế hệ 4.6</b> (Opus/Sonnet/Haiku 4.5 → 400). Bedrock, Claude Models on Google Cloud: inference_geo vô tác dụng, vùng do endpoint/inference profile. Chỉ chạy ở Mỹ: <b>× 1,1 mọi token</b> (4.6+): 2c → 2,2c. Ràng buộc khác: nền tảng bắt buộc (Bedrock), ngưỡng độ trễ chat trực tiếp.</li>
+      <li>Migration Haiku 4.5 → 5.5 (đọc migration guide): bỏ temperature/top_p/top_k · prefill → structured outputs · lấy block <code>type</code> = text, không <code>content[0].text</code> · tokenizer mới +30% → tính lại chi phí, max_tokens. Input/ngày: 80 triệu × $1 = $80 → ~104 triệu × $0,10 × 1,1 ≈ $11,4. Haiku 5.5 giá cao hơn khi prompt &gt; 100.000 token.</li>
+      <li>Regression eval: 1.200 email, 12 nhóm; chung 96,1% → 97,4% nhưng "đổi size" 94% → 88% (nhầm sang "đổi hàng lỗi") → định nghĩa 2 nhóm + 4 ví dụ → 96%. Rollout 5% → 50% → 100%, theo dõi email bị chuyển tổ, feature flag quay lại (tới hết tháng 8). Sai: đổi ID rồi theo dõi production · ở lại model cũ · parser nhận mọi output.</li>
+      <li>Vòng đời: model ID là snapshot cố định (kể cả không có ngày), weights không đổi, bản mới ID mới, nhưng hạ tầng có thể làm lệch chút ít. Active → Legacy → Deprecated (có ngày ngừng) → Retired (lỗi). Báo trước ≥ 60 ngày. Console Usage → Export để biết key nào còn gọi model nào. Mỗi lần đổi model/prompt chạy lại eval theo nhóm, không mang effort cũ sang, bắt đầu sớm.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#8b1f5a">🐶 5.3 Chẩn đoán chi phí</h2>
+    <ul>
+      <li>Vòng: đọc usage → dominant cost driver → tối ưu đúng khoản → quantify → đo lại. Usage: <code>cache_read_input_tokens</code> $0,10 (0,05×) · <code>cache_creation_input_tokens</code> $2,50 (5 phút, 1,25×) / $4 (1 giờ, 2×) · <code>input_tokens</code> (sau breakpoint cuối) $2 · <code>output_tokens</code> $10. Tổng input = 3 field đầu. Ghi mà không đọc = đắt hơn 25%. Cả tháng: Usage and Cost API + Admin API key, <code>/v1/organizations/usage_report/messages</code> (theo ngày; gom theo model, workspace, API key; cũ nhưng còn hỗ trợ; mới → Usage and Cost Analytics API). Ví dụ: input ~95%.</li>
+      <li>Breakpoint sau câu hỏi → cache_read 0 → <b>layered</b>: sau tools+system (9.000, 1 cache cho 120 phòng khám), sau bảng giá+lịch (12.000, mỗi phòng khám 1 cache). Sai: TTL dài hơn · model nhỏ hơn · cắt system prompt. Giảm chi phí không đổi hành vi → sửa breakpoint.</li>
+      <li>Prefix: tools → system → messages; mỗi breakpoint 1 entry, khoá = hash từ đầu tới breakpoint. Quy tắc: đặt ở khối cuối còn giống hệt · tối đa 4, miễn phí · dưới mức tối thiểu (Sonnet 5.5: 512) không cache, không báo lỗi. Single / layered / rolling. Automatic caching: <code>cache_control</code> cấp request, chiếm 1/4 chỗ. Tìm ngược tối đa 20 khối → agent nhiều tool: breakpoint thủ công giữa hội thoại, đặt sớm. Song song: entry dùng được khi response đầu bắt đầu trả về → gửi 1 trước.</li>
+      <li>Cache vẫn trượt: dòng giờ trong system (→ xuống tin nhắn user), key schema đổi thứ tự (→ sort key). <b>Cache diagnostics</b>: object <code>diagnostics</code>, <code>previous_message_id</code> null rồi id response trước → <code>cache_miss_reason</code> (system_changed, tools_changed). Mất cache: tool → toàn bộ · system → system + messages · tool_choice, ảnh → messages · thinking, effort → messages (một số model cả tools, system) · đổi model → toàn bộ.</li>
+      <li>TTL: <code>"ttl": "1h"</code> chỉ cho nội dung dùng lại sau &gt; 5 phút và &lt; 1 giờ (phòng khám nhỏ ~30 tin/ngày); đọc liên tục giữ 5 phút (đọc lại tự gia hạn miễn phí). Sai: 1 giờ mọi nơi.</li>
+      <li>Ước tính/ngày: trước ≈ $3.405 (ghi $3.225 + output $180) → sau ≈ $402 (đọc $126 + ghi lại $36 + input $60 + output $180), giảm ~88%; output thành khoản lớn nhất. Ước lượng → đo lại. ITPM không tính đọc cache.</li>
+      <li>Còn lại: <b>Batches API</b> −50% in/out, thường 1 giờ, tối đa 24 giờ, cộng dồn cache (best-effort) → job đêm · <b>hạ effort</b> cho câu đơn giản nghĩ lâu/gọi nhiều tool (chạy eval trước) · <b>task budget</b> <code>output_config.task_budget</code> cho agent nhiều bước, gợi ý không phải trần, beta header <code>task-budgets-2026-03-13</code>. <b>max_tokens không phải cách tối ưu chi phí</b>.</li>
+    </ul>
+    <h3>Câu hỏi vạn năng</h3>
+    <p><b>"Cơ chế nào gây ra hành vi này?"</b> · <b>"Ngưỡng là gì, ràng buộc cứng nào loại ai?"</b> · <b>"Tiền đang vào ngăn nào của usage?"</b> · <b>"To hơn cho chắc" thường là bẫy.</b></p>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Domain 5 chiếm 12%: nhớ đọc số trước khi chọn, và cảnh giác với mọi đáp án "to hơn cho chắc".<br>Dựa trên các bài CCDV-F 5.1, 5.2, 5.3 và trang Tổng quan (đối chiếu docs 21/11/2026).</footer>
+</div>
+
+<script>
+function makeSorter(id, choices, items){
+  const root=document.getElementById(id);
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<div class="txt">'+it.q+'</div>';
+    const fb=document.createElement('div');fb.className='fb';
+    choices.forEach(c=>{const b=document.createElement('button');b.textContent=c;
+      b.onclick=()=>{d.classList.remove('ok','no');d.classList.add(c===it.a?'ok':'no');fb.textContent=(c===it.a?'✅ ':'❌ Đáp án: '+it.a+'. ')+it.why;};
+      d.appendChild(b);});
+    d.appendChild(fb);root.appendChild(d);
+  });
+}
+makeSorter("sortMech",["🪙 Token","🎒 Context window","🎲 Lấy mẫu","🧠 Thinking + effort"],[
+  {q:"Prompt dặn 'tối đa 120 từ' mà nhận xét dài 90 tới 170 từ",a:"🪙 Token",why:"Model viết từng token, không đếm từ → giới hạn theo số câu."},
+  {q:"Hoá đơn vượt dự toán 40% vì dự toán theo '1 token ≈ 3,5 ký tự'",a:"🪙 Token",why:"Quy tắc của tiếng Anh, model cũ; tokenizer mới ra nhiều hơn ~30% token."},
+  {q:"Chat thứ 90 hỏi về em Đức thì trợ lý kể hoàn cảnh em khác",a:"🎒 Context window",why:"Context rot ở 600.000 token, dù chưa chạm trần 1 triệu."},
+  {q:"API trả 400 'prompt is too long'",a:"🎒 Context window",why:"Riêng input đã vượt context window."},
+  {q:"stop_reason là model_context_window_exceeded",a:"🎒 Context window",why:"Input lọt nhưng input + max_tokens vượt context window."},
+  {q:"Bấm 'chấm lại' thì 57 điểm thành 63 điểm",a:"🎲 Lấy mẫu",why:"Mỗi lần gọi lấy mẫu một kiểu; rubric mơ hồ làm dao động lớn."},
+  {q:"Ngay cả temperature 0 (trên model cũ) kết quả vẫn không giống hệt",a:"🎲 Lấy mẫu",why:"Temperature 0 cũng không bảo đảm giống hệt giữa các lần gọi."},
+  {q:"stop_reason max_tokens, 1.850/2.000 token output là thinking",a:"🧠 Thinking + effort",why:"Thinking tính vào max_tokens."},
+  {q:"Hỏi đáp tra cứu đơn giản mất 20 giây",a:"🧠 Thinking + effort",why:"Chạy ở effort high mặc định nên nghĩ kỹ cả câu dễ → hạ low."}
+]);
+makeSorter("sortKnob51",["🏠 Tăng max_tokens","🎚️ Hạ effort","✍️ Dặn trong prompt","📏 Rubric + schema","🧹 Chọn lọc context"],[
+  {q:"Chấm hồ sơ mâu thuẫn bị cụt; việc này thật sự cần suy luận",a:"🏠 Tăng max_tokens",why:"Giữ effort high, max_tokens 2.000 → 16.000."},
+  {q:"Câu hỏi chỉ cần tra lại nhận xét đã có mà Claude nghĩ lâu",a:"🎚️ Hạ effort",why:"effort low hợp chat và việc cần trả lời nhanh."},
+  {q:"Muốn nhận xét ngắn hơn",a:"✍️ Dặn trong prompt",why:"Effort không phải nút chỉnh độ dài; dặn theo số câu (vd đúng ba câu)."},
+  {q:"Điểm 'nghị lực' dao động mỗi lần chấm",a:"📏 Rubric + schema",why:"Mốc từng mức kèm ví dụ, JSON schema điểm từng tiêu chí, code cộng tổng."},
+  {q:"Cuộc chat 600.000 token trả lời lẫn lộn",a:"🧹 Chọn lọc context",why:"Mỗi hồ sơ một chat, chỉ nạp rubric + hồ sơ đó; compaction nếu vẫn dài."},
+  {q:"Chat đơn giản: Claude gọi tool nhiều và nghĩ dài không cần thiết",a:"🎚️ Hạ effort",why:"Effort thấp → nghĩ ít hơn, gọi ít tool hơn."}
+]);
+makeSorter("sortTier",["🌶️ Haiku 5.5","🐦 Sonnet 5.5","🎻 Opus 5.5","🧙 Fable 5.2"],[
+  {q:"Phân loại 40.000 email/ngày vào 12 nhóm",a:"🌶️ Haiku 5.5",why:"Đơn giản, khối lượng lớn, cần nhanh → bậc nhỏ nhất."},
+  {q:"Trích xuất và định tuyến khối lượng lớn, cần độ trễ thấp",a:"🌶️ Haiku 5.5",why:"Nhanh nhất, rẻ nhất."},
+  {q:"Soạn nháp khiếu nại: ngưỡng ≥90%, ≤30s, ≤3 cent; bản này đạt 92%, 14s, 2 cent",a:"🐦 Sonnet 5.5",why:"Rẻ nhất đạt cả ba ngưỡng (effort medium)."},
+  {q:"Cần cân bằng tốt nhất giữa tốc độ và độ thông minh",a:"🐦 Sonnet 5.5",why:"Đúng mô tả bậc Sonnet."},
+  {q:"Agent kéo dài, phân tích và tổng hợp phức tạp",a:"🎻 Opus 5.5",why:"Mô tả bậc Opus ($4/$20)."},
+  {q:"Suy luận khó nhất, agent chạy hàng giờ",a:"🧙 Fable 5.2",why:"Bậc mạnh nhất ($8/$40)."}
+]);
+makeSorter("sortMig",["✅ Đúng","❌ Sai"],[
+  {q:"Giữ temperature: 0 khi chuyển sang Haiku 5.5 cho ổn định",a:"❌ Sai",why:"Haiku 5.5 trả 400; bỏ hẳn temperature, top_p, top_k."},
+  {q:"Thay prefill '{' bằng structured outputs",a:"✅ Đúng",why:"Haiku 5.5 không cho prefill."},
+  {q:"Đọc câu trả lời bằng content[0].text",a:"❌ Sai",why:"Có thể mở đầu bằng thinking block; lấy block có type là text."},
+  {q:"Tính lại dự toán và max_tokens vì tokenizer mới",a:"✅ Đúng",why:"Cùng email ra nhiều hơn ~30% token."},
+  {q:"Tỉ lệ đúng chung tăng 96,1% → 97,4% là đủ để rollout 100% ngay",a:"❌ Sai",why:"Nhóm 'đổi size' tụt 6 điểm; phải đọc theo từng nhóm, rồi rollout từng phần."},
+  {q:"Mang nguyên mức effort cũ sang model mới",a:"❌ Sai",why:"Thử lại vài mức effort."},
+  {q:"Giữ nguyên model ID là kết quả chắc chắn y hệt mãi mãi",a:"❌ Sai",why:"Weights không đổi, nhưng hạ tầng (router, bộ lọc an toàn) có thể làm lệch chút ít."},
+  {q:"Giữ feature flag để quay lại model cũ trong lúc rollout",a:"✅ Đúng",why:"Rollout 5% → 50% → 100% với đường lui."},
+  {q:"Đợi sát ngày model cũ bị ngừng rồi mới đổi",a:"❌ Sai",why:"Bắt đầu sớm."},
+  {q:"Sửa parser nhận mọi kiểu output để chịu được mọi lần đổi model",a:"❌ Sai",why:"Không chữa được chuyện xếp nhầm nhóm."}
+]);
+makeSorter("sortLife",["💚 Active","🥱 Legacy","⏳ Deprecated","🪦 Retired"],[
+  {q:"Đang được hỗ trợ đầy đủ",a:"💚 Active",why:"Trạng thái đầu."},
+  {q:"Không còn được cập nhật, có thể bị deprecated sau này",a:"🥱 Legacy",why:"Anh Lâm Đi Rồi: L."},
+  {q:"Vẫn chạy nhưng đã có ngày ngừng",a:"⏳ Deprecated",why:"Báo trước ít nhất 60 ngày với model công khai."},
+  {q:"Gửi request tới là lỗi",a:"🪦 Retired",why:"Đã ngừng hẳn."}
+]);
+makeSorter("sortCache",["💥 Toàn bộ","🧱 System + messages","💬 Chỉ messages","✅ Không mất gì"],[
+  {q:"Sửa mô tả của một tool",a:"💥 Toàn bộ",why:"Tools đứng đầu prefix → mất cả tools, system, messages."},
+  {q:"Backend Go serialize input_schema với thứ tự key khác",a:"💥 Toàn bộ",why:"API thấy tools đã khác (tools_changed) → sort key trước khi serialize."},
+  {q:"Dòng 'Bây giờ là 14:37' trong system prompt đổi mỗi phút",a:"🧱 System + messages",why:"system_changed → chuyển giờ xuống tin nhắn user."},
+  {q:"Đổi tool_choice",a:"💬 Chỉ messages",why:"Theo bảng làm mất cache."},
+  {q:"Thêm hoặc bớt một ảnh",a:"💬 Chỉ messages",why:"Theo bảng làm mất cache."},
+  {q:"Đổi output_config.effort giữa chừng",a:"💬 Chỉ messages",why:"Messages; với một số model mất cả tools và system → giữ một mức effort mỗi chat."},
+  {q:"Router A/B test chọn một model khác",a:"💥 Toàn bộ",why:"Mỗi model có cache riêng."},
+  {q:"Câu hỏi mới của user nằm sau breakpoint cuối",a:"✅ Không mất gì",why:"Khoá chỉ là hash từ đầu tới breakpoint; phần sau tính giá input thường."}
+]);
+makeSorter("sortTTL",["⏱️ 5 phút","⏰ 1 giờ"],[
+  {q:"Lớp tools + system được đọc liên tục",a:"⏱️ 5 phút",why:"Mỗi lần đọc tự gia hạn miễn phí; 1 giờ chỉ làm ghi đắt 2× input."},
+  {q:"Bảng giá của phòng khám đông khách",a:"⏱️ 5 phút",why:"Đọc liên tục, tự gia hạn."},
+  {q:"Bảng giá phòng khám nhỏ ~30 tin/ngày, tin cách nhau hơn 5 phút",a:"⏰ 1 giờ",why:"'ttl': '1h' để tin sau còn đọc được cache."},
+  {q:"Nội dung dùng lại sau hơn 5 phút nhưng chưa tới 1 giờ",a:"⏰ 1 giờ",why:"Đúng trường hợp của TTL 1 giờ."},
+  {q:"Đề xuất 'cho chắc, đặt 1 giờ cho mọi lớp mọi phòng khám'",a:"⏱️ 5 phút",why:"Bẫy: lớp đọc liên tục giữ 5 phút."}
+]);
+makeSorter("sortCost",["🧊 Prompt caching","📦 Batches API","🎚️ Hạ effort","🎯 Task budget","🚫 Không phải cách tối ưu"],[
+  {q:"Phần đầu prompt lớn, giống nhau, cache_read_input_tokens thấp",a:"🧊 Prompt caching",why:"Đặt breakpoint đúng chỗ."},
+  {q:"Job tóm tắt hội thoại mỗi đêm",a:"📦 Batches API",why:"Không cần kết quả ngay → −50% input và output."},
+  {q:"Chấm điểm hàng loạt, báo cáo",a:"📦 Batches API",why:"Thường xong trong 1 giờ, tối đa 24 giờ."},
+  {q:"Câu hỏi đơn giản mà Claude nghĩ lâu, gọi nhiều tool",a:"🎚️ Hạ effort",why:"Effort áp lên mọi token, gồm thinking và tool call; chạy eval trước."},
+  {q:"Agent nhiều bước, mỗi task tốn số token rất khác nhau",a:"🎯 Task budget",why:"output_config.task_budget, beta, gợi ý chứ không phải trần cứng."},
+  {q:"Hạ max_tokens để hoá đơn rẻ hơn",a:"🚫 Không phải cách tối ưu",why:"Trần cứng; chạm thì câu trả lời bị cắt. Muốn gọn → prompt hoặc effort."},
+  {q:"Câu tra giá và giờ khám (đã chạy lại eval thấy ổn)",a:"🎚️ Hạ effort",why:"Hạ xuống low cho các câu này."}
+]);
+
+/* ===== Calculator ===== */
+(function(){
+  const $=id=>document.getElementById(id);
+  const fmt=x=>'$'+x.toLocaleString('vi-VN',{maximumFractionDigits:x<1?5:0});
+  function go(){
+    const v=id=>parseFloat($(id).value)||0;
+    const w=$('cTtl').value==='1h'?4:2.5;
+    const parts=[['📖 Đọc cache',v('cRead')*0.10],['✍️ Ghi cache',v('cWrite')*w],['📥 Input thường',v('cIn')*2],['🗣️ Output',v('cOut')*10]].map(p=>[p[0],p[1]/1e6]);
+    const per=parts.reduce((s,p)=>s+p[1],0), n=v('cN');
+    const top=parts.slice().sort((a,b)=>b[1]-a[1])[0];
+    $('cRes').innerHTML='Mỗi request: <b>'+fmt(per)+'</b> · Mỗi ngày ('+n.toLocaleString('vi-VN')+' request): <b>'+fmt(per*n)+'</b><br>'+parts.map(p=>p[0]+': '+fmt(p[1]*n)+'/ngày').join(' · ')+'<br>👑 Khoản lớn nhất: <b>'+top[0]+'</b> ('+(per?Math.round(top[1]/per*100):0)+'%)';
+  }
+  function set(a){['cRead','cWrite','cIn','cOut'].forEach((id,i)=>$(id).value=a[i]);$('cTtl').value='5m';go();}
+  $('cBefore').onclick=()=>set([0,21500,0,300]);
+  $('cAfter').onclick=()=>set([21000,0,500,300]);
+  $('cGo').onclick=go;
+  ['cRead','cWrite','cIn','cOut','cN','cTtl'].forEach(id=>$(id).addEventListener('change',go));
+  go();
+})();
+
+/* ===== Clinic ===== */
+(function(){
+  const C=[
+    ["Dặn 'tối đa 120 từ' mà nhận xét dài 90–170 từ","Giới hạn theo số câu hoặc số đoạn (vd đúng ba câu). Model viết từng token, không đếm từ.",""],
+    ["Hoá đơn vượt dự toán ~40% (dự toán theo 3,5 ký tự/token)","Đếm lại bằng count_tokens với đúng model sẽ dùng, trên dữ liệu thật (200 hồ sơ mẫu). Tokenizer mới từ Opus 4.7: +~30% token.",""],
+    ["Chat 600.000 token (chưa chạm trần 1 triệu) nhầm hồ sơ em này sang em khác","Context rot → chọn lọc context: mỗi hồ sơ một chat, chỉ nạp rubric + hồ sơ đó; so hai em nạp đúng hai hồ sơ; compaction (beta) nếu vẫn dài.","❌ Model context window lớn hơn · ❌ Đổi temperature"],
+    ["API 400 invalid_request_error 'prompt is too long'","Riêng input đã vượt context window → bớt thứ đưa vào.",""],
+    ["Câu trả lời dừng giữa chừng, stop_reason model_context_window_exceeded","Input + max_tokens vượt context window (input vẫn lọt nên API nhận request).",""],
+    ["Cùng hồ sơ chấm 10 lần ra 56–64, quanh ngưỡng 60","Rubric có mốc + ví dụ, structured outputs điểm từng tiêu chí (code cộng tổng), mỗi tiêu chí một bước; lấy điểm lần đầu, người đọc lại ca 55–65; đo 30 mẫu × 5 lần.","❌ temperature: 0 · ❌ Pin snapshot cố định · ❌ Gọi lại tới khi hai lần trùng điểm"],
+    ["Thêm temperature/top_p/top_k thì lỗi 400","Opus 4.7+ không nhận giá trị khác mặc định; API 2026-10-21 gửi bất kỳ giá trị là 400 → bỏ hẳn, không có tham số thay thế.",""],
+    ["Code lấy block đầu tiên làm câu trả lời bị sai ở vài hồ sơ","Adaptive thinking: số block thinking đổi theo request → lọc block theo field type.",""],
+    ["stop_reason max_tokens, 1.850/2.000 token là thinking, việc cần suy luận kỹ","Giữ effort high, tăng max_tokens (2.000 → 16.000).","❌ Dặn 'đừng nghĩ lâu' · ❌ thinking disabled (400; thấp nhất between_tools) · ❌ Tăng max_tokens cho mọi request"],
+    ["Hỏi đáp tra cứu chậm 20 giây","Hạ effort xuống low (mức hợp chat, việc cần nhanh) → ~6 giây.","❌ Tăng max_tokens"],
+    ["Muốn câu trả lời ngắn hơn","Dặn trong prompt (theo số câu). Effort không chỉnh độ dài; max_tokens chỉ cắt cụt.","❌ Hạ max_tokens · ❌ Dùng effort làm nút độ dài"],
+    ["Đổi effort giữa cuộc chat làm mất cache","Giữ một mức effort mỗi cuộc chat; thật cần thì per-message effort (beta, không mất cache).",""],
+    ["Sếp: 'cứ dùng model tốt nhất'","Chốt ngưỡng chất lượng, độ trễ, chi phí → eval dữ liệu thật cho vài bậc + vài mức effort → rẻ nhất đạt cả ba → ghi lý do.","❌ Opus vì điểm cao nhất · ❌ Haiku rẻ nhất rồi vá prompt · ❌ Tầm trung cho mọi việc"],
+    ["Đề cho bảng model nhưng không cho ngưỡng","Hỏi ngưỡng trước.",""],
+    ["Hợp đồng: dữ liệu chỉ được xử lý ở Mỹ","Ràng buộc cứng → gạch phương án vi phạm trước. inference_geo: 'us' (chỉ model 4.6+), kiểm usage.inference_geo, tính giá × 1,1. Qua Bedrock/Google Cloud thì dùng endpoint/inference profile.","❌ Cân ràng buộc cứng với chất lượng/giá"],
+    ["inference_geo gửi tới Haiku 4.5 bị 400","Opus/Sonnet/Haiku 4.5 không nhận → chuyển sang model 4.6 trở đi (vd Haiku 5.5) trước hạn.","❌ Ở lại model cũ"],
+    ["Chỉ đổi model ID, mọi request lỗi 400","Đọc migration guide: bỏ temperature/top_p/top_k, prefill → structured outputs, lấy block type text, đếm lại token (+30%).","❌ Đổi ID rồi sửa lỗi dần trên production"],
+    ["Regression eval tổng tăng nhưng khách bị chuyển nhầm tổ","Đọc theo từng nhóm ('đổi size' 94 → 88), thêm định nghĩa + ví dụ cho nhóm tụt, chạy lại; rollout 5% → 50% → 100% với feature flag.","❌ Rollout ngay vì tổng tăng · ❌ Parser nhận mọi output"],
+    ["Model sắp bị ngừng, không biết key nào còn gọi","Console → Usage → Export (API key nào gọi model nào). Báo trước ≥ 60 ngày; bắt đầu đổi sớm.",""],
+    ["Bật caching mà tiền input còn tăng; cache_read ≈ 0, cache_creation cao","Breakpoint nằm trên câu hỏi → layered: một sau tools + system, một sau bảng giá + lịch.","❌ Kéo dài TTL · ❌ Model nhỏ hơn · ❌ Rút ngắn system prompt"],
+    ["Hoá đơn gấp đôi, chưa biết vì sao","Đọc usage từng request + Usage and Cost API (Admin API key) cả tháng → tìm dominant cost driver trước.","❌ Đổi model ngay · ❌ Cắt prompt ngay"],
+    ["Breakpoint đặt đúng mà cache vẫn trượt","Cache diagnostics (previous_message_id) → cache_miss_reason: system_changed (dòng giờ → xuống tin user), tools_changed (sort key schema).",""],
+    ["Prompt ngắn không thấy cache, cũng không lỗi","Dưới mức tối thiểu (Sonnet 5.5: 512 token) API không cache và im lặng → xem cache_creation/cache_read.",""],
+    ["Agent gọi tool liên tục, mỗi lượt thêm ≥ 20 khối, cache trượt","API chỉ tìm ngược 20 khối → thêm breakpoint thủ công giữa hội thoại, đặt từ những lượt đầu.",""],
+    ["Gửi 50 request song song ngay khi bảng giá đổi, cả 50 đều ghi cache","Gửi 1 request trước, chờ response bắt đầu trả về, rồi mới gửi số còn lại.",""],
+    ["Phòng khám ít khách, cache bảng giá luôn hết hạn","'ttl': '1h' cho lớp đó (ghi 2× thay vì 1,25×). Phòng khám đông giữ 5 phút.","❌ 1 giờ cho mọi lớp, mọi phòng khám"],
+    ["Job tóm tắt hội thoại mỗi đêm tốn tiền","Message Batches API: −50% input và output, thường xong trong 1 giờ, tối đa 24 giờ.",""],
+    ["Agent nhiều bước, token mỗi task rất khác nhau","Task budget output_config.task_budget (beta, header task-budgets-2026-03-13), con số gợi ý.","❌ Coi task budget là trần cứng"],
+    ["Sửa xong hoá đơn giảm 88%, giờ output là khoản lớn nhất","Đo lại bằng usage, tối ưu tiếp khoản mới (effort cho câu đơn giản, batch cho job đêm).",""]
+  ];
+  const root=document.getElementById('d5Clinic');
+  const p=document.createElement('p');p.className='sg';p.textContent='Đọc triệu chứng, tự đoán trong đầu trước rồi mới bấm.';root.appendChild(p);
+  C.forEach(c=>{const b=document.createElement('button');b.textContent='🤒 '+c[0];
+    const a=document.createElement('div');a.className='ans';a.innerHTML='<b>✅ '+c[1]+'</b>'+(c[2]?'<br><span style="color:#ff9b9b">'+c[2]+'</span>':'');
+    b.onclick=()=>a.classList.toggle('on');root.appendChild(b);root.appendChild(a);});
+})();
+
+/* ===== Quiz ===== */
+(function(){
+  const Q=[
+   ["5.1","Prompt dặn 'nhận xét tối đa 120 từ' nhưng độ dài thực tế 90–170 từ. Cách sửa tốt nhất?",["Viết 'tối đa 120 từ' bằng chữ in hoa","Giới hạn theo số câu, vd 'đúng ba câu'","Hạ max_tokens xuống 120","Hạ effort xuống low"],1,"Model viết từng token và không đếm từ lúc viết."],
+   ["5.1","Dự toán theo '1 token ≈ 3,5 ký tự', hoá đơn trên Sonnet 5.5 vượt ~40%. Nên làm gì?",["Đổi sang model context lớn hơn","Đếm token bằng count_tokens với đúng model sẽ dùng, trên dữ liệu thật","Dùng quy tắc 4 ký tự/token","Bật compaction"],1,"Quy tắc 3,5 ký tự chỉ đúng tiếng Anh trên model cũ; tokenizer mới ra nhiều token hơn."],
+   ["5.1","Từ model nào trở đi Claude dùng tokenizer mới, ra nhiều hơn khoảng 30% token?",["Claude Haiku 4.5","Claude Sonnet 4.5","Claude Opus 4.7","Claude Opus 4.5"],2,""],
+   ["5.1","Câu nào ĐÚNG về endpoint token counting?",["Tính tiền như input token","Miễn phí, có rate limit riêng, kết quả là ước lượng","Chính xác tuyệt đối so với lúc gửi thật","Không đếm được PDF và ảnh"],1,"Gửi đúng nội dung request thật; đếm theo tokenizer của model chỉ định."],
+   ["5.1","Phần prompt đã được cache thì trong context window thế nào?",["Không chiếm chỗ","Vẫn chiếm chỗ như thường, chỉ rẻ hơn","Chiếm một nửa","Chỉ chiếm khi cache trượt"],1,""],
+   ["5.1","Trên Sonnet 5.5, thinking của các lượt trước trong hội thoại thì sao?",["Bị xoá","Được giữ lại và tính như input","Tính như output","Không tính vào context"],1,""],
+   ["5.1","Chat hỏi đáp mang hơn 600.000 input token (Sonnet 5.5 có 1 triệu), trợ lý kể nhầm hoàn cảnh em khác. Chọn?",["Dùng model có context window lớn hơn","Đặt temperature thấp hơn","Mỗi hồ sơ một chat, chỉ nạp rubric và đúng hồ sơ đó; compaction nếu vẫn dài","Tăng max_tokens"],2,"Context rot: lỗi ở thứ đưa vào context, không phải ở trần."],
+   ["5.1","Riêng input đã vượt context window thì API làm gì?",["Lỗi 400 invalid_request_error 'prompt is too long'","stop_reason max_tokens","stop_reason model_context_window_exceeded","Tự cắt bớt input"],0,""],
+   ["5.1","Input nằm trong context window nhưng input + max_tokens vượt thì sao?",["Lỗi 400","API vẫn nhận; câu trả lời có thể dừng giữa chừng, stop_reason model_context_window_exceeded","Lỗi 429","API tự giảm max_tokens và báo cảnh báo"],1,""],
+   ["5.1","Một hồ sơ chấm 10 lần ra 56–64 quanh ngưỡng 60. Đáp án đúng?",["Đặt temperature: 0","Chuyển sang snapshot cố định của model","Gọi lại tới khi hai lần liên tiếp trùng điểm","Rubric có mốc + ví dụ, schema điểm từng tiêu chí; lấy điểm lần đầu, người đọc lại ca sát ngưỡng, đo độ dao động"],3,""],
+   ["5.1","Vì sao 'pin a fixed model snapshot' không chữa được điểm dao động?",["Vì snapshot đắt hơn","Vì claude-sonnet-5-5 vốn đã là snapshot cố định; lệch đến từ lấy mẫu ở mỗi lần gọi","Vì snapshot không hỗ trợ schema","Vì snapshot bị retired"],1,""],
+   ["5.1","Gửi temperature: 0.5 tới Sonnet 5.5 thì sao?",["Chạy bình thường","Lỗi 400 (mọi model từ Opus 4.7 trở đi không nhận giá trị khác mặc định)","Bị bỏ qua","Tự chuyển thành top_p"],1,""],
+   ["5.1","Từ API version 2026-10-21, gửi top_k ở đúng giá trị mặc định thì sao?",["Không sao","Lỗi 400: chỉ cần gửi một trong temperature, top_p, top_k ở bất kỳ giá trị nào","Chỉ cảnh báo","Được thay bằng effort"],1,"Không có tham số nào thay chỗ chúng."],
+   ["5.1","Trong quy trình chịu dao động, 'chấm lại' khi phúc khảo nên là gì?",["Gọi model thêm 3 lần lấy trung bình","Hội đồng chấm tay; điểm lần chấm đầu của model là điểm chính thức","Gọi model với effort max","Tăng temperature"],1,"Hồ sơ 55–65 luôn có một thành viên đọc lại."],
+   ["5.1","Log: stop_reason 'max_tokens', output 2.000, thinking_tokens 1.850, chấm hồ sơ có mâu thuẫn. Chọn?",["Dặn system prompt 'không cần suy nghĩ lâu'","thinking: {'type': 'disabled'}","Giữ effort high, tăng max_tokens (lên 16.000)","Tăng max_tokens cho mọi request"],2,"Việc cần suy luận thì nới trần."],
+   ["5.1","Gửi thinking: {'type': 'disabled'} tới Sonnet 5.5?",["Tắt thinking","Lỗi 400; giá trị thấp nhất nhận là between_tools","Giảm thinking một nửa","Chỉ cảnh báo"],1,""],
+   ["5.1","Hỏi đáp chỉ tra lại nhận xét đã có mà mất 20 giây. Chọn?",["Hạ effort xuống low","Tăng max_tokens","Dùng model context lớn hơn","Đặt temperature 0"],0,"Còn khoảng 6 giây."],
+   ["5.1","Câu nào ĐÚNG về effort?",["Là trần cứng số token output","Tín hiệu mềm, ảnh hưởng chữ, tool call và thinking; không bảo đảm số token, không phải nút chỉnh độ dài","Chỉ ảnh hưởng thinking","Là nút chỉnh độ dài câu trả lời"],1,""],
+   ["5.1","Mức effort mặc định trên Sonnet 5.5 và số mức?",["medium; 3 mức","high; 5 mức low, medium, high, xhigh, max","max; 4 mức","low; 5 mức"],1,""],
+   ["5.1","Thinking token có tính tiền khi app không hiển thị thinking không?",["Không","Có: tính vào max_tokens và tính giá như output token","Tính như input","Tính nửa giá"],1,""],
+   ["5.1","Muốn mỗi lượt chat một mức effort mà không mất prompt cache?",["Đổi output_config.effort ở mỗi request","Per-message effort (beta)","Dặn trong prompt","Không thể"],1,"Đổi effort của request giữa chat có thể làm mất cache các lượt trước."],
+   ["5.2","Sếp bảo 'cứ dùng model tốt nhất'. Việc đầu tiên?",["Chọn Fable 5.2","Chốt ngưỡng chất lượng, độ trễ và chi phí","Chọn Opus 5.5","Chọn Haiku rồi vá prompt"],1,"'Tốt nhất' chưa phải là một yêu cầu."],
+   ["5.2","Ngưỡng ≥90% đạt rubric, 95% xong trong 30s, ≤3 cent. Haiku 78%/6s/0,1c; Sonnet medium 92%/14s/2c; Sonnet high 93%/22s/2,3c; Opus 94%/25s/4c. Chọn?",["Opus 5.5","Sonnet 5.5 effort high","Sonnet 5.5 effort medium","Haiku 5.5"],2,"Rẻ nhất đạt cả ba ngưỡng."],
+   ["5.2","Vì sao loại Opus 5.5 (94%, 4 cent) trong bảng trên?",["Quá 30 giây","Vượt ngân sách 3 cent, gấp đôi Sonnet, đổi lấy 2 điểm yêu cầu không đòi","Không đạt rubric","Không hỗ trợ effort"],1,""],
+   ["5.2","Vì sao 'chọn Haiku rồi thêm ví dụ vào prompt tới khi đạt' sai ở đây?",["Haiku không đọc được tiếng Anh","78% còn cách ngưỡng 12 điểm, chưa có bằng chứng, trong khi đã có phương án đạt cả ba","Haiku không có effort","Haiku đắt hơn"],1,"Bắt đầu từ rẻ rồi nâng bậc là cách hợp lệ, nhưng không trong tình huống này."],
+   ["5.2","Giá Sonnet 5.5 mỗi triệu token (input/output)?",["$0,10 / $0,50","$2 / $10","$4 / $20","$8 / $40"],1,""],
+   ["5.2","Bậc nào cho suy luận khó nhất và agent chạy hàng giờ?",["Haiku 5.5","Sonnet 5.5","Opus 5.5","Fable 5.2"],3,"$8 input, $40 output; độ trễ trung bình."],
+   ["5.2","Pipeline phân loại 40.000 email/ngày nên chạy bậc nào?",["Opus","Một model tầm trung dùng cho mọi việc","Haiku","Fable"],2,"Đơn giản, khối lượng lớn, cần nhanh."],
+   ["5.2","Mỗi nháp 6.000 token input + 800 token output trên Sonnet 5.5 tốn bao nhiêu?",["0,2 cent","2 cent","4 cent","20 cent"],1,"6.000 × $2 + 800 × $10 trên 1 triệu."],
+   ["5.2","Trước khi đổi sang bậc model khác, nên thử gì?",["Đổi mức effort","Đặt temperature","Dùng prefill","Đổi inference_geo"],0,""],
+   ["5.2","Hợp đồng: dữ liệu chỉ xử lý ở Mỹ, gọi Claude API trực tiếp. Dùng gì và kiểm ở đâu?",["inference_geo: 'us'; kiểm usage.inference_geo","inference_geo: 'global'","Dặn trong system prompt","Header region"],0,""],
+   ["5.2","Gửi inference_geo: 'us' tới Haiku 4.5 thì sao?",["Chạy ở Mỹ","Lỗi 400 vì inference_geo chỉ có từ thế hệ 4.6","Bị bỏ qua, chạy global","Chạy ở Mỹ nhưng giá × 2"],1,"Opus 4.5, Sonnet 4.5, Haiku 4.5 đều không nhận."],
+   ["5.2","Chạy Claude qua Amazon Bedrock, vùng xử lý do đâu quyết định?",["inference_geo","Endpoint hoặc inference profile của nền tảng","usage.inference_geo","Không chọn được"],1,"Tương tự với Claude Models on Google Cloud."],
+   ["5.2","Chỉ chạy ở Mỹ thì giá thay đổi thế nào (model 4.6 trở đi)?",["Không đổi","Mọi loại token × 1,1","× 2","Chỉ output × 1,1"],1,"Soạn nháp 2 cent → 2,2 cent."],
+   ["5.2","Ràng buộc cứng xử lý thế nào khi so phương án?",["Cân với chất lượng và giá","Gạch phương án vi phạm khỏi bảng trước khi so sánh","Cho điểm trọng số","Bỏ qua nếu phương án rẻ"],1,""],
+   ["5.2","Đổi Haiku 4.5 → 5.5 chỉ bằng model ID, mọi request lỗi 400. Lỗi đầu tiên?",["Thiếu API key","Code còn gửi temperature: 0; phải bỏ hẳn temperature, top_p, top_k","Prompt quá dài","Sai inference_geo"],1,""],
+   ["5.2","Code cũ dùng prefill '{' để ra JSON. Trên Haiku 5.5?",["Chạy bình thường","Lỗi 400 → chuyển sang structured outputs","Phải prefill '['","Tự bỏ qua prefill"],1,""],
+   ["5.2","content[0].text lỗi ở một số request Haiku 5.5. Vì sao?",["Response rỗng","Response có thể mở đầu bằng thinking block → lấy block có type là text","Bị rate limit","Do inference_geo"],1,""],
+   ["5.2","Haiku 4.5: 80 triệu token input/ngày × $1 = $80. Haiku 5.5 (tokenizer +30%, $0,10, vùng Mỹ × 1,1) khoảng?",["~$8","~$11,4","~$80","~$104"],1,"~104 triệu × $0,10 × 1,1."],
+   ["5.2","Regression eval: chung 96,1% → 97,4%, nhóm 'đổi size' 94% → 88%. Làm gì?",["Rollout 100% vì tổng tăng","Sửa prompt cho nhóm tụt (định nghĩa hai nhóm + ví dụ), chạy lại, rồi rollout từng phần","Ở lại Haiku 4.5","Sửa parser nhận mọi output"],1,"Sau sửa 'đổi size' lên 96%, nhóm khác không tụt."],
+   ["5.2","Rollout đúng cách?",["100% ngay ngày đầu","5% → 50% → 100%, theo dõi số email bị chuyển tổ, có feature flag quay lại","Chạy song song mãi","Chỉ test staging rồi 100%"],1,""],
+   ["5.2","Model ID không có ngày như claude-haiku-5-5 là gì?",["Alias trỏ tới bản mới nhất","Snapshot cố định: weights không đổi, bản mới luôn có ID mới","Bản beta","Bản tự cập nhật hàng tháng"],1,"Hạ tầng (router, bộ lọc an toàn) vẫn có thể làm kết quả lệch chút ít."],
+   ["5.2","Trạng thái 'vẫn chạy nhưng đã có ngày ngừng'?",["Active","Legacy","Deprecated","Retired"],2,""],
+   ["5.2","Anthropic báo trước ít nhất bao lâu khi ngừng một model công khai?",["30 ngày","60 ngày","90 ngày","14 ngày"],1,""],
+   ["5.2","Làm sao biết API key nào còn gọi model sắp ngừng?",["Hỏi từng đội","Console → Usage → Export","count_tokens","usage.inference_geo"],1,""],
+   ["5.2","Phải rời Haiku 4.5 trước 1/9. Phương án nào SAI?",["Làm checklist migration","Đổi model ID rồi theo dõi lỗi trên production","Regression eval theo nhóm","Rollout từng phần có feature flag"],1,""],
+   ["5.3","Hoá đơn tháng này gấp đôi. Việc đầu tiên?",["Bật prompt caching","Chuyển model rẻ hơn","Đọc usage để biết tiền vào input, ghi cache, đọc cache hay output","Cắt system prompt"],2,""],
+   ["5.3","Mọi request: cache_creation_input_tokens 21.500, cache_read_input_tokens 0. Nghĩa là?",["Cache trúng tốt","Lần nào cũng ghi mà không đọc lại: breakpoint nằm trên phần đổi mỗi request","Prompt dưới mức tối thiểu","Hết TTL"],1,"Ghi mà không đọc đắt hơn 25% so với không cache."],
+   ["5.3","Giá đọc cache trên Sonnet 5.5?",["$0,10/triệu (0,05 × input)","$2,50/triệu","$4/triệu","$2/triệu"],0,""],
+   ["5.3","Giá ghi cache trên Sonnet 5.5 với TTL 5 phút và 1 giờ?",["$2,50 và $4","$4 và $2,50","$2 và $2","$0,10 và $0,20"],0,"1,25 × và 2 × giá input."],
+   ["5.3","Tổng input của một request bằng?",["input_tokens","input_tokens + cache_creation_input_tokens + cache_read_input_tokens","input_tokens + output_tokens","cache_read_input_tokens"],1,""],
+   ["5.3","Breakpoint sau câu hỏi, cache_read ≈ 0. Giảm chi phí mà KHÔNG đổi câu trả lời?",["Kéo dài TTL","Chuyển model nhỏ hơn","Rút ngắn system prompt và mô tả tool","Một breakpoint sau tools + system, một sau bảng giá + lịch"],3,"Caching chỉ đổi cách tính tiền, không đổi nội dung Claude đọc."],
+   ["5.3","Xem token cả tháng gom theo model, workspace, API key?",["Usage and Cost API bằng Admin API key (tích hợp mới: Usage and Cost Analytics API)","count_tokens","Key gọi model thường","cache diagnostics"],0,"Endpoint /v1/organizations/usage_report/messages, đã cũ nhưng còn hỗ trợ."],
+   ["5.3","API ghép prefix theo thứ tự nào?",["system → tools → messages","tools → system → messages","messages → system → tools","Tuỳ request"],1,""],
+   ["5.3","Mỗi request tối đa bao nhiêu breakpoint, breakpoint có tốn tiền không?",["2, có","4, không","4, có","Không giới hạn, không"],1,"Chỉ trả cho phần ghi, đọc và phần không vào cache."],
+   ["5.3","Prompt ngắn hơn mức tối thiểu (Sonnet 5.5: 512 token)?",["Lỗi 400","Không cache và không báo lỗi; kiểm cache_creation/cache_read trong usage","Cache một phần","API tự đệm cho đủ"],1,""],
+   ["5.3","Prompt có nhiều lớp đổi theo tần suất khác nhau → kiểu breakpoint?",["Single","Layered","Rolling","Không cần breakpoint"],1,"Một lớp đổi thì chỉ lớp đó và các lớp sau ghi lại."],
+   ["5.3","Câu nào ĐÚNG về automatic caching?",["Phải đặt cache_control ở từng khối","Field cache_control ở cấp request; API tự đặt breakpoint ở khối cuối có thể cache và dời theo hội thoại; chiếm 1 trong 4 chỗ","Không dùng chung được với breakpoint thủ công","Chỉ có trong Batches"],1,""],
+   ["5.3","Agent gọi tool liên tục, mỗi lượt thêm hơn 20 khối, cache trượt. Sửa?",["TTL 1 giờ","Đặt thêm breakpoint thủ công giữa hội thoại, ngay từ những lượt đầu","Giảm số tool","Đổi model"],1,"API chỉ tìm ngược tối đa 20 khối."],
+   ["5.3","50 request song song gửi ngay khi bảng giá đổi, cả 50 đều ghi cache. Sửa?",["Gửi 1 request trước, chờ response bắt đầu trả về rồi gửi số còn lại","TTL 1 giờ","Thêm breakpoint","Batches API"],0,""],
+   ["5.3","Đã dời breakpoint, cache_miss_reason báo system_changed. Nguyên nhân thường gặp và sửa?",["System prompt có dòng giờ đổi mỗi phút → chuyển giờ xuống tin nhắn user","Câu hỏi đổi → bỏ câu hỏi","Model đổi → pin model","Ảnh đổi → bỏ ảnh"],0,""],
+   ["5.3","tools_changed dù không ai sửa (backend Go). Sửa?",["Bỏ tool","Sắp xếp key của input_schema trước khi serialize","Đổi TTL","Dùng tool_choice"],1,"Giữ tools và system giống hệt tới từng byte."],
+   ["5.3","Bật cache diagnostics thế nào?",["Header cache-debug","Gửi object diagnostics; request đầu previous_message_id null, request sau điền id response trước","Đọc log Console","Gọi count_tokens"],1,"API trả cache_miss_reason."],
+   ["5.3","Đổi tool_choice hoặc thêm một ảnh thì cache mất từ đâu?",["Toàn bộ","System và messages","Messages","Không mất"],2,""],
+   ["5.3","Router A/B test chọn model khác cho một request thì cache?",["Giữ nguyên","Mất toàn bộ vì mỗi model có cache riêng","Chỉ mất messages","Mất system"],1,""],
+   ["5.3","Phòng khám nhỏ ~30 tin/ngày, tin cách nhau hơn 5 phút. Chọn?",["'ttl': '1h' cho lớp bảng giá của họ","1 giờ cho mọi lớp mọi phòng khám","Tắt caching","Batches API"],0,"Giá ghi 2 × input thay vì 1,25 ×, bù lại tin sau đọc được cache."],
+   ["5.3","Vì sao không dùng TTL 1 giờ cho lớp tools + system?",["Không hỗ trợ","Lớp này đọc liên tục, cache 5 phút tự gia hạn miễn phí; 1 giờ chỉ làm ghi đắt hơn","1 giờ làm đổi câu trả lời","Vượt 4 breakpoint"],1,""],
+   ["5.3","Sau sửa, chi phí ngày ≈ $3.405 → ≈ $402. Khoản lớn nhất mới là?",["Output $180","Ghi lại cache $36","Đọc cache $126","Input sau breakpoint $60"],0,"Giảm ~88%; đo lại rồi tối ưu tiếp."],
+   ["5.3","ITPM (giới hạn input token mỗi phút) tính những gì?",["Mọi input","Input chưa cache + phần ghi cache, không tính phần đọc cache","Chỉ output","Chỉ phần đọc cache"],1,""],
+   ["5.3","Job tóm tắt hội thoại mỗi đêm. Chọn và đặc điểm?",["Message Batches API: −50% input và output, thường xong trong 1 giờ, tối đa 24 giờ","Hạ effort","Task budget","Tăng max_tokens"],0,"Cộng dồn với giá cache, nhưng cache trong batch chỉ best-effort."],
+   ["5.3","Agent nhiều bước, mỗi task tốn token rất khác nhau. Chọn?",["max_tokens thấp","Task budget output_config.task_budget (beta, header task-budgets-2026-03-13), con số gợi ý","Batches","TTL 1 giờ"],1,"Không phải trần cứng."],
+   ["5.3","Hạ max_tokens có phải cách tối ưu chi phí?",["Có, cách tốt nhất","Không: chỉ là trần cứng, chạm thì câu trả lời bị cắt; muốn gọn thì dặn prompt hoặc hạ effort","Có nếu dùng batch","Có với Haiku"],1,""],
+   ["5.3","Định hạ effort xuống low cho câu tra giá, giờ khám. Cần làm gì trước?",["Không cần gì","Chạy lại bộ eval vì effort thấp có thể làm câu trả lời sơ sài hơn","Đổi model","Tắt caching"],1,""]
+  ];
+  const ALL=Q.map(x=>({t:x[0],q:x[1],o:x[2],a:x[3],why:x[4]||''}));
+  const tagColor={'5.1':'c-grn','5.2':'c-blu','5.3':'c-pink'};
+  const root=document.getElementById('quiz'),sc=document.getElementById('score'),flt=document.getElementById('qFilter');
+  function render(){
+    root.innerHTML='';let score=0,done=0;
+    const f=flt.value;
+    const list=ALL.filter(x=>f==='all'||x.t===f).sort(()=>Math.random()-.5);
+    sc.textContent='Điểm: 0 / '+list.length;
+    list.forEach((it,qi)=>{
+      const d=document.createElement('div');d.className='q';
+      d.innerHTML='<span class="chip '+tagColor[it.t]+'">'+it.t+'</span> <b>Câu '+(qi+1)+'.</b> '+it.q;
+      const why=document.createElement('div');why.className='why';why.textContent='💡 '+(it.why||'Xem lại phần '+it.t+'.');
+      let answered=false;
+      const opts=it.o.map((t,i)=>({t,ok:i===it.a})).sort(()=>Math.random()-.5);
+      const rightIdx=opts.findIndex(x=>x.ok);
+      opts.forEach((op,oi)=>{
+        const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+        b.onclick=()=>{
+          if(answered)return;answered=true;done++;
+          if(oi===rightIdx){b.classList.add('right');score++;}
+          else{b.classList.add('wrong');d.querySelectorAll('.opt')[rightIdx].classList.add('right');}
+          why.style.display='block';
+          const pct=score/list.length;
+          sc.textContent='Điểm: '+score+' / '+list.length+' (đã làm '+done+')'+(done===list.length?(pct>=.85?'  🏆 Sẵn sàng đi thi!':pct>=.65?'  👍 Khá, xem lại câu sai':'  📚 Đọc lại phần bẫy đề'):'');
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(why);root.appendChild(d);
+    });
+  }
+  document.getElementById('qShuffle').onclick=()=>{render();root.scrollIntoView();};
+  flt.onchange=render;
+  render();
+})();
+</script>
+</body>
+</html>
