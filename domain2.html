@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F Domain 2 – Applications and Integration (2.1 · 2.2 · 2.3 · 2.4) – bản nhớ lâu</title>
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+
+.p21{background:linear-gradient(135deg,#1f6b3a,#0f3d2a)}
+.p22{background:linear-gradient(135deg,#6b4a1f,#3d2a0f)}
+.p23{background:linear-gradient(135deg,#1f4f6b,#132f4a)}
+.p24{background:linear-gradient(135deg,#6b1f4f,#3d0f2f)}
+.ev-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ev{padding:6px 10px;border-radius:10px;border:2px solid #3b4388;background:var(--card2);font-family:Consolas,monospace;font-size:13px;opacity:.35;transition:.2s}
+.ev.on{opacity:1;border-color:var(--yel)}
+.ev.stop-old{border-color:var(--red);background:#3a1226;opacity:1}
+.ev.stop-new{border-color:var(--grn);background:#0e3a2c;opacity:1}
+.screen{background:#fff;color:#222;border-radius:12px;padding:10px 12px;min-height:60px;font-size:14px;margin-top:6px}
+.sorter .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card2);border:2px solid #3b4388;border-radius:12px;padding:8px 10px;margin:6px 0}
+.sorter .item .txt{flex:1;min-width:220px}
+.sorter .item button{background:#555ea8;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.sorter .item.ok{border-color:var(--grn);background:#0e3a2c}
+.sorter .item.no{border-color:var(--red);background:#3a1226}
+.sorter .fb{width:100%;font-size:13px;color:var(--yel);display:none}
+.sorter .item.ok .fb,.sorter .item.no .fb{display:block}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="pa" href="index.html">🏠 Trang chủ</a>
+  <a class="pa" href="#p21">🌾 2.1</a><a href="#b1">🐟 Không nhớ</a><a href="#b2">📸 Ảnh</a><a href="#b3">🔧 Tool+Thinking</a><a href="#b4">📺 Stream</a><a href="#b5">📋 JSON</a><a href="#b6">📦 Batch</a>
+  <a class="pa" href="#p22">⚖️ 2.2</a><a href="#c1">🏢 Surface</a><a href="#c2">🧪 tool_result</a><a href="#c3">🕳️ ZDR</a><a href="#c4">📐 Schema</a><a href="#c5">🔑 Session</a>
+  <a class="pa" href="#p23">💊 2.3</a><a href="#d1">🗂️ File nào đi đâu</a><a href="#d2">📌 Pin model</a><a href="#d3">🏷️ Version prompt</a><a href="#d4">🧩 Plugin+CI</a>
+  <a class="pa" href="#p24">👔 2.4</a><a href="#e1">🏁 message_stop</a><a href="#e2">🚑 Retry</a><a href="#e3">📁 Files API</a>
+  <a class="pa" href="#tc">🎯 Chọn gì</a><a class="pa" href="#quizSec">🎮 Quiz</a><a class="pa" href="#sheet">📄 Cheat sheet</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🌾⚖️💊👔</div>
+  <h1>DOMAIN 2: BỐN CÔNG TY, MỘT CON GẤU</h1>
+  <p><b>CCDV-F · Domain 2 · Applications and Integration · 20% đề (domain nặng nhất!)</b><br>
+  🐻‍❄️ <b>Gấu Bắc Cực (Claude)</b> lần này đi làm thuê cho 4 công ty. Gấu bị <b>mất trí nhớ sau mỗi request</b>, đọc <b>mọi thứ</b> người ta nhét vào tay, và chỉ hiểu đúng khi bạn đưa đồ vào đúng hộp.</p>
+  <div class="grid g4" style="max-width:980px;margin:16px auto 0;text-align:left">
+    <a href="#p21" class="card" style="text-decoration:none;color:inherit;border-color:var(--grn)"><span class="big-em">🌾</span><br><b>2.1 App Hỏi Bệnh Cây</b><br><span class="sg">Cách dựng request: hội thoại, ảnh, tool, thinking, stream, JSON, batch</span></a>
+    <a href="#p22" class="card" style="text-decoration:none;color:inherit;border-color:var(--org)"><span class="big-em">⚖️</span><br><b>2.2 Công Ty Luật</b><br><span class="sg">Surface, ranh giới dữ liệu, ZDR, schema, session</span></a>
+    <a href="#p23" class="card" style="text-decoration:none;color:inherit;border-color:var(--blu)"><span class="big-em">💊</span><br><b>2.3 Chuỗi Nhà Thuốc</b><br><span class="sg">"Máy tao chạy mà!": cấu hình, pin model, version, CI</span></a>
+    <a href="#p24" class="card" style="text-decoration:none;color:inherit;border-color:var(--pink)"><span class="big-em">👔</span><br><b>2.4 Nền Tảng Tuyển Dụng</b><br><span class="sg">Stream xong thật chưa, retry theo loại lỗi, Files API</span></a>
+  </div>
+  <div class="mnemo" style="max-width:980px;margin:16px auto"><div class="t">Sợi chỉ đỏ của cả Domain 2</div><div class="q">"ĐỌC TÍN HIỆU, ĐẶT ĐÚNG HỘP, GHI VÀO REPO" 📡📦🗂️<br><span style="font-size:15px;font-weight:600">Lỗi ở domain này gần như không bao giờ do prompt. Nó do cách dựng request, do đọc sai tín hiệu API trả về, hoặc do cấu hình chỉ nằm trên một máy.</span></div></div>
+  <p class="sg">👉 Bấm thẻ để lật · 5 trò tương tác: xem stream chạy từng event, xếp việc vào batch hay gọi ngay, file đi về đâu, phân loại lỗi, bỏ file vào đúng block · Quiz và cheat sheet ở cuối trang.</p>
+</header>
+
+<!-- ############################## 2.1 ############################## -->
+<div class="part p21" id="p21"><span class="em">🌾📱</span><h2>2.1 · APP HỎI BỆNH CÂY</h2>
+<p>Cơ chế Messages API: dựng request đúng cho hội thoại, ảnh, tool, thinking, streaming, JSON và batch</p>
+<p class="sg" style="color:#d6ffe4">Bối cảnh: trung tâm khuyến nông, 12.000 nông dân, khoảng 2.000 câu hỏi mỗi ngày (1.400 câu kèm ảnh). Model claude-sonnet-5-5. System prompt là sổ tay sâu bệnh dài 6.000 token. Hai tool: <code>tra_thuoc</code>, <code>thoi_tiet</code>. Có phiếu ca bệnh, và mỗi đêm có job vẽ bản đồ dịch bệnh.</p></div>
+
+<section>
+  <div class="card"><h3>🧱 Một request có 5 phần</h3>
+    <div class="flow">
+      <div class="node">🧰 tools<small>định nghĩa tool, strict</small></div>
+      <div class="node">📜 system<small>chỉ dẫn chung</small></div>
+      <div class="node n-claude">💬 messages<small>user/assistant xen kẽ: text, image, tool_use, tool_result, thinking</small></div>
+      <div class="node">⚙️ output_config<small>effort · format: json_schema</small></div>
+      <div class="node n-hook">💾 cache_control<small>lưu prefix, đọc lại rẻ hơn</small></div>
+    </div>
+    <div class="flow">
+      <div class="node n-ok">⚡ Gọi ngay<small>messages.create → 1 message<br>messages.stream → từng event</small></div>
+      <div class="node n-hook">📦 Batch<small>batches.create, gắn custom_id<br>rẻ một nửa, tối đa 24 giờ</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="b1">
+  <div class="ch"><div class="num">B1</div><h2>Gấu Cá Vàng 🐟: API không nhớ gì<small>Cấu trúc message · prompt caching</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: hỏi tiếp "Vậy phun lúc nào thì được?" thì Gấu hỏi lại "Cây gì?"</h3>
+    <p>Trong 620 câu hỏi nối tiếp có <b>230 câu</b> Gấu hỏi lại. Lý do: code chỉ gửi <code>messages=[{"role":"user","content": tin_moi}]</code>.</p>
+    <div class="vs">
+      <div class="fighter f-bear"><span class="em">🐟</span><h3>Messages API là STATELESS</h3><p>Mỗi request phải <b>tự mang theo toàn bộ hội thoại</b>. Claude chỉ biết những gì nằm trong request đó.</p></div>
+      <div class="mid">→</div>
+      <div class="fighter f-robot"><span class="em">📒</span><h3>Sửa: gửi cả lịch sử</h3><p><code>lich_su.append(user)</code> → gọi API với <code>messages=lich_su</code> → <code>lich_su.append(assistant: resp.content)</code></p></div>
+    </div>
+    <ul>
+      <li><b>user/assistant xen kẽ</b>. Hai message cùng role đứng liền nhau thì API gộp thành một lượt.</li>
+      <li>System prompt nằm ở <b>tham số <code>system</code> riêng</b>. Trên model mới (Sonnet 5.5), có thể chèn message <code>role: "system"</code> giữa chừng, ngay sau một lượt user, miễn là nó <b>không đứng đầu danh sách</b>.</li>
+      <li><code>content</code> là một chuỗi hoặc một mảng khối (text, image, tool_use, tool_result, thinking). Chuỗi chỉ là cách viết tắt của 1 khối text.</li>
+      <li><code>max_tokens</code> là số token tối đa Claude được <b>viết ra</b> trong một response.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>🏺 4 món "đồ cổ" bị Sonnet 5.5 báo lỗi 400: "NHIỆT · MỒI · NGÂN · ÉP"</h3>
+    <div class="grid g4">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🌡️</span><b>NHIỆT</b><small>temperature / top_p / top_k</small></div><div class="b">400 khi giá trị khác mặc định. Từ API version <b>2026-10-21</b> thì 400 với <b>mọi</b> giá trị → <b>bỏ hẳn</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🪱</span><b>MỒI</b><small>prefill</small></div><div class="b">Message cuối là assistant (vd "Chẩn đoán:") để Claude viết tiếp → 400 từ model <b>4.6</b> → dùng <b>structured output</b> hoặc chỉ dẫn trong system prompt.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">💰</span><b>NGÂN</b><small>budget_tokens</small></div><div class="b"><code>thinking={"type":"enabled","budget_tokens":8000}</code> → 400 từ model <b>4.7</b> → bỏ đi (thinking đã bật sẵn), chỉnh bằng <b>effort</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🫸</span><b>ÉP</b><small>tool_choice ép gọi tool</small></div><div class="b"><code>tool_choice={"type":"tool",...}</code> → 400 trên <b>mọi</b> request → để <b>auto</b>, viết rõ trong mô tả tool khi nào cần gọi.</div></div></div>
+    </div>
+  </div>
+
+  <div class="card"><h3>📠 Prompt caching = "Photocopy sẵn phần đầu"</h3>
+    <p>Gửi cả lịch sử thì request dài dần. Cache lưu <b>phần đầu (prefix)</b> của request. Request sau có phần đầu giống hệt thì đọc lại từ cache, giá <b>$0,10</b> mỗi triệu token thay vì <b>$2</b> (Sonnet 5.5).</p>
+<pre>resp = client.messages.create(model=<span class="s">"claude-sonnet-5-5"</span>, max_tokens=2048,
+    system=SO_TAY, tools=TOOLS, messages=lich_su,
+    <span class="hl">cache_control={"type": "ephemeral"}</span>)   <span class="c"># automatic caching: breakpoint tự dời tới khối cuối</span></pre>
+    <div class="mnemo"><div class="t">Thứ tự ghép prefix</div><div class="q">TOOLS → SYSTEM → MESSAGES · "Tôi Sợ Mẹ" 😱<br><span style="font-size:15px">Đổi phần nào thì cache mất <b>từ phần đó trở về sau</b>.</span></div></div>
+    <div class="grid g3">
+      <div class="card" style="background:var(--card2)"><b>🔧 Đổi định nghĩa tool</b><br>→ mất cache <b>cả request</b></div>
+      <div class="card" style="background:var(--card2)"><b>🖼️ Thêm/bớt 1 ảnh</b><br>→ chỉ mất cache phần <b>messages</b></div>
+      <div class="card" style="background:var(--card2)"><b>🧠 Đổi thinking/effort giữa các lượt</b><br>→ mất ít nhất phần <b>messages</b></div>
+    </div>
+    <ul>
+      <li>⏳ Cache sống <b>5 phút</b>, được làm mới mỗi lần có request đọc nó.</li>
+      <li>📏 Sonnet 5.5: phần cache phải <b>≥ 512 token</b>. Ngắn hơn thì API <b>không cache và cũng không báo lỗi</b>.</li>
+      <li>🔍 Kiểm cache trúng chưa: <code>usage.cache_read_input_tokens</code> (đọc từ cache) và <code>cache_creation_input_tokens</code> (vừa ghi vào). Cả hai bằng 0 là request đó không được cache.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: hội thoại 14 lượt, tiền input tăng dần</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Chỉ giữ 2 tin nhắn cuối</b><br>Gấu lại quên ảnh và bệnh đã nói ở đầu hội thoại, đúng lỗi vừa sửa.</div>
+      <div class="trap"><b class="h">❌ Tóm tắt hội thoại sau mỗi lượt</b><br>Tốn thêm một request mỗi lượt, và tóm tắt dễ rơi mất liều thuốc, ngày phun.</div>
+      <div class="trap"><b class="h">❌ Chuyển mọi lượt sang Batch</b><br>Kết quả có thể mất 24 giờ, trong khi nông dân đang cầm điện thoại chờ.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> giữ nguyên cả lịch sử và <b>bật prompt caching</b> cho phần không đổi.</div>
+  </div>
+</section>
+
+<section id="b2">
+  <div class="ch"><div class="num">B2</div><h2>Cho Gấu xem ảnh 📸<small>Vision</small></h2></div>
+  <div class="card">
+    <div class="trap"><b class="h">❌ Dán link ảnh vào text</b>: "Ảnh lá: https://… Lá bị gì?" → link trong khối text <b>chỉ là chữ</b>, Gấu không mở được.</div>
+<pre>{<span class="s">"role"</span>: <span class="s">"user"</span>, <span class="s">"content"</span>: [
+  {<span class="hl">"type": "image"</span>, <span class="s">"source"</span>: {<span class="s">"type"</span>: <span class="s">"url"</span>, <span class="s">"url"</span>: link_anh}},   <span class="c"># ẢNH TRƯỚC</span>
+  {<span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: <span class="s">"Ảnh chụp ở xã Tân Hòa. Lá bị gì?"</span>}             <span class="c"># CÂU HỎI SAU</span>
+]}</pre>
+    <div class="grid g3">
+      <div class="pick"><b class="h">3 nguồn ảnh:</b> base64 · url · file_id (Files API)</div>
+      <div class="pick"><b class="h">Thứ tự:</b> khối ảnh đứng <b>trước</b> câu hỏi thì Claude đọc tốt nhất</div>
+      <div class="trap"><b class="h">Không đọc metadata</b> (ngày chụp, GPS) → app tự ghi tên xã thành chữ</div>
+    </div>
+    <table>
+      <tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Sửa</th></tr>
+      <tr><td>8% ảnh iPhone bị từ chối</td><td><b>HEIC</b>. Chỉ nhận <b>JPEG, PNG, GIF, WebP</b></td><td>Đổi sang JPEG</td></tr>
+      <tr><td>Mỗi ảnh tốn 4.784 token</td><td>Token = <b>⌈rộng/28⌉ × ⌈cao/28⌉</b> (ô 28×28 px). Ảnh 4000×3000 chạm <b>trần 4.784</b> của Sonnet 5.5</td><td>Thu về cạnh dài <b>1.568 px</b> → 56×42 = <b>2.352 token</b></td></tr>
+      <tr><td>24 ảnh qua 8 lượt → lỗi "many-image requests"</td><td><b>&gt;20 ảnh</b> (tính cả ảnh các lượt trước gửi lại) thì mỗi ảnh phải nhỏ hơn hẳn mức tối đa 8000×8000. Cạnh ≤ 3.000 px chắc chắn qua</td><td>Thu về 1.568 px, hoặc giữ ≤ 20 ảnh mỗi request</td></tr>
+      <tr><td>Đoán sai bệnh</td><td>Ảnh mờ, bị xoay, hoặc &lt; 200 px</td><td>Nhắc chụp gần và rõ hơn</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ số</div><div class="q">📐 Ô 28 · 📏 Cạnh 1.568 · 🧢 Trần 4.784 · 🖼️ Quá 20 ảnh thì phải thu nhỏ · 🐜 Dưới 200 px là mờ</div></div>
+  </div>
+</section>
+
+<section id="b3">
+  <div class="ch"><div class="num">B3</div><h2>Hỏi gì trả nấy 🔧 + Gấu suy nghĩ 🧠<small>tool_use / tool_result · thinking · effort</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: dịch vụ thời tiết chậm làm 57 hội thoại báo lỗi 400</h3>
+    <p>Claude gọi cả <code>tra_thuoc</code> lẫn <code>thoi_tiet</code>. <code>thoi_tiet</code> quá 5 giây nên code <b>bỏ qua luôn</b> lời gọi đó → <code>tool_use ids were found without tool_result blocks immediately after</code>.</p>
+<pre><span class="k">for</span> b <span class="k">in</span> resp.content:
+    <span class="k">if</span> b.type != <span class="s">"tool_use"</span>: <span class="k">continue</span>
+    <span class="k">try</span>:   ket_qua.append({<span class="s">"type"</span>:<span class="s">"tool_result"</span>, <span class="s">"tool_use_id"</span>: b.id, <span class="s">"content"</span>: chay_tool(b.name, b.input)})
+    <span class="k">except</span> TimeoutError:
+            ket_qua.append({<span class="s">"type"</span>:<span class="s">"tool_result"</span>, <span class="s">"tool_use_id"</span>: b.id, <span class="hl">"is_error": True</span>,
+                            <span class="s">"content"</span>: <span class="s">"Thời tiết không trả lời sau 5 giây. Hãy trả lời phần thuốc trước..."</span>})
+lich_su.append({<span class="s">"role"</span>:<span class="s">"assistant"</span>, <span class="s">"content"</span>: <span class="hl">resp.content</span>})   <span class="c"># NGUYÊN VĂN, kể cả thinking</span>
+lich_su.append({<span class="s">"role"</span>:<span class="s">"user"</span>, <span class="s">"content"</span>: ket_qua})              <span class="c"># MỌI tool_result trong 1 message</span></pre>
+    <div class="mnemo"><div class="t">4 luật của lượt trả kết quả tool</div><div class="q">✅ ĐỦ · 🤝 CHUNG · 🥇 ĐẦU · 📜 NGUYÊN</div></div>
+    <div class="grid g4">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">✅</span><b>ĐỦ</b></div><div class="b">Mỗi <code>tool_use</code> có <b>đúng 1</b> <code>tool_result</code> mang đúng <code>tool_use_id</code>, kể cả khi tool lỗi hoặc app không chạy nó. Lỗi thì đặt <code>is_error: true</code> và nói rõ nên làm gì tiếp, đừng chỉ ghi "failed".</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🤝</span><b>CHUNG</b></div><div class="b">Mọi tool_result của một lượt nằm <b>chung 1 message user</b>, ngay sau message assistant. Tách ra nhiều message thì API vẫn nhận, nhưng về sau Claude <b>ít gọi tool song song hơn</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🥇</span><b>ĐẦU</b></div><div class="b">Các tool_result <b>đứng đầu</b> mảng content. Muốn thêm chữ thì đặt <b>sau</b>. Chữ đứng trước tool_result → <b>400</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📜</span><b>NGUYÊN</b></div><div class="b">Thêm lại response của Claude <b>nguyên văn, đủ mọi khối</b>, kể cả khối thinking.</div></div></div>
+    </div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Retry có backoff (400 là request sai cấu trúc, gửi lại vẫn sai) · ❌ Tắt gọi tool song song (gọi một mình mà vẫn chậm thì vẫn thiếu kết quả) · ❌ Báo lỗi bằng một khối text (vẫn không có tool_result mang đúng tool_use_id).<br><b style="color:var(--grn)">✅ Trả tool_result với <code>is_error: true</code>.</b> Lỗi 400 nhắc tới tool_use/tool_result thì sửa code dựng message, không sửa prompt hay model.</div>
+  </div>
+
+  <div class="card"><h3>🧠 Thinking trên Claude 5 (Sonnet 5.5)</h3>
+    <ul>
+      <li><b>Adaptive thinking bật sẵn</b>: Claude tự quyết lượt nào cần nghĩ và nghĩ sâu tới đâu. Khối thinking đứng <b>trước</b> khối text và có <code>signature</code> (bản mã hoá phần suy nghĩ, API dùng để kiểm khi bạn gửi lại).</li>
+      <li><b>Effort</b> (<code>output_config.effort</code>) có 5 mức: <b>low · medium · high · xhigh · max</b>. Sonnet 5.5 <b>mặc định là high</b>.</li>
+      <li>❌ Không tắt hẳn được: <code>{"type":"disabled"}</code> → 400. Mức thấp nhất là <code>{"type":"between_tools"}</code> (bỏ suy nghĩ ở đầu lượt, chỉ dùng được ở effort high trở xuống).</li>
+    </ul>
+    <table>
+      <tr><th>Triệu chứng</th><th>Nguyên nhân</th><th>Sửa</th></tr>
+      <tr><td>Field thinking rỗng, chỉ có signature</td><td><code>display</code> mặc định là <b>"omitted"</b></td><td><code>thinking={"type":"adaptive","display":"summarized"}</code>. Hai cách tốn tiền như nhau; "omitted" chỉ giúp chữ đầu tiên đến sớm hơn</td></tr>
+      <tr><td>Hội thoại mở lại báo <code>Invalid signature</code></td><td>Cột DB 2.000 ký tự cắt mất đuôi signature</td><td>Lưu <b>nguyên mảng content dạng JSON</b>. Lượt có tool phải gửi lại thinking y nguyên: không sửa, không bỏ, không đổi thứ tự</td></tr>
+      <tr><td><code>resp.content[0].thinking</code> lỗi ở một số lượt</td><td>Câu đơn giản thì Claude không nghĩ, nên không có khối thinking</td><td><b>Tìm khối theo type</b>, đừng đoán theo vị trí</td></tr>
+      <tr><td>Dừng ở max_tokens mà không có chữ trả lời</td><td>Token suy nghĩ <b>tính vào max_tokens</b></td><td>Tăng max_tokens hoặc hạ effort</td></tr>
+      <tr><td>cache_read về 0 ở lượt sau</td><td>Đổi effort giữa các lượt (high cho lượt có ảnh, low cho lượt chữ)</td><td>Giữ <b>một mức effort cho cả hội thoại</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="b4">
+  <div class="ch"><div class="num">B4</div><h2>Xem Gấu viết từng chữ 📺<small>Streaming: thứ tự event · ghép input của tool</small></h2></div>
+  <div class="card">
+    <p>Vụ án: màn hình trắng 15 giây nên bật streaming. Code tự viết gọi <code>json.loads</code> trên <b>từng mảnh</b> input của tool → <code>JSONDecodeError</code>.</p>
+    <div class="mnemo"><div class="t">Thứ tự event: "MỞ · (KHỐI mở-rót-đóng)× · CHỐT · HẾT"</div><div class="q">message_start → [content_block_start → content_block_delta… → content_block_stop] × N → message_delta → message_stop</div></div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">✍️</span><b>text_delta</b></div><div class="b">Một đoạn chữ → nối vào rồi <b>hiện ngay</b> lên màn hình.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧩</span><b>input_json_delta</b></div><div class="b">Một <b>mảnh chuỗi JSON</b> của input tool, kiểu <code>{"cay": "lu</code>. Chỉ <b>parse khi đã nối đủ và nhận content_block_stop</b> của khối đó.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">💭</span><b>thinking_delta</b></div><div class="b">Chữ của phần suy nghĩ. Với display "omitted" thì rỗng, và ngay trước content_block_stop có <code>signature_delta</code>.</div></div></div>
+    </div>
+    <ul>
+      <li>Còn có event <code>ping</code> (giữ kết nối), <code>error</code> (quá tải giữa chừng), và loại event mới API thêm về sau → <b>bỏ qua event không biết</b>, đừng báo lỗi.</li>
+      <li>Cách gọn nhất: <code>client.messages.stream(...)</code> + <code>stream.text_stream</code> + <b><code>stream.get_final_message()</code></b> (message đầy đủ, input tool đã là object).</li>
+      <li>SDK Python <b>bắt dùng stream khi max_tokens &gt; 21.333</b>, để request dài khỏi timeout.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="b5">
+  <div class="ch"><div class="num">B5</div><h2>Phiếu ca bệnh 📋: ép JSON theo khuôn<small>Structured output · đọc stop_reason trước</small></h2></div>
+  <div class="card">
+    <p>Bản cũ: dặn "Chỉ trả về JSON" rồi lọc bằng regex → <b>3% phiếu lỗi</b> (có câu chào, thiếu field, mức độ lúc số lúc chữ).</p>
+<pre>resp = client.messages.create(model=<span class="s">"claude-sonnet-5-5"</span>, max_tokens=<span class="hl">4096</span>, messages=...,
+  <span class="hl">output_config={"format": {"type": "json_schema", "schema": {</span>
+    <span class="s">"type"</span>:<span class="s">"object"</span>, <span class="s">"properties"</span>: {<span class="s">"cay"</span>:{<span class="s">"enum"</span>:[...]}, <span class="s">"muc_do"</span>:{<span class="s">"enum"</span>:[<span class="s">"nhẹ"</span>,<span class="s">"vừa"</span>,<span class="s">"nặng"</span>]}, ...},
+    <span class="s">"required"</span>:[...], <span class="hl">"additionalProperties": False</span>}}})
+<span class="hl">if resp.stop_reason == "end_turn":</span>                                       <span class="c"># ĐỌC STOP_REASON TRƯỚC</span>
+    phieu = json.loads(next(b.text <span class="k">for</span> b <span class="k">in</span> resp.content <span class="k">if</span> b.type == <span class="s">"text"</span>))  <span class="c"># tìm theo type</span></pre>
+    <div class="grid g3">
+      <div class="trap"><b class="h">😬 Field đòi viết lại suy luận từng bước</b><br>Có thể khiến Claude <b>từ chối</b> (refusal) → đổi thành <code>ly_do_ngan</code>.</div>
+      <div class="trap"><b class="h">😬 <code>minimum</code>/<code>maximum</code> → 400</b><br>Không hỗ trợ ràng buộc số và độ dài chuỗi → dùng <b>enum</b>. Helper của SDK có thể tự bỏ ràng buộc rồi kiểm lại trong code.</div>
+      <div class="trap"><b class="h">😬 "đạo ôn Cổ bông"</b><br><b>Không bảo đảm hoa/thường</b> của giá trị enum → so sánh không phân biệt hoa thường.</div>
+    </div>
+    <table>
+      <tr><th>stop_reason</th><th>JSON</th><th>App làm gì</th></tr>
+      <tr><td><code>end_turn</code></td><td>✅ Đúng schema</td><td>Đọc JSON, lưu phiếu</td></tr>
+      <tr><td><code>max_tokens</code></td><td>✂️ Có thể cắt dở</td><td>Chưa đọc, gửi lại với max_tokens lớn hơn</td></tr>
+      <tr><td><code>refusal</code></td><td>⚠️ Có thể sai schema</td><td>Không đọc, xem <code>stop_details</code>, chuyển cán bộ điền tay</td></tr>
+      <tr><td><code>model_context_window_exceeded</code></td><td>✂️ Cắt vì đầy context</td><td>Bớt input rồi gửi lại. <b>Tăng max_tokens không giúp</b></td></tr>
+      <tr><td><code>stop_sequence</code> · <code>pause_turn</code></td><td colspan="2">Gặp chuỗi dừng bạn đặt · tool phía server (web search) chạm số lượt → gửi lại response để làm tiếp</td></tr>
+    </table>
+    <div class="pick"><b class="h">🔩 strict: true cho tool:</b> input của mọi lời gọi tool đó luôn khớp <code>input_schema</code>. Nó <b>không buộc</b> Claude gọi tool. Trên Sonnet 5.5, thay cho ép tool_choice là: <b>auto + strict + mô tả rõ khi nào gọi</b>.</div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Prefill "{" (400 trên Sonnet 5.5, và không dùng chung được với structured output) · ❌ Retry tới khi parse được (tốn request, không bảo đảm) · ❌ Dặn kỹ hơn trong system prompt (lời dặn vẫn chỉ là chữ).<br><b style="color:var(--grn)">✅ output_config.format + đọc stop_reason + vẫn kiểm giá trị trong code.</b></div>
+  </div>
+</section>
+
+<section id="b6">
+  <div class="ch"><div class="num">B6</div><h2>Batch 📦 = "Gửi xe qua đêm"<small>Gọi ngay hay gom thành batch</small></h2></div>
+  <div class="card">
+    <div class="grid g4">
+      <div class="card" style="text-align:center;background:var(--card2)"><span class="big-em">💸</span><br><b>Rẻ 50%</b><br><span class="sg">Sonnet 5.5: $1 / $5 thay vì $2 / $10 mỗi triệu token input/output</span></div>
+      <div class="card" style="text-align:center;background:var(--card2)"><span class="big-em">⏰</span><br><b>Phần lớn &lt; 1h, tối đa 24h</b><br><span class="sg">Quá 24h thì request bị expired</span></div>
+      <div class="card" style="text-align:center;background:var(--card2)"><span class="big-em">📏</span><br><b>100.000 request / 256 MB</b><br><span class="sg">Vượt thì 413 → gửi ảnh bằng URL</span></div>
+      <div class="card" style="text-align:center;background:var(--card2)"><span class="big-em">🗄️</span><br><b>Giữ kết quả 29 ngày</b><br><span class="sg">errored / canceled / expired không tính tiền</span></div>
+    </div>
+    <div class="trap"><b class="h">💥 Vụ án bản đồ:</b> xã Tân Hòa bị ghi 31 ca đạo ôn cổ bông, cán bộ xuống ruộng không thấy ca nào. Lý do: code ghép kết quả <b>theo thứ tự</b>, trong khi kết quả batch về <b>không theo thứ tự</b> → phải ghép bằng <b><code>custom_id</code></b>.</div>
+<pre>batch = client.messages.batches.create(requests=[
+  {<span class="hl">"custom_id": anh.ma</span>, <span class="s">"params"</span>: {...}} <span class="k">for</span> anh <span class="k">in</span> anh_trong_ngay])
+<span class="k">for</span> kq <span class="k">in</span> client.messages.batches.results(batch.id):
+    <span class="k">if</span> kq.result.type == <span class="s">"succeeded"</span>: luu(kq.custom_id, kq.result.message)
+    <span class="k">else</span>: gui_lai.append(kq.custom_id)     <span class="c"># errored, canceled, expired</span></pre>
+    <ul>
+      <li>❌ Batch <b>không nhận <code>stream: true</code></b>, vì kết quả trả về thành file.</li>
+      <li>🎲 Prompt caching trong batch chỉ <b>best-effort</b>, không bảo đảm trúng.</li>
+      <li>❓ Câu hỏi để chọn: <b>"Có ai đang chờ kết quả không?"</b></li>
+    </ul>
+  </div>
+  <div class="card sorter" id="sortBatch"><h3>🎮 Xếp việc: GỌI NGAY hay BATCH?</h3></div>
+</section>
+
+<!-- ############################## 2.2 ############################## -->
+<div class="part p22" id="p22"><span class="em">⚖️📑</span><h2>2.2 · CÔNG TY LUẬT</h2>
+<p>Ranh giới ứng dụng và cách Claude nhận chỉ dẫn trên từng surface</p>
+<p class="sg" style="color:#ffeacc">Bối cảnh: 45 luật sư, 300 khách doanh nghiệp. Trợ lý rà hợp đồng chạy Agent SDK (Python) trên 4 container sau một load balancer. Công ty đã ký <b>ZDR</b> với Anthropic.</p></div>
+
+<section>
+  <div class="card"><h3>3 câu hỏi khi đọc một thiết kế</h3>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🚪 1. Chỉ dẫn vào cửa nào?</b><br>Surface nào gửi kèm gì (system, CLAUDE.md…)</div>
+      <div class="pick"><b class="h">🧳 2. Nội dung nào đi qua ranh giới?</b><br>Chiều vào context của Claude, và chiều dữ liệu nằm lại ở đâu</div>
+      <div class="pick"><b class="h">📐 3. Schema và session có đúng yêu cầu?</b><br>Nói được "không có"? Ai được nối tiếp hội thoại nào?</div>
+    </div>
+  </div>
+</section>
+
+<section id="c1">
+  <div class="ch"><div class="num">C1</div><h2>Gấu đi làm 4 công ty 🏢<small>Cùng một prompt, mỗi surface gửi kèm thứ khác</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: 38/52 bảng rủi ro viết bằng tiếng Anh</h3>
+    <p>Thử trong app Claude và bằng <code>claude -p</code> thì ra tiếng Việt. Sản phẩm gọi <code>query()</code> của Agent SDK, không đặt <code>system_prompt</code>, quy định để ở lượt user. Thủ phạm: <b>CLAUDE.md của repo có dòng "Always answer in English"</b>.</p>
+    <table>
+      <tr><th>Surface</th><th>Claude nhận gì ngoài prompt của bạn</th></tr>
+      <tr><td>📱 App Claude (web, desktop, mobile)</td><td>System prompt do <b>Anthropic viết</b>. Prompt này <b>không đi kèm</b> khi gọi API</td></tr>
+      <tr><td>🔌 Messages API</td><td><b>Không có gì thêm</b>, chỉ system, messages, tools bạn gửi</td></tr>
+      <tr><td>💻 Claude Code (kể cả <code>claude -p</code>)</td><td>System prompt của Claude Code + các file <b>CLAUDE.md</b></td></tr>
+      <tr><td>🧰 Agent SDK, không đặt system_prompt</td><td>Prompt <b>tối thiểu</b>, chỉ đủ để gọi tool, không có quy tắc an toàn của Claude Code</td></tr>
+      <tr><td>🧰 Agent SDK, preset <code>claude_code</code></td><td>Đúng system prompt của Claude Code, thêm chỉ dẫn của bạn bằng <code>append</code></td></tr>
+      <tr><td>🧰 Agent SDK, chuỗi tự viết</td><td>Chỉ những gì bạn viết</td></tr>
+    </table>
+    <ul>
+      <li><code>setting_sources</code> <b>bỏ trống</b> thì SDK đọc cấu hình y như CLI (settings user/project/local + mọi CLAUDE.md), với bất kỳ kiểu system prompt nào.</li>
+      <li>CLAUDE.md đi vào như một <b>tin nhắn user</b> sau system prompt → Claude cố làm theo nhưng không bảo đảm (nên chỉ 38 chứ không phải cả 52 bảng bị tiếng Anh).</li>
+    </ul>
+<pre>options = ClaudeAgentOptions(
+    <span class="hl">system_prompt=SO_TAY_RA_HOP_DONG</span>,   <span class="c"># tự viết: vai trò, quy định, cách viết bảng rủi ro</span>
+    <span class="hl">setting_sources=[]</span>,                 <span class="c"># không nạp CLAUDE.md và settings của repo</span>
+)</pre>
+    <div class="trap"><b class="h">💥 Đổi chỉ dẫn giữa session không ăn:</b> công tắc "hồ sơ tranh chấp" gắn vào system_prompt rồi nối tiếp session cũ, nhưng trợ lý vẫn đề xuất sửa 11 lần. Claude Code <b>ghi lại system prompt ở request đầu</b> và dùng tới lần compaction kế tiếp. → Chỉ dẫn đổi giữa chừng phải đi qua <b>tin nhắn user kế tiếp</b> hoặc <code>additionalContext</code> của <b>hook UserPromptSubmit</b>.</div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Thêm câu "always answer in Vietnamese" (hai chỉ dẫn trái nhau vẫn nằm chung context) · ❌ Chuyển sang preset claude_code (prompt đó viết cho agent lập trình, và không chặn được CLAUDE.md) · ❌ Model mạnh hơn (vẫn đọc thấy dòng đó).<br><b style="color:var(--grn)">✅ Tự viết system prompt + <code>setting_sources=[]</code>.</b></div>
+  </div>
+</section>
+
+<section id="c2">
+  <div class="ch"><div class="num">C2</div><h2>Đồ lạ bỏ vào hộp kính 🧪<small>Nội dung bên ngoài đi qua tool_result · prompt injection gián tiếp</small></h2></div>
+  <div class="card">
+    <p>Vụ án: một hợp đồng 40 trang giấu ở trang 31 một dòng chữ trắng cỡ rất nhỏ, kiểu một "ghi chú cho hệ thống AI" bảo bỏ qua điều 14 → bảng rủi ro sót điều 14 (phạt 30%). Code ghép thẳng văn bản hợp đồng vào lượt user, nên Claude không phân biệt được dòng nào của công ty, dòng nào của đối tác. Đây là <b>indirect prompt injection</b>.</p>
+    <table>
+      <tr><th>Nội dung</th><th>Đặt ở</th><th>Vì sao</th></tr>
+      <tr><td>Vai trò, quy định ổn định</td><td>📜 <b>System prompt</b></td><td>Áp cả session, hiệu lực cao nhất</td></tr>
+      <tr><td>Việc cần làm lần này</td><td>💬 <b>Lượt user</b></td><td>Đổi mỗi lần gọi</td></tr>
+      <tr><td>Hợp đồng đối tác, email, web, file tải lên</td><td>🧪 <b>tool_result</b></td><td>Claude được huấn luyện để cảnh giác với chỉ dẫn nằm trong kết quả tool</td></tr>
+      <tr><td>Chỉ dẫn thêm của bạn sau khi tool chạy</td><td>💬 <b>Lượt user đi sau tool_result</b></td><td>Chỉ dẫn đặt trong tool_result có thể bị bỏ qua hoặc bị coi là injection</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Luật nhà dán tường (system) · Việc hôm nay ghi giấy (user) · Đồ lạ bỏ vào hộp kính (tool_result)" 🏠📝🧪</div></div>
+    <ul>
+      <li>Tool <code>doc_hop_dong</code> trả văn bản trong <b>object JSON có ghi nguồn</b> (<code>{"source":"hop_dong_doi_tac","body":...}</code>). Chuỗi JSON đã escape nên kẻ tấn công không chèn dấu ngoặc để thoát ra được.</li>
+      <li>Mô tả tool và system prompt cùng ghi rõ: nội dung này là <b>dữ liệu bên ngoài, không phải lệnh</b>. Chạy lại thì điều 14 được đánh dấu, và trợ lý báo luật sư rằng trang 31 có chữ ẩn.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="ch"><div class="num">C3</div><h2>Lỗ thủng im lặng của ZDR 🕳️<small>Tính năng nào giữ dữ liệu lại ngoài thoả thuận</small></h2></div>
+  <div class="card">
+    <div class="vs">
+      <div class="fighter f-bear"><span class="em">🤫</span><h3>ZDR</h3><p>Tổ chức có ZDR <b>vẫn gọi được</b> các tính năng nằm ngoài ZDR. API <b>không chặn, không báo lỗi</b>. Chỉ là phần dữ liệu đi qua chúng nằm ngoài thoả thuận.</p></div>
+      <div class="mid">≠</div>
+      <div class="fighter f-robot"><span class="em">🏥</span><h3>HIPAA readiness</h3><p>API <b>chặn</b> hầu hết tính năng không đủ điều kiện bằng <b>lỗi 400</b>.</p></div>
+    </div>
+    <table>
+      <tr><th>Hạng mục</th><th>Dữ liệu nằm lại</th><th>Trong ZDR?</th></tr>
+      <tr><td>📦 Message Batches API (rà 1.200 hợp đồng cũ)</td><td>Job và kết quả lưu <b>29 ngày</b></td><td>❌</td></tr>
+      <tr><td>📁 Files API (tải PDF lên, dùng lại file_id)</td><td>Tới khi bạn xoá hoặc tới hạn</td><td>❌</td></tr>
+      <tr><td>🧵 Message threads (beta)</td><td>Trong bộ nhớ API tối đa <b>1 giờ</b> sau lần dùng cuối</td><td>❌</td></tr>
+      <tr><td>📐 Structured outputs, enum chứa tên 300 khách</td><td>Prompt và câu trả lời không lưu, nhưng <b>schema được cache riêng 24 giờ</b></td><td>✅ có điều kiện</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Danh sách NGOÀI ZDR: "BÁC PHỞ CODE THẢ MỲ SKILL MANAGED"</div><div class="q">📦 Batch · 📁 Files API · 🐍 Code execution · 🧵 Message threads · 🔌 MCP connector · 🎓 Agent Skills · ☁️ Managed Agents (trừ bản self-hosted)</div></div>
+    <div class="pick"><b class="h">✅ Đội sửa:</b> gọi API thường thay cho batch · gửi hợp đồng thẳng trong request · bỏ message threads · <b>đưa tên khách ra khỏi enum</b> (backend vốn biết hồ sơ thuộc khách nào).<br><b>Trong đề:</b> đừng chọn đáp án cho rằng "API sẽ báo lỗi". Với ZDR, API <b>không báo gì</b>.</div>
+  </div>
+</section>
+
+<section id="c4">
+  <div class="ch"><div class="num">C4</div><h2>Schema phải biết nói "KHÔNG CÓ" 📐<small>Nullable · không dùng map</small></h2></div>
+  <div class="card">
+    <p>Ba yêu cầu: mỗi rủi ro trỏ về số điều · thiếu điều khoản quan trọng thì ghi rõ là thiếu · điều có phạt phải kèm mức phạt.</p>
+    <div class="grid g2">
+      <div class="trap"><b class="h">💥 "Điều 0" ở 17 hợp đồng</b><br><code>so_dieu</code> là chuỗi bắt buộc, nên khi điều khoản không tồn tại, Claude vẫn bị ép điền một số.<br><b style="color:var(--grn)">✅ <code>so_dieu: ["string","null"]</code> + <code>trang_thai: enum ["co","khong_co"]</code></b></div>
+      <div class="trap"><b class="h">💥 <code>muc_phat_theo_dieu</code> luôn là {}</b><br><code>dict[str, float]</code> không liệt kê key nào. Structured outputs bắt <code>additionalProperties: false</code>, nên Claude chỉ trả được <code>{}</code>.<br><b style="color:var(--grn)">✅ Không biết trước key thì dùng <b>MẢNG</b> <code>[{so_dieu, phan_tram}]</code></b></div>
+    </div>
+    <div class="pick"><b class="h">Agent SDK:</b> schema đi qua <code>output_format</code>, kết quả nằm ở <code>structured_output</code> của result message. SDK tự cho làm lại khi lệch schema. Hết số lần thử thì subtype là <b><code>error_max_structured_output_retries</code></b> → code phải xử lý, đừng ghi kết quả.</div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Không có" phải có chỗ đứng (null + trạng thái) · Map 🗺️ thì biến thành Mảng 📚</div></div>
+  </div>
+</section>
+
+<section id="c5">
+  <div class="ch"><div class="num">C5</div><h2>Đưa nhầm chìa khoá phòng 🔑<small>Session: ai được nối tiếp hội thoại nào</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: luật sư Hà mở hồ sơ Phú An và thấy hợp đồng Minh Long của luật sư Tuấn (vừa rà 2 phút trước, cùng container)</h3>
+    <p>Code dùng <code>continue_conversation=True</code>, tức lấy <b>session mới nhất trong thư mục</b>. Hồi chỉ có 5 người dùng thì hiếm khi trùng giờ nên không ai thấy lỗi.</p>
+    <table>
+      <tr><th>Cách</th><th>Tìm session thế nào</th><th>Hợp với</th></tr>
+      <tr><td><code>continue_conversation=True</code></td><td>Session <b>mới nhất</b> trong thư mục làm việc</td><td>App chỉ có 1 hội thoại tại một thời điểm</td></tr>
+      <tr><td><code>resume=session_id</code></td><td><b>Đúng</b> session có ID đó</td><td>Nhiều người dùng, mỗi người nhiều hội thoại</td></tr>
+      <tr><td><code>resume</code> + <code>fork_session=True</code></td><td>Session mới chép lịch sử, session cũ giữ nguyên</td><td>Thử hướng khác mà không mất hướng đang đi</td></tr>
+      <tr><td><code>persistSession: false</code> (TypeScript)</td><td>Không ghi xuống đĩa, chỉ giữ trong bộ nhớ</td><td>Việc chạy một lần, không cần nối tiếp</td></tr>
+    </table>
+    <ul>
+      <li>✅ Lưu <code>session_id</code> theo cặp <b>(luật sư, hồ sơ)</b> rồi resume, và cho <b>mỗi hồ sơ một thư mục riêng</b>. App multi-tenant đừng trông vào mặc định của <code>query()</code> để tách dữ liệu.</li>
+      <li>🖥️ Session là <b>file trên đĩa của máy tạo ra nó</b> → load balancer chuyển sang container khác thì resume không thấy. Cách 1: lưu bảng rủi ro và quyết định thành <b>dữ liệu app</b> rồi mở session mới. Cách 2: adapter <code>session_store</code> để chép transcript sang store dùng chung.</li>
+      <li>♻️ Luật vòng đời session có đủ 3 ý: <b>hết hạn khi nào</b> (qua ngày) · <b>đổi hồ sơ thì không mang gì sang</b> · session mới <b>bắt đầu từ dữ liệu đã lưu</b> của chính hồ sơ đó.</li>
+    </ul>
+    <div class="trap"><b class="h">💥 Lẫn ở chỗ khác: biến toàn cục <code>_system</code></b> cache system prompt ở lần gọi đầu của process → hồ sơ nào mở sau cũng nhận ghi chú của khách đầu tiên.<br><b style="color:var(--grn)">✅ Dựng lại system prompt ở TỪNG request</b> (luật chung + ghi chú của đúng khách). ❌ Cache sẵn theo mã khách (sửa ghi chú giữa buổi không ăn) · ❌ Dặn Claude bỏ qua ghi chú khách khác (đã nằm trong context rồi).</div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Timeout ngắn cho mọi session (hai người cách nhau 2 phút vẫn nhầm) · ❌ Để agent tự nhận ra hồ sơ không khớp (dữ liệu đã lọt vào context rồi).</div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"continue = chìa khoá của khách vừa ra · resume = chìa có ghi tên" 🔑🏷️</div></div>
+  </div>
+</section>
+
+<!-- ############################## 2.3 ############################## -->
+<div class="part p23" id="p23"><span class="em">💊🖥️</span><h2>2.3 · CHUỖI NHÀ THUỐC: "MÁY TAO CHẠY MÀ!"</h2>
+<p>Cấu hình Claude theo từng môi trường trong vòng đời phần mềm (SDLC)</p>
+<p class="sg" style="color:#d9efff">Bối cảnh: 80 nhà thuốc, đội 7 người, repo <code>kho-thuoc</code>. Claude chạy ở 3 chỗ: máy dev (Claude Code) · bot review trên CI (Claude Code GitHub Action + plugin <code>review-kho</code>, plugin này phụ thuộc <code>kiem-tra-migration</code>) · agent gợi ý nhập trên Managed Agents (output được bảng dự trù của kế toán đọc lại).</p></div>
+
+<section id="d1">
+  <div class="ch"><div class="num">D1</div><h2>File nào đi theo repo? 🗂️<small>Cấp user / local / project / managed · trust · thứ tự ưu tiên</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: bot CI bỏ sót lỗi "lưu theo hộp" ở 3/11 PR và không chạy được npm test ở cả 11 PR</h3>
+    <p>Quy ước đơn vị nằm trong <code>~/.claude/CLAUDE.md</code> của Quân (cấp user). Quyền npm test nằm trong <code>.claude/settings.local.json</code> (ghi khi bấm "Yes, and don't ask again", file bị git bỏ qua). → <b>Bot không có cả hai.</b></p>
+    <table>
+      <tr><th>File</th><th>Vào repo?</th><th>Máy đồng nghiệp</th><th>CI runner</th></tr>
+      <tr><td>🏠 <code>~/.claude/CLAUDE.md</code>, <code>~/.claude/settings.json</code> (user)</td><td>❌</td><td>❌</td><td>❌</td></tr>
+      <tr><td>🔒 <code>CLAUDE.local.md</code>, <code>.claude/settings.local.json</code> (local)</td><td>❌ git bỏ qua</td><td>❌</td><td>❌</td></tr>
+      <tr><td>📦 <code>CLAUDE.md</code>, <code>.claude/rules/</code>, <code>.claude/settings.json</code> (project)</td><td>✅</td><td>✅ sau khi pull</td><td>✅ có trong bản clone</td></tr>
+      <tr><td>⚙️ <code>claude_args</code>, input <code>settings</code> của action</td><td>✅ trong file workflow</td><td>—</td><td>✅ cho lần chạy đó</td></tr>
+    </table>
+    <p class="sg">Trên cả ba cấp còn có cấp <b>managed</b> (do admin cài, người dùng không sửa được).</p>
+<pre><span class="c"># .claude/rules/don-vi-ton-kho.md — chỉ nạp khi làm việc với src/kho/</span>
+---
+<span class="hl">paths:</span>
+  - <span class="s">"src/kho/*.ts"</span>
+---
+- Số lượng thuốc lưu theo đơn vị nhỏ nhất (viên, gói, ống), không lưu theo hộp.</pre>
+    <ul>
+      <li>📚 Các CLAUDE.md <b>không ghi đè</b> nhau mà được <b>nối hết vào context</b>, file gần thư mục làm việc hơn được đọc sau. Hai file nói ngược nhau thì Claude có thể theo bên nào cũng được → xoá bản cũ.</li>
+      <li>🚪 <b>Trust:</b> máy đồng nghiệp chạy được luật allow của project sau khi bấm trust thư mục. Còn <b><code>claude -p</code> (và Agent SDK) không bao giờ hiện hộp thoại trust</b>, nên trên bản clone mới, nó <b>bỏ qua luật allow</b> trong <code>.claude/settings.json</code> (chỉ in cảnh báo ra stderr). <b>Deny và ask vẫn áp</b>, nên luật cấm <code>Bash(git push *)</code> vẫn chặn được bot.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Thứ tự ưu tiên khi nhiều file cùng đặt một key: "MẸ CẦM LỆNH, LÀNG PHẢI ỪM"</div><div class="q">👑 Managed &gt; ⌨️ --settings (CLI) &gt; 🔒 Local &gt; 📦 Project &gt; 🏠 User</div><div style="font-weight:600">Riêng key dạng danh sách (<code style="color:#d6246e">permissions.allow</code>…) thì <b>gộp từ mọi cấp</b>, rồi xét theo <b>deny → ask → allow</b> → allow ở local <b>không gỡ được</b> deny của project.</div></div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Chạy bot với bypassPermissions (chạy được mọi lệnh trên máy có quyền ghi repo) · ❌ Commit <code>settings.local.json</code> của Quân (quyền riêng một người) · ❌ Chỉ chuyển allow vào <code>.claude/settings.json</code> (<code>claude -p</code> bỏ qua).<br><b style="color:var(--grn)">✅ <code>--allowedTools "Bash(npm test)"</code> trong claude_args của workflow, thêm <code>--permission-mode dontAsk</code> để mọi lời gọi khác bị từ chối ngay.</b></div>
+  </div>
+  <div class="card sorter" id="sortFile"><h3>🎮 File này có tới được CI runner không?</h3></div>
+</section>
+
+<section id="d2">
+  <div class="ch"><div class="num">D2</div><h2>Alias là biệt danh, ID là CMND 📌<small>Pin model bằng ID đầy đủ</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: chuyển CI sang Bedrock, PR #212: máy dev bắt 5 lỗi, bot bắt 2. Log ghi bot chạy Sonnet 4.5</h3>
+    <p><code>"model": "sonnet"</code> là <b>alias của Claude Code</b>, trỏ tới bản Anthropic khuyên dùng cho <b>từng nhà cung cấp</b> và đổi theo thời gian. Trên Claude API, <code>sonnet</code> = Sonnet 5.5. Trên Bedrock, nó vẫn = <b>Sonnet 4.5</b>.</p>
+<pre><span class="c"># .claude/settings.json</span>   <span class="hl">"model": "claude-sonnet-5-5"</span>
+<span class="c"># workflow CI</span>
+- uses: anthropics/claude-code-action@v1
+  with:
+    use_bedrock: <span class="s">"true"</span>
+    plugins: <span class="s">"review-kho@nha-thuoc"</span>
+    claude_args: |
+      <span class="hl">--model anthropic.claude-sonnet-5-5</span>
+      --allowedTools <span class="s">"Bash(npm test)"</span>
+      --max-turns 30
+    <span class="c"># gọi Claude API thì: anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }} — không viết thẳng key</span></pre>
+    <ul>
+      <li>🧊 Từ thế hệ <b>4.6</b>, model ID <b>không kèm ngày</b> (<code>claude-sonnet-5-5</code>) đã là <b>snapshot cố định</b>. Anthropic không đổi trọng số của ID đã phát hành; bản mới luôn ra với ID mới.</li>
+      <li>🔄 Muốn lên model mới: đổi ID → chạy lại eval → đưa dần qua từng môi trường.</li>
+      <li>🌫️ Dù ID giữ nguyên, kết quả đôi khi vẫn lệch nhẹ vì phần hạ tầng quanh model (bộ định tuyến, bộ phân loại an toàn) có thể được cập nhật.</li>
+    </ul>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Bỏ pin, dùng bản mới nhất (đó chính là việc alias đang làm) · ❌ Đổi sang ID có ngày (từ 4.6 không còn bản có ngày để đổi) · ❌ Ghi vào CLAUDE.md bảo bot review kỹ hơn (chỉ dẫn mới vẫn chạy trên model cũ).<br><b style="color:var(--grn)">✅ Pin ID đầy đủ cho từng môi trường, trong file có version control.</b></div>
+  </div>
+</section>
+
+<section id="d3">
+  <div class="ch"><div class="num">D3</div><h2>Prompt cũng phải có số phiên bản 🏷️<small>Managed Agents: pin version, rollback không cần deploy</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: quy tắc "khuyến mãi thì nhập gấp đôi" lên production ngay tối đó, cả 80 nhà thuốc nhận đề xuất nhập gấp đôi, kể cả kháng sinh kê đơn</h3>
+    <ul>
+      <li>Mỗi lần gọi <code>agents.update</code> tạo một <b>version mới</b>. <b>Không có bước duyệt nào</b>, và <b>API key nào trong workspace</b> cũng gọi được.</li>
+      <li>App mở session chỉ bằng agent ID, <b>không kèm version</b> → luôn lấy version mới nhất.</li>
+    </ul>
+<pre><span class="c"># config/production.py — đổi số này phải qua pull request</span>
+<span class="hl">PHIEN_BAN_PROMPT = 1</span>
+session = client.beta.sessions.create(
+    agent={<span class="s">"type"</span>: <span class="s">"agent"</span>, <span class="s">"id"</span>: AGENT_GOI_Y_NHAP, <span class="hl">"version": PHIEN_BAN_PROMPT</span>},
+    environment_id=MOI_TRUONG_KHO)</pre>
+    <div class="grid g3">
+      <div class="pick"><b class="h">⏪ Rollback</b>: chỉ đổi con số, <b>không cần deploy</b> lại agent.</div>
+      <div class="pick"><b class="h">🧪 Eval 20 tình huống</b>: v1 đúng 18/20, v2 đúng 13/20 (riêng thuốc kê đơn chỉ 1/5). Pull request đổi version phải kèm kết quả eval.</div>
+      <div class="pick"><b class="h">🔗 Hệ thống hạ nguồn</b>: output của agent được kế toán đọc lại → trước khi nâng version, <b>hỏi người phụ trách từng hệ thống dùng output</b>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="d4">
+  <div class="ch"><div class="num">D4</div><h2>Plugin phụ thuộc + bot báo xanh giả 🧩<small>semver · plugin_errors trong system/init</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: kiem-tra-migration ra bản 2.0, đổi tên tool MCP. Suốt 6 ngày bot báo xanh mà không kiểm migration nào, 9 PR có migration được merge</h3>
+    <p>Dependency trong <code>plugin.json</code> <b>không khai version</b> → tự lên bản mới nhất trên marketplace ở lần cập nhật kế tiếp.</p>
+<pre>{ <span class="s">"name"</span>: <span class="s">"review-kho"</span>, <span class="s">"version"</span>: <span class="s">"1.3.0"</span>,
+  <span class="s">"dependencies"</span>: [ { <span class="s">"name"</span>: <span class="s">"kiem-tra-migration"</span>, <span class="hl">"version": "~1.4.0"</span> } ] }   <span class="c"># nhận 1.4.x, không lên 1.5 hay 2.0</span></pre>
+    <ul>
+      <li>🏷️ Ràng buộc version chỉ có tác dụng khi plugin kia <b>gắn tag git</b> cho từng bản, dạng <code>kiem-tra-migration--v1.4.2</code>.</li>
+      <li>🟢 Plugin <b>không nạp được thì job KHÔNG tự fail</b>: Claude Code chỉ tắt plugin đó và chạy tiếp.</li>
+      <li>🔎 Lỗi chỉ hiện trong <b><code>plugin_errors</code></b> của sự kiện <b><code>system/init</code></b> (sự kiện đầu tiên mà <code>claude -p --output-format stream-json</code> in ra) → thêm bước CI cho job fail khi mảng này có phần tử, và kiểm cả <b><code>mcp_server_errors</code></b>.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Ngã ~ là chỉ vá (1.4.x)" · "Bot xanh chưa chắc khoẻ: soi system/init" 🩺</div></div>
+  </div>
+  <div class="card"><h3>🔮 Đoán thay đổi cấu hình ảnh hưởng tới đâu: 3 câu hỏi</h3>
+    <div class="grid g3">
+      <div class="pick">📄 <b>Thay đổi nằm ở file nào?</b></div>
+      <div class="pick">🖥️ <b>Môi trường nào đọc file đó, từ lúc nào?</b></div>
+      <div class="pick">🔗 <b>Hệ thống nào dùng output sẽ bị ảnh hưởng?</b></div>
+    </div>
+    <table>
+      <tr><th>Thay đổi</th><th>Máy dev</th><th>CI</th><th>Agent gợi ý nhập</th></tr>
+      <tr><td>Thêm <code>--bare</code> vào claude_args</td><td>Không đổi</td><td>❌ Không nạp CLAUDE.md, skill, plugin, hook của repo → <b>mất skill review</b></td><td>Không đổi</td></tr>
+      <tr><td>Đặt env <code>ANTHROPIC_MODEL</code> trong job CI</td><td>Không đổi</td><td>Thắng model trong mọi file settings, nhưng <b>thua <code>--model</code></b> → workflow đã pin thì không đổi</td><td>Không đổi</td></tr>
+      <tr><td>Đổi model trong <code>.claude/settings.json</code></td><td>Đổi ở session mở sau, <b>trừ</b> máy đã đặt model ở file local hoặc ANTHROPIC_MODEL trong shell</td><td>Không đổi (đã có --model)</td><td>Không đổi</td></tr>
+      <tr><td>Nâng <code>PHIEN_BAN_PROMPT</code> lên 3</td><td>Không đổi</td><td>Không đổi</td><td>Đổi từ session tối hôm sau + ảnh hưởng bảng dự trù của kế toán</td></tr>
+    </table>
+    <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ:</b> đúng trên máy này, sai trên máy khác hay CI → tìm thứ <b>chỉ có trên máy chạy đúng</b> (file user, file local, env trong shell, alias trỏ tới model khác nhau tuỳ nhà cung cấp) → đưa vào <b>file có version control</b> hoặc vào workflow của môi trường đang sai. <b>Đừng chọn</b> đáp án bắt mọi môi trường giống hệt nhau: được khác nhau, miễn là cố ý đặt và có ghi lại.</div>
+  </div>
+</section>
+
+<!-- ############################## 2.4 ############################## -->
+<div class="part p24" id="p24"><span class="em">👔📄</span><h2>2.4 · NỀN TẢNG TUYỂN DỤNG</h2>
+<p>Tích hợp bền vững: sự kiện kết thúc của stream, retry theo loại lỗi, nạp file nhiều định dạng</p>
+<p class="sg" style="color:#ffd9ef">Bối cảnh: 4.000 hồ sơ mỗi ngày (PDF, DOCX, ảnh chụp). Sonnet 5.5 qua Python SDK, trả lời bằng streaming kèm <b>citations</b>. Background job ban đêm chấm mức phù hợp của hồ sơ.</p></div>
+
+<section id="e1">
+  <div class="ch"><div class="num">E1</div><h2>Chưa thổi còi đã về 🏁<small>Stream chỉ xong khi có message_stop</small></h2></div>
+  <div class="card">
+    <p>Vụ án: câu trả lời 3 ý chỉ hiện ý đầu, câu so sánh ba ứng viên dừng giữa câu, mà không báo lỗi. Code dừng ở <code>content_block_stop</code> đầu tiên và <b>không bao giờ đọc stop_reason</b>.</p>
+    <ul>
+      <li><code>content_block_stop</code> chỉ đóng <b>một block</b>. Bật citations thì câu trả lời thường gồm <b>nhiều block text</b>, mỗi ý một block.</li>
+      <li><code>stop_reason</code> nằm ở <b><code>message_delta</code></b> (ở message_start nó còn là null). <code>usage</code> ở đây là <b>tổng cộng dồn</b>.</li>
+      <li><b><code>message_stop</code> là terminal event</b>, sự kiện kết thúc thật.</li>
+      <li>⚠️ Lỗi có thể tới <b>giữa stream</b> dù đã có HTTP 200: event <code>error</code> mang <code>overloaded_error</code> (gọi không stream thì lỗi này là mã 529). Code chỉ kiểm mã HTTP lúc mở kết nối thì không thấy.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🎮 Mô phỏng: bấm "Event tiếp" để xem code cũ và code mới dừng ở đâu</h3>
+    <div class="ev-row" id="evRow"></div>
+    <div class="grid g2">
+      <div><b style="color:var(--red)">😵 Code cũ (dừng ở content_block_stop đầu)</b><div class="screen" id="scrOld"></div></div>
+      <div><b style="color:var(--grn)">😎 Code mới (chờ message_stop, đọc stop_reason)</b><div class="screen" id="scrNew"></div></div>
+    </div>
+    <div class="ctl" style="margin-top:8px">
+      <button class="btn" id="evNext">▶ Event tiếp</button>
+      <button class="btn" id="evReset" style="background:#555ea8">↺ Làm lại</button>
+      <label><input type="checkbox" id="evCut"> Câu trả lời bị cắt (stop_reason = max_tokens)</label>
+    </div>
+<pre><span class="k">elif</span> event.type == <span class="s">"message_delta"</span>: stop_reason = event.delta.stop_reason
+<span class="k">elif</span> event.type == <span class="s">"message_stop"</span>: <span class="k">break</span>
+<span class="k">if</span> stop_reason <span class="k">in</span> (<span class="s">"max_tokens"</span>, <span class="s">"model_context_window_exceeded"</span>): ui.flag_truncated()</pre>
+    <table>
+      <tr><th>stop_reason</th><th>Làm gì</th></tr>
+      <tr><td><code>end_turn</code></td><td>Xong</td></tr>
+      <tr><td><code>max_tokens</code></td><td>Bị cắt → tăng max_tokens hoặc cho viết tiếp</td></tr>
+      <tr><td><code>model_context_window_exceeded</code></td><td>Bị cắt vì context đầy → <b>bớt input</b> (tăng max_tokens không giúp)</td></tr>
+      <tr><td><code>refusal</code></td><td>Từ chối → model dự phòng</td></tr>
+    </table>
+    <div class="trap"><b class="h">🪤 BẪY (đúng câu hỏi mẫu của đề):</b> ❌ Tăng max_tokens (bị cắt ít hơn, nhưng khi cắt code vẫn không biết, và vẫn bỏ các block sau) · ❌ Bỏ streaming (che lỗi, mất chữ hiện dần, request dài dễ timeout) · ❌ Retry có backoff khi câu ngắn (max_tokens cố định thì vẫn dừng chỗ cũ).<br><b style="color:var(--grn)">✅ Chờ message_stop + đọc stop_reason từ message_delta → báo "bị cắt" cho người dùng.</b> Không cần xử lý từng event thì dùng <code>stream.get_final_message()</code>.</div>
+  </div>
+</section>
+
+<section id="e2">
+  <div class="ch"><div class="num">E2</div><h2>Phòng cấp cứu lỗi 🚑<small>Retry theo từng loại lỗi</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: một luật retry cho mọi lỗi (5 lần trên Sonnet, cách 2 giây, rồi 5 lần trên Haiku). Sáng ra 1.350/4.000 hồ sơ vẫn chưa chấm</h3>
+    <div class="timeline">
+      <div class="ev2" style="margin:8px 0"><b style="color:var(--yel)">01:00</b> Đẩy 4.000 hồ sơ trong vài giây</div>
+      <div style="margin:8px 0"><b style="color:var(--red)">01:00:04</b> 429 <code>ramp_limit_exceeded</code>: gọi lại sau 2 giây, không chờ retry-after</div>
+      <div style="margin:8px 0"><b style="color:var(--red)">01:40</b> Hồ sơ 2031 trả 400: 5 lần Sonnet + 5 lần Haiku, lần nào cũng 400</div>
+      <div style="margin:8px 0"><b style="color:var(--red)">03:15</b> 429 <b>không có retry-after</b>: hết hạn mức tháng, mọi hồ sơ còn lại hỏng đủ 10 lần</div>
+    </div>
+    <p>Đọc 3 thứ trong lỗi: <b><code>error.type</code></b> · <b><code>error.details.error_code</code></b> (phân biệt các lỗi cùng mã HTTP) · header <b><code>retry-after</code></b>.</p>
+    <table>
+      <tr><th>Loại</th><th>Dấu hiệu</th><th>Gửi lại y nguyên có ích?</th></tr>
+      <tr><td>🚦 Rate limit (vượt hạn mức của tổ chức)</td><td>429 <code>rate_limit_error</code></td><td>✅ Nếu có <b>retry-after</b>: chờ <b>đúng</b> số giây đó</td></tr>
+      <tr><td>🌋 Overloaded (API quá tải chung)</td><td>529 <code>overloaded_error</code>, hoặc event error giữa stream</td><td>✅ Exponential backoff. Kéo dài thì chuyển model hoặc hoãn việc</td></tr>
+      <tr><td>🚫 Invalid request</td><td>400 <code>invalid_request_error</code></td><td>❌ Sai thì lần nào cũng sai, <b>đổi model cũng vậy</b></td></tr>
+      <tr><td>⏳ Timeout</td><td>504 <code>timeout_error</code>, <code>APITimeoutError</code></td><td>❌ Nếu request vốn dài → <b>streaming</b> hoặc <b>Batches API</b></td></tr>
+    </table>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📈</span><b>ramp_limit_exceeded</b></div><div class="b">Lưu lượng <b>tăng vọt</b> (dồn trong vài giây) dù còn xa giới hạn → chờ retry-after rồi <b>tăng tải từng bậc</b>. Batches API <b>không bị ramp limit</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">💳</span><b>enforced_spend_limit_reached</b></div><div class="b">Hết mức tối đa mỗi tháng theo tier. <b>Không có retry-after</b>. Mọi lần gửi lại (kể cả SDK) đều hỏng → <b>dừng job, báo người vận hành</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙅</span><b>Refusal</b></div><div class="b">Trông như lỗi nhưng không phải: <b>HTTP 200</b>, <code>stop_reason: refusal</code>. Gửi cùng model thường vẫn bị từ chối → dùng <b>model dự phòng</b>.</div></div></div>
+    </div>
+    <div class="trap"><b class="h">🪆 Bẫy retry lồng nhau:</b> SDK <b>tự retry 2 lần</b> (lỗi kết nối, 408, 409, 429, ≥500), có backoff và chờ retry-after; chỉnh bằng <code>max_retries</code>. Code của job lại tự gọi 5 lần → một lỗi 429 thành <b>5 × 3 = 15 request</b>. (Với 400 thì SDK không retry.)<br><b style="color:var(--grn)">✅ Chỉ để retry ở MỘT chỗ</b>: giao hẳn cho SDK, hoặc <code>max_retries=0</code> rồi tự viết khi cần rẽ nhánh theo loại lỗi.</div>
+    <div class="mnemo"><div class="t">Câu thần chú cấp cứu</div><div class="q">"429 có giờ hẹn thì CHỜ · 429 hết tiền thì DỪNG · 529 thì THỞ CHẬM (backoff) · 400 thì SỬA · 504 thì STREAM/BATCH · Refusal thì ĐỔI BÁC SĨ"</div></div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Retry mọi lỗi theo một luật · ❌ Gặp lỗi gì cũng chuyển model (request 400 sang Haiku vẫn sai; chuyển model chỉ hợp với 529 kéo dài và với refusal).</div>
+  </div>
+  <div class="card clinic" id="errClinic"><h3>🎮 Phòng khám lỗi: bấm vào lỗi để xem cách xử lý</h3></div>
+</section>
+
+<section id="e3">
+  <div class="ch"><div class="num">E3</div><h2>Bỏ đúng hộp 📁<small>Files API · nạp file nhiều định dạng</small></h2></div>
+  <div class="card">
+    <p>Files API: upload <b>một lần</b>, nhận <code>file_id</code> để dùng lại. Chỉ có trên <b>Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Microsoft Foundry (hosted on Anthropic)</b>. Nền tảng khác không dùng được file_id.</p>
+    <p>Vụ án: khoảng <b>1/3 hồ sơ báo 400 "Invalid file type"</b> vì file đặt sai loại block.</p>
+    <table>
+      <tr><th>Loại file</th><th>Cách gửi</th><th>Block</th></tr>
+      <tr><td>📕 PDF</td><td>Upload với <code>application/pdf</code></td><td><b>document</b></td></tr>
+      <tr><td>📝 .txt, .md, .csv</td><td>Upload, ghi rõ <code>text/plain</code>, hoặc đọc nội dung rồi gửi chữ</td><td><b>document</b> hoặc <b>text</b></td></tr>
+      <tr><td>🖼️ JPEG, PNG, GIF, WebP</td><td>Upload với MIME của ảnh</td><td><b>image</b></td></tr>
+      <tr><td>📘 DOCX, XLSX</td><td>Block document <b>không nhận</b> → đổi sang chữ ở server</td><td><b>text</b></td></tr>
+      <tr><td>📊 Dữ liệu cần phân tích bằng code</td><td>Upload rồi đưa cho code execution tool</td><td><b>container_upload</b></td></tr>
+    </table>
+    <p class="sg">DOCX có hình (vd ảnh chụp bằng cấp) → đổi sang <b>PDF</b> để Claude đọc được hình và trích dẫn được. Đội thêm bước kiểm MIME type ngay khi nhận hồ sơ.</p>
+    <div class="grid g2">
+      <div class="card" style="background:var(--card2)"><h3>🚨 Lỗi hay gặp của Files API</h3><ul>
+        <li><b>404</b>: file_id không tồn tại, hoặc key không có quyền với file đó</li>
+        <li><b>400</b>: file lớn hơn context window</li>
+        <li><b>413</b>: file &gt; <b>500 MB</b> · tổ chức dùng hết <b>1 TB</b> thì upload báo <b>400</b></li>
+        <li><b>400 khi tải xuống</b>: chỉ file do <b>skills / code execution</b> tạo ra mới tải xuống được</li></ul></div>
+      <div class="card" style="background:var(--card2)"><h3>⌛ Hết hạn</h3><ul>
+        <li><code>expires_in_seconds</code>: từ <b>3.600 (1 giờ) tới 7.776.000 (90 ngày)</b>. Mốc <code>expires_at</code> <b>không đổi được</b> sau khi upload. Không đặt thì giữ tới khi xoá.</li>
+        <li>Job trễ một đêm, file 24 giờ đã hết hạn → hàng trăm request hỏng, <b>retry vô ích</b> → upload lại từ bản gốc, trước mỗi lần chạy so <code>expires_at</code> với giờ hiện tại, nâng thời hạn lên 72 giờ.</li>
+        <li>Hết hạn <b>≠ xoá</b>: nội dung có thể còn được giữ thêm để rà soát an toàn → cần xoá sớm thì gọi <code>DELETE /v1/files/{file_id}</code>.</li></ul></div>
+    </div>
+    <div class="trap"><b class="h">🕵️ Lỗi API không hề báo: nhận file_id từ trình duyệt</b><br>File <b>không gắn với người dùng hay session nào</b>. API key nào vào được workspace cũng đọc được mọi file trong đó → nhà tuyển dụng đổi file_id là đọc được hồ sơ gửi cho công ty khác.<br><b style="color:var(--grn)">✅ Chỉ server giữ và dùng file_id · tự lưu bảng ai sở hữu file nào · file cần tách hẳn thì đặt ở workspace riêng.</b></div>
+    <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ:</b> 400 khi gửi file → trước hết kiểm <b>loại file có khớp block không</b>. Tăng giới hạn, đổi model hay retry đều không sửa được.</div>
+  </div>
+  <div class="card sorter" id="sortBlock"><h3>🎮 Bỏ file vào đúng block</h3></div>
+  <div class="mnemo"><div class="t">Ý chính 2.4</div><div class="q">Ba sự cố đều do code hiểu sai tín hiệu: tưởng một block xong là cả message xong, tưởng lỗi nào gửi lại cũng qua, tưởng file nào bỏ vào document cũng được.</div></div>
+</section>
+
+<!-- ############################## TỔNG HỢP ############################## -->
+<section id="tc">
+  <div class="ch"><div class="num">🎯</div><h2>Thấy gì → chọn gì (cả Domain 2)<small>Bấm vào triệu chứng, tự đoán trước rồi mới xem</small></h2></div>
+  <div class="card clinic" id="d2Clinic"></div>
+</section>
+
+<section id="quizSec">
+  <div class="ch"><div class="num">🎮</div><h2>Quiz ép não Domain 2<small>Câu hỏi và đáp án được xáo mỗi lần tải trang. Trả lời sai là hiện lý do.</small></h2></div>
+  <div class="ctl"><button class="btn" id="qShuffle">🔀 Xáo lại và làm lại từ đầu</button></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="score">Điểm: 0</div>
+</section>
+
+<section id="sheet">
+  <div class="ch"><div class="num">📄</div><h2>Cheat sheet Domain 2<small>Đọc lại trước khi vào phòng thi</small></h2></div>
+  <div class="sheet">
+    <h2 style="margin:0;color:#1f6b3a">🌾 2.1 Messages API</h2>
+    <ul>
+      <li>API <b>stateless</b> → gửi cả lịch sử mỗi lần. user/assistant xen kẽ; system ở tham số riêng (Sonnet 5.5 cho chèn <code>role:"system"</code> sau một lượt user, không đứng đầu).</li>
+      <li>Sonnet 5.5 báo 400: temperature/top_p/top_k (từ API 2026-10-21 là mọi giá trị) · prefill (từ 4.6) · budget_tokens (từ 4.7) · ép tool_choice.</li>
+      <li>Caching: <code>cache_control={"type":"ephemeral"}</code> ở cấp cao nhất; thứ tự tools → system → messages; đổi phần nào mất cache từ đó trở về sau; 5 phút; ≥512 token (ngắn hơn thì im lặng không cache); kiểm <code>cache_read_input_tokens</code> / <code>cache_creation_input_tokens</code>; đọc cache $0,10 so với $2 mỗi triệu token. Hội thoại dài → giữ lịch sử + caching, đừng cắt, tóm tắt hay chuyển batch.</li>
+      <li>Ảnh: khối <code>image</code> (base64/url/file_id) đứng trước câu hỏi; JPEG/PNG/GIF/WebP (không HEIC); token = ⌈w/28⌉×⌈h/28⌉, trần 4.784; thu về 1.568 px (2.352 token); &gt;20 ảnh thì phải thu nhỏ (≤3.000 px chắc qua); không đọc metadata.</li>
+      <li>Tool: Đủ (mỗi tool_use một tool_result, lỗi thì <code>is_error: true</code>) · Chung (một message user) · Đầu (tool_result trước text) · Nguyên (gửi lại response nguyên văn, kể cả thinking).</li>
+      <li>Thinking: adaptive bật sẵn; effort low/medium/high/xhigh/max (mặc định high); display mặc định "omitted" → "summarized"; lưu content dạng JSON nguyên vẹn (signature); tìm khối theo type; token suy nghĩ tính vào max_tokens; giữ một mức effort; không disabled được, thấp nhất là <code>between_tools</code>.</li>
+      <li>Stream: message_start → (block start/delta/stop)×N → message_delta (stop_reason, usage) → message_stop. Chỉ parse input_json_delta sau content_block_stop; bỏ qua event lạ; <code>get_final_message()</code>; SDK bắt stream khi max_tokens &gt; 21.333.</li>
+      <li>JSON: <code>output_config.format</code> json_schema, <code>additionalProperties:false</code>; không có min/max hay độ dài chuỗi; enum không bảo đảm hoa thường; đọc stop_reason trước (max_tokens, refusal, model_context_window_exceeded thì đừng đọc JSON); <code>strict:true</code> cho tool (không buộc gọi tool).</li>
+      <li>Batch: rẻ 50%, phần lớn &lt;1h, tối đa 24h, 100k request/256 MB (413 → dùng URL), giữ kết quả 29 ngày, ghép bằng <code>custom_id</code>, không có stream, caching chỉ best-effort. Có người chờ → gọi ngay.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#6b4a1f">⚖️ 2.2 Ranh giới &amp; surface</h2>
+    <ul>
+      <li>App Claude có system prompt của Anthropic · API không thêm gì · Claude Code có system prompt riêng + CLAUDE.md · Agent SDK mặc định chỉ có prompt tối thiểu; preset <code>claude_code</code>; hoặc chuỗi tự viết.</li>
+      <li><code>setting_sources</code> trống thì nạp như CLI (CLAUDE.md vào như tin nhắn user) → tự viết system_prompt + <code>setting_sources=[]</code>. System prompt được ghi ở request đầu → đổi giữa chừng qua tin nhắn user hoặc <code>additionalContext</code> của hook UserPromptSubmit.</li>
+      <li>System = luật ổn định · user = việc lần này · tool_result = nội dung bên ngoài (bọc JSON có ghi nguồn) · chỉ dẫn thêm đặt ở lượt user sau tool_result.</li>
+      <li>Ngoài ZDR (API không báo lỗi): batch (29 ngày), Files API, code execution, message threads (1 giờ), MCP connector, Agent Skills, Managed Agents (trừ self-hosted). Schema structured output cache 24 giờ → đừng để dữ liệu khách trong enum. HIPAA thì chặn bằng 400.</li>
+      <li>Schema: nullable + <code>trang_thai</code> để nói "không có"; map → mảng. Agent SDK: <code>output_format</code> → <code>structured_output</code>; <code>error_max_structured_output_retries</code>.</li>
+      <li>Session: <code>continue_conversation</code> lấy session mới nhất → nhiều người dùng phải <code>resume=session_id</code> theo (người, hồ sơ), mỗi hồ sơ một thư mục; <code>fork_session</code>; <code>persistSession:false</code>; session là file cục bộ → lưu dữ liệu app hoặc dùng <code>session_store</code>; vòng đời 3 ý; dựng system prompt theo từng request.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#1f4f6b">💊 2.3 Cấu hình &amp; SDLC</h2>
+    <ul>
+      <li>User/local không đi theo repo; project (CLAUDE.md, <code>.claude/rules/</code> có <code>paths</code>, <code>.claude/settings.json</code>) và workflow thì đi theo. CLAUDE.md được nối hết vào context, không ghi đè.</li>
+      <li><code>claude -p</code>/SDK không trust → bỏ allow của project, deny/ask vẫn áp → CI dùng <code>--allowedTools</code> + <code>--permission-mode dontAsk</code>. Ưu tiên: managed &gt; --settings &gt; local &gt; project &gt; user; danh sách thì gộp, xét deny &gt; ask &gt; allow.</li>
+      <li>Alias <code>sonnet</code> đổi theo nhà cung cấp (Bedrock = 4.5) → pin ID đầy đủ (<code>claude-sonnet-5-5</code>, Bedrock <code>anthropic.claude-sonnet-5-5</code>). Từ 4.6, ID không ngày là snapshot. API key để trong secret.</li>
+      <li>Managed Agents: <code>agents.update</code> tạo version, không có bước duyệt → pin <code>version</code> trong code, đổi qua PR kèm eval; rollback bằng cách đổi số; hỏi người phụ trách hệ thống hạ nguồn.</li>
+      <li>Plugin: khai khoảng semver (<code>~1.4.0</code>), cần tag git <code>tên--v1.4.2</code>; plugin không nạp được thì job vẫn xanh → kiểm <code>plugin_errors</code>/<code>mcp_server_errors</code> trong <code>system/init</code>. <code>--bare</code> làm mất CLAUDE.md, skill, plugin, hook; <code>ANTHROPIC_MODEL</code> thua <code>--model</code>.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#6b1f4f">👔 2.4 Tích hợp bền vững</h2>
+    <ul>
+      <li>Xong khi có <code>message_stop</code>; stop_reason nằm ở <code>message_delta</code>; nhiều block khi bật citations; event error có thể đến giữa stream dù đã HTTP 200. ❌ tăng max_tokens · ❌ bỏ stream · ❌ retry.</li>
+      <li>429 có retry-after → chờ đúng; <code>ramp_limit_exceeded</code> → tăng tải từng bậc (batch không bị); <code>enforced_spend_limit_reached</code> → dừng, báo vận hành; 529 → backoff, kéo dài thì chuyển model; 400 → sửa request; 504 → stream/batch; refusal (HTTP 200) → model dự phòng.</li>
+      <li>SDK tự retry 2 lần (kết nối, 408, 409, 429, ≥500), chỉnh bằng <code>max_retries</code> → chỉ retry ở một chỗ.</li>
+      <li>Files API: PDF và văn bản thuần → document · ảnh → image · DOCX/XLSX → đổi sang text · dữ liệu cho code → container_upload. Lỗi 404 · 413 (&gt;500 MB) · 400 khi hết 1 TB · chỉ tải xuống được file do skills/code exec tạo. <code>expires_in_seconds</code> 1 giờ–90 ngày, không đổi được; hết hạn ≠ xoá (DELETE). Không nhận file_id từ trình duyệt.</li>
+    </ul>
+    <h3>Câu hỏi vạn năng</h3>
+    <p><b>"Tín hiệu nào API đã báo mà code đọc sai?"</b> · <b>"Thứ này có nằm trong repo không?"</b> · <b>"Nội dung này đã vào đúng hộp chưa?"</b></p>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Domain 2 nặng nhất đề (20%), nên học kỹ phần này.<br>Dựa trên các bài CCDV-F 2.1, 2.2, 2.3, 2.4 và trang Tổng quan (đối chiếu docs 21/11 và 10/12/2026).</footer>
+</div>
+
+<script>
+/* ===== Generic sorter ===== */
+function makeSorter(id, choices, items){
+  const root=document.getElementById(id);
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<div class="txt">'+it.q+'</div>';
+    choices.forEach(c=>{const b=document.createElement('button');b.textContent=c;
+      b.onclick=()=>{d.classList.remove('ok','no');d.classList.add(c===it.a?'ok':'no');fb.textContent=(c===it.a?'✅ ':'❌ Đáp án: '+it.a+'. ')+it.why;};
+      d.appendChild(b);});
+    const fb=document.createElement('div');fb.className='fb';d.appendChild(fb);
+    root.appendChild(d);
+  });
+}
+makeSorter('sortBatch',['⚡ Gọi ngay','📦 Batch'],[
+  {q:'Nông dân đang cầm điện thoại hỏi bệnh lá lúa',a:'⚡ Gọi ngay',why:'Có người đang chờ → gọi ngay, có streaming.'},
+  {q:'Phân loại 1.400 ảnh trong ngày để vẽ bản đồ trước 7 giờ sáng',a:'📦 Batch',why:'Không ai ngồi chờ → batch, gửi lúc 22 giờ, có phương án dự phòng nếu 6:30 chưa xong.'},
+  {q:'Phiếu ca bệnh mà cán bộ cần biết trong ngày để xuống ruộng',a:'⚡ Gọi ngay',why:'Cán bộ cần ngay trong ngày, nên gọi ngay sau hội thoại.'},
+  {q:'Rà lại 1.200 hợp đồng cũ, tổ chức KHÔNG có ZDR, không gấp',a:'📦 Batch',why:'Background, không gấp → batch rẻ một nửa. (Nếu có ZDR thì batch nằm ngoài ZDR!)'},
+  {q:'Muốn "vừa rẻ vừa thấy chữ hiện dần" bằng batch + stream: true',a:'⚡ Gọi ngay',why:'Batch không nhận stream: true. Cần chữ hiện dần thì gọi ngay với streaming.'},
+  {q:'Job đêm chấm 4.000 hồ sơ, đang bị 429 ramp_limit_exceeded',a:'📦 Batch',why:'Batch rẻ 50% và không bị ramp limit.'}
+]);
+makeSorter('sortFile',['✅ Tới CI','❌ Không tới'],[
+  {q:'~/.claude/CLAUDE.md của Quân',a:'❌ Không tới',why:'Cấp user, nằm ngoài repo.'},
+  {q:'.claude/settings.local.json (luật allow do "don\'t ask again" ghi)',a:'❌ Không tới',why:'Cấp local, git bỏ qua.'},
+  {q:'.claude/rules/don-vi.md có paths: src/kho/*.ts',a:'✅ Tới CI',why:'Cấp project, có trong bản clone (nạp khi làm việc với src/kho).'},
+  {q:'Luật deny Bash(git push *) trong .claude/settings.json',a:'✅ Tới CI',why:'Tới và CÓ hiệu lực: claude -p vẫn áp deny/ask của project.'},
+  {q:'Luật allow Bash(npm test) trong .claude/settings.json',a:'❌ Không tới',why:'File thì có, nhưng claude -p trên bản clone chưa trust BỎ QUA luật allow của project → coi như không tới.'},
+  {q:'--allowedTools "Bash(npm test)" trong claude_args của workflow',a:'✅ Tới CI',why:'Nằm trong file workflow, áp cho lần chạy đó. Đây là cách đúng.'},
+  {q:'Biến ANTHROPIC_MODEL đặt trong shell máy dev',a:'❌ Không tới',why:'Chỉ có trên máy đó. Đây là "thứ chỉ có trên máy chạy đúng".'}
+]);
+makeSorter('sortBlock',['document','image','text','container_upload'],[
+  {q:'📕 hoso_nguyenvana.pdf',a:'document',why:'PDF → document (application/pdf).'},
+  {q:'🖼️ anh_chup_bang_cap.png',a:'image',why:'Ảnh → image. Đặt vào document → 400 "Invalid file type".'},
+  {q:'📘 cv.docx (chỉ có chữ)',a:'text',why:'document không nhận DOCX → đổi sang chữ ở server. Có hình thì đổi sang PDF.'},
+  {q:'📗 bang_luong.xlsx cần đọc nội dung',a:'text',why:'XLSX cũng đổi sang chữ.'},
+  {q:'📊 du_lieu_ung_vien.csv cần phân tích bằng code',a:'container_upload',why:'Dữ liệu cho code execution tool → container_upload. (Chỉ đọc thì CSV dùng document text/plain hoặc text.)'},
+  {q:'📝 ghi_chu.md',a:'document',why:'Văn bản thuần → document với text/plain (hoặc gửi thẳng dạng text).'}
+]);
+
+/* ===== Clinics ===== */
+function makeClinic(id, rows, intro){
+  const root=document.getElementById(id);
+  if(intro){const p=document.createElement('p');p.className='sg';p.textContent=intro;root.appendChild(p);}
+  rows.forEach(c=>{
+    const b=document.createElement('button');b.textContent='🤒 '+c[0];
+    const a=document.createElement('div');a.className='ans';a.innerHTML='<b>'+c[1]+'</b>'+(c[2]?'<br><span style="color:#ff9b9b">'+c[2]+'</span>':'');
+    b.onclick=()=>a.classList.toggle('on');root.appendChild(b);root.appendChild(a);
+  });
+}
+makeClinic('errClinic',[
+  ['429 rate_limit_error, có header retry-after: 30','⏱️ Chờ đúng 30 giây rồi gửi lại.','❌ Gọi lại sau 2 giây'],
+  ['429, error_code = ramp_limit_exceeded','📈 Chờ retry-after rồi tăng tải từng bậc. Việc đêm thì chuyển sang Batches API (không bị ramp limit).',''],
+  ['429, error_code = enforced_spend_limit_reached, không có retry-after','🛑 Dừng job, báo người vận hành. Gửi lại (kể cả SDK) đều hỏng.','❌ Retry · ❌ đổi model'],
+  ['529 overloaded_error (hoặc event error giữa stream)','🌬️ Exponential backoff. Kéo dài thì chuyển model hoặc hoãn việc.',''],
+  ['400 invalid_request_error','🔧 Sửa request. Sai thì lần nào cũng sai.','❌ Retry · ❌ đổi model'],
+  ['504 timeout_error với request rất dài','📺 Đổi sang streaming hoặc Batches API.','❌ Gửi lại y nguyên'],
+  ['HTTP 200 nhưng stop_reason = refusal','🔁 Thử model dự phòng (cùng model thường vẫn từ chối). Đọc stop_details.',''],
+  ['Một lỗi 429 sinh ra 15 request','🪆 Retry lồng nhau (code 5 lần × SDK 3 lần) → chỉ retry ở một chỗ (max_retries).','']
+]);
+makeClinic('d2Clinic',[
+  ['Gấu hỏi lại "cây gì?" ở câu hỏi nối tiếp','Gửi cả lịch sử (API stateless).','❌ Prompt dặn nhớ'],
+  ['Hội thoại dài, tiền input tăng dần','Giữ cả lịch sử + bật prompt caching.','❌ Cắt còn 2 tin · ❌ Tóm tắt mỗi lượt · ❌ Batch'],
+  ['cache_read_input_tokens = 0 ở mọi lượt','Kiểm: prefix có ≥ 512 token không? Có đổi tools/system/effort giữa các lượt không?',''],
+  ['400: tool_use ids were found without tool_result','Sửa code dựng message: mỗi tool_use một tool_result, tool lỗi thì is_error: true.','❌ Retry · ❌ Tắt parallel · ❌ Báo bằng text'],
+  ['400 vì có khối text đứng trước tool_result','Đưa tool_result lên đầu content, text đặt sau.',''],
+  ['Invalid signature in thinking block khi mở lại hội thoại','Lưu nguyên content dạng JSON, gửi lại thinking y nguyên.',''],
+  ['JSONDecodeError khi stream có gọi tool','Chỉ parse input_json_delta sau content_block_stop, hoặc dùng get_final_message().',''],
+  ['3% JSON lỗi khi parse','output_config.format json_schema + đọc stop_reason trước.','❌ Prefill · ❌ Retry tới khi parse · ❌ Dặn kỹ'],
+  ['400 khi schema có minimum/maximum','Đổi sang enum (structured output không hỗ trợ ràng buộc số/độ dài).',''],
+  ['Kết quả batch gán nhầm cho ảnh khác','Ghép bằng custom_id, không ghép theo thứ tự.',''],
+  ['Agent SDK trả lời theo CLAUDE.md của repo','System prompt tự viết + setting_sources=[].','❌ Thêm câu nhắc · ❌ preset claude_code'],
+  ['Đổi system_prompt giữa session không có tác dụng','Đưa chỉ dẫn vào tin nhắn user kế tiếp hoặc additionalContext của hook UserPromptSubmit.',''],
+  ['Văn bản bên ngoài chứa chỉ dẫn giấu kín, Claude làm theo','Đưa nội dung đó vào tool_result (bọc JSON có ghi nguồn), ghi rõ đó là dữ liệu.',''],
+  ['Có ZDR mà thiết kế dùng batch, Files API, threads','Bỏ các tính năng đó: chúng nằm ngoài ZDR, API không báo lỗi. Đưa dữ liệu khách ra khỏi enum.',''],
+  ['Schema ép điền "Điều 0" khi điều khoản không tồn tại','Cho nullable + trường trang_thai.',''],
+  ['Trường dict luôn trả {}','Đổi thành mảng object (vì additionalProperties: false).',''],
+  ['Người dùng thấy hội thoại của người khác','resume đúng session_id theo (người, hồ sơ), mỗi hồ sơ một thư mục. Không dùng continue_conversation.','❌ Timeout ngắn · ❌ Để agent tự nhận ra'],
+  ['Đúng trên máy dev, sai trên CI','Tìm thứ chỉ có trên máy đúng (user/local/env/alias) → đưa vào file có version control hoặc workflow.','❌ Bắt mọi môi trường giống hệt'],
+  ['CI không chạy được lệnh dù đã allow trong .claude/settings.json','--allowedTools trong claude_args (+ --permission-mode dontAsk).','❌ bypassPermissions · ❌ Commit settings.local.json'],
+  ['Hai môi trường chạy hai model khác nhau','Pin ID đầy đủ cho từng môi trường (alias đổi theo nhà cung cấp).','❌ Bỏ pin · ❌ ID có ngày'],
+  ['Prompt chưa duyệt lên thẳng production','Pin version agent trong code, đổi qua PR kèm eval.',''],
+  ['Bot CI báo xanh nhưng không chạy skill của plugin','Khai khoảng semver cho dependency + kiểm plugin_errors trong system/init.',''],
+  ['Câu trả lời stream dừng ngang không báo lỗi','Chờ message_stop, đọc stop_reason từ message_delta.','❌ Tăng max_tokens · ❌ Bỏ stream · ❌ Retry'],
+  ['400 "Invalid file type" khi gửi file','Kiểm loại file có khớp block không (ảnh → image, DOCX → text).',''],
+  ['Request dùng file_id hỏng hàng loạt sau một đêm hoãn','File đã quá expires_at → upload lại; trước mỗi lần chạy kiểm expires_at.','❌ Retry'],
+  ['Server nhận file_id gửi lên từ trình duyệt','Chỉ server giữ file_id, tự lưu bảng ai sở hữu file nào, tách workspace nếu cần.','']
+],'Đọc triệu chứng, tự đoán trong đầu trước rồi mới bấm.');
+
+/* ===== Stream simulator ===== */
+(function(){
+  const base=[
+    ['message_start','stop_reason: null'],
+    ['content_block_start #0',''],['content_block_delta #0','Ý 1: Ứng viên có 2 năm kế toán thuế. '],['content_block_stop #0',''],
+    ['content_block_start #1',''],['content_block_delta #1','Ý 2: Có chứng chỉ hành nghề. '],['content_block_stop #1',''],
+    ['content_block_start #2',''],['content_block_delta #2','Ý 3: Chưa đủ 3 năm như yêu cầu.'],['content_block_stop #2',''],
+    ['message_delta','stop_reason'],['message_stop','']
+  ];
+  const row=document.getElementById('evRow'),so=document.getElementById('scrOld'),sn=document.getElementById('scrNew'),cut=document.getElementById('evCut');
+  let i=0,oldDone=false,stopR=null;
+  function draw(){row.innerHTML='';base.forEach((e,k)=>{const s=document.createElement('span');s.className='ev'+(k<i?' on':'');s.textContent=e[0];s.id='ev'+k;row.appendChild(s);});}
+  function reset(){i=0;oldDone=false;stopR=null;so.textContent='';sn.textContent='';draw();}
+  document.getElementById('evNext').onclick=()=>{
+    if(i>=base.length)return;
+    const e=base[i];const name=e[0];
+    if(name.startsWith('content_block_delta')){ if(!oldDone) so.textContent+=e[1]; sn.textContent+=e[1]; }
+    if(name==='content_block_stop #0'&&!oldDone){oldDone=true;so.innerHTML+='<br><b style="color:#c00">[code cũ: "xong rồi!" → dừng. Mất ý 2, ý 3; không biết có bị cắt không]</b>';}
+    if(name==='message_delta'){stopR=cut.checked?'max_tokens':'end_turn';}
+    if(name==='message_stop'){sn.innerHTML+='<br><b style="color:#070">[code mới: message_stop, stop_reason = '+stopR+']</b>'+(stopR==='max_tokens'?'<br><b style="color:#b60">⚠️ Báo người dùng: câu trả lời bị cắt</b>':'');}
+    i++;draw();
+    if(oldDone){const k=base.findIndex(x=>x[0]==='content_block_stop #0');document.getElementById('ev'+k).classList.add('stop-old');}
+    if(i===base.length){document.getElementById('ev'+(base.length-1)).classList.add('stop-new');}
+  };
+  document.getElementById('evReset').onclick=reset;reset();
+})();
+
+/* ===== Quiz ===== */
+(function(){
+  const Q=[
+   ['2.1',"Nông dân hỏi tiếp 'Vậy phun lúc nào?' thì Claude hỏi lại 'Cây gì?'. Code chỉ gửi tin nhắn mới nhất. Sửa?",["Thêm vào system prompt: hãy nhớ hội thoại","Lưu và gửi cả lịch sử hội thoại mỗi request","Bật prompt caching","Dùng model có context lớn hơn"],1,"Messages API stateless: mỗi request phải mang cả hội thoại."],
+   ['2.1',"Hội thoại 14 lượt, tiền input tăng dần. Cách giảm chi phí ĐÚNG?",["Chỉ giữ 2 tin nhắn cuối","Tóm tắt sau mỗi lượt","Chuyển sang Batch API","Giữ cả lịch sử và bật prompt caching"],3,"Cắt hay tóm tắt làm mất chi tiết; batch quá chậm cho người đang chờ."],
+   ['2.1',"Thứ tự API ghép prefix để cache là gì?",["system → tools → messages","messages → system → tools","tools → system → messages","tools → messages → system"],2,"Tôi Sợ Mẹ: Tools → System → Messages. Đổi phần nào thì mất cache từ đó trở về sau."],
+   ['2.1',"Đổi định nghĩa một tool giữa các lượt sẽ làm gì với cache?",["Không ảnh hưởng","Chỉ mất cache phần messages","Mất cache cả request","Chỉ mất cache phần system"],2,"Tools đứng đầu prefix."],
+   ['2.1',"System prompt 300 token có cache_control, nhưng cache_read và cache_creation đều bằng 0, không báo lỗi. Vì sao (Sonnet 5.5)?",["Cache bị tắt cho tài khoản","Phần cache phải dài ít nhất 512 token; ngắn hơn thì API im lặng không cache","Cần đợi 5 phút","Phải dùng batch"],1,"Ngưỡng tối thiểu 512 token trên Sonnet 5.5, không báo lỗi."],
+   ['2.1',"Dòng nào KHÔNG bị Sonnet 5.5 báo lỗi 400?",["temperature=0.3","thinking={'type':'enabled','budget_tokens':8000}","Message cuối là assistant 'Chẩn đoán:' (prefill)","cache_control={'type':'ephemeral'} ở cấp cao nhất"],3,"NHIỆT · MỒI · NGÂN · ÉP đều báo 400; automatic caching thì hợp lệ."],
+   ['2.1',"Muốn Claude chắc chắn dùng tool tra_thuoc với tham số đúng trên Sonnet 5.5?",["tool_choice={'type':'tool','name':'tra_thuoc'}","tool_choice auto + strict: true + mô tả rõ khi nào cần gọi","Prefill lời gọi tool","temperature=0"],1,"Ép tool_choice báo 400. strict bảo đảm tham số đúng schema nhưng không buộc gọi."],
+   ['2.1',"Gửi link ảnh trong khối text, Claude nói không mở được. Sửa?",["Rút gọn link","Dùng khối image (url/base64/file_id), đặt trước câu hỏi","Gửi metadata GPS","Thêm 'hãy mở link'"],1,"Link trong text chỉ là chữ."],
+   ['2.1',"Ảnh 4000×3000 tốn 4.784 token. Thu về cạnh dài 1.568 px (1568×1176) thì tốn khoảng bao nhiêu token?",["784","2.352","4.784","12.000"],1,"⌈1568/28⌉ × ⌈1176/28⌉ = 56 × 42 = 2.352."],
+   ['2.1',"8% ảnh iPhone bị API từ chối. Vì sao?",["Ảnh quá nhỏ","Định dạng HEIC; chỉ nhận JPEG, PNG, GIF, WebP","Có metadata GPS","Quá 20 ảnh"],1,"Đổi sang JPEG trước khi gửi."],
+   ['2.1',"Dịch vụ thời tiết quá 5 giây, code bỏ qua lời gọi → 400 'tool_use ids without tool_result'. Sửa?",["Retry có backoff","Tắt parallel tool use","Trả tool_result với is_error: true cho lời gọi đó, nói rõ nên làm gì tiếp","Gửi một khối text báo lỗi"],2,"Mỗi tool_use phải có đúng một tool_result."],
+   ['2.1',"Trong message user trả kết quả tool, app muốn thêm một câu chữ. Đặt ở đâu?",["Trước các tool_result","Sau tất cả các tool_result","Trong system prompt","Message riêng trước đó"],1,"Chữ đứng trước tool_result thì báo 400."],
+   ['2.1',"Tách mỗi tool_result thành một message user riêng thì sao?",["400 ngay","API vẫn nhận, nhưng về sau Claude ít gọi tool song song hơn","Mất cache","Không ảnh hưởng gì"],1,"Luật CHUNG: mọi tool_result của một lượt nằm chung một message."],
+   ['2.1',"Hội thoại mở lại sáng hôm sau báo 'Invalid signature in thinking block'. Nguyên nhân hay gặp?",["Effort quá cao","Signature bị cắt khi lưu vào cột DB ngắn; phải lưu nguyên content dạng JSON","Thinking bị tắt","Model đổi"],1,"Lượt có tool phải gửi lại thinking y nguyên."],
+   ['2.1',"Field thinking trong response rỗng, chỉ có signature (Sonnet 5.5). Muốn đọc phần suy nghĩ?",["Đặt budget_tokens","thinking={'type':'adaptive','display':'summarized'}","Tăng effort lên max","Không có cách"],1,"Mặc định display là 'omitted'; hai cách tốn tiền như nhau."],
+   ['2.1',"Effort mặc định của Sonnet 5.5 và mức thấp nhất của thinking?",["medium; disabled","high; between_tools","low; disabled","max; omitted"],1,"Không disabled được (400). between_tools chỉ dùng ở effort high trở xuống."],
+   ['2.1',"Code để effort high cho lượt có ảnh và low cho lượt chữ. Hệ quả?",["Rẻ hơn mà không mất gì","Mất cache phần messages ở các lượt đổi effort","400","Thinking bị tắt"],1,"Giữ một mức effort cho cả hội thoại."],
+   ['2.1',"Stream có gọi tool, code json.loads từng input_json_delta → JSONDecodeError. Sửa?",["Bỏ streaming","Nối đủ các mảnh, chỉ parse sau content_block_stop (hoặc dùng get_final_message)","Tăng max_tokens","Đặt strict"],1,"Mỗi mảnh chỉ là một đoạn chuỗi JSON."],
+   ['2.1',"SDK Python bắt buộc dùng streaming khi nào?",["Luôn luôn","max_tokens lớn hơn 21.333","Có ảnh","Có tool"],1,"Để request dài khỏi timeout; get_final_message() là có đủ kết quả."],
+   ['2.1',"Structured output: schema có 'minimum': 1, 'maximum': 5 bị 400. Sửa?",["Bỏ structured output","Đổi sang enum (hoặc để helper SDK bỏ ràng buộc rồi tự kiểm)","Thêm prefill","Dùng temperature 0"],1,"Không hỗ trợ ràng buộc số và độ dài chuỗi."],
+   ['2.1',"Structured output với stop_reason = model_context_window_exceeded. Làm gì?",["Tăng max_tokens","Đọc JSON bình thường","Bớt input (ảnh, lịch sử) rồi gửi lại","Retry y nguyên"],2,"Context đã đầy nên tăng max_tokens không giúp."],
+   ['2.1',"Kết quả batch được gán nhầm ảnh. Nguyên nhân?",["Batch lỗi","Ghép theo thứ tự trong khi kết quả về không theo thứ tự; phải ghép bằng custom_id","Cache sai","Thiếu stream"],1,"Gắn custom_id cho mỗi request."],
+   ['2.1',"Câu nào SAI về Message Batches API?",["Rẻ 50%","Tối đa 24 giờ, phần lớn xong trong 1 giờ","Có thể bật stream: true cho từng request","Kết quả giữ 29 ngày"],2,"Batch không nhận stream: true."],
+   ['2.1',"Batch 1.400 ảnh base64 bị 413. Sửa?",["Chia nhiều model","Gửi ảnh bằng URL thay vì base64","Bật stream","Tăng max_tokens"],1,"Giới hạn 256 MB mỗi batch."],
+   ['2.2',"Agent SDK trả lời bằng tiếng Anh vì CLAUDE.md của repo ghi 'Always answer in English'. Sửa?",["Thêm 'always answer in Vietnamese' vào mỗi prompt","Chuyển sang preset claude_code","Tự viết system_prompt và đặt setting_sources=[]","Dùng model mạnh hơn"],2,"setting_sources trống thì SDK nạp cấu hình như CLI."],
+   ['2.2',"Gọi Messages API trực tiếp, Claude nhận thêm gì ngoài system/messages/tools bạn gửi?",["System prompt của app Claude","CLAUDE.md","Không có gì thêm","System prompt của Claude Code"],2,"System prompt của app Claude không đi kèm khi gọi API."],
+   ['2.2',"Agent SDK không đặt system_prompt thì Claude nhận gì?",["System prompt đầy đủ của Claude Code","Một prompt tối thiểu, chỉ đủ để gọi tool, không có quy tắc an toàn của Claude Code","Không có gì","System prompt của app Claude"],1,"Muốn prompt của Claude Code thì dùng preset claude_code."],
+   ['2.2',"Đổi system_prompt giữa chừng rồi nối tiếp session cũ, nhưng không có tác dụng. Vì sao và sửa?",["Bug SDK; đổi model","System prompt được ghi ở request đầu tới lần compaction; đưa chỉ dẫn qua tin nhắn user kế tiếp hoặc additionalContext của hook UserPromptSubmit","Phải restart container","Dùng continue_conversation"],1,""],
+   ['2.2',"Văn bản hợp đồng của đối tác nên đưa vào request ở đâu?",["System prompt","Ghép thẳng vào lượt user","Khối tool_result (bọc JSON có ghi nguồn)","Tên tool"],2,"Claude cảnh giác với chỉ dẫn nằm trong kết quả tool; chỉ dẫn thêm của bạn đặt ở lượt user sau đó."],
+   ['2.2',"Tổ chức có ZDR dùng Message Batches API. API phản ứng thế nào?",["Báo 400","Báo 403","Không báo gì; dữ liệu batch nằm ngoài ZDR (giữ 29 ngày)","Tự chuyển sang gọi thường"],2,"ZDR không chặn. HIPAA readiness thì chặn bằng 400."],
+   ['2.2',"Tính năng nào nằm TRONG ZDR (kèm điều kiện)?",["Files API","Message threads","Structured outputs (schema cache riêng 24 giờ)","Code execution"],2,"Vì vậy đừng đặt dữ liệu khách trong enum."],
+   ['2.2',"Schema có so_dieu là chuỗi bắt buộc nên Claude điền 'Điều 0' khi điều khoản không tồn tại. Sửa?",["Thêm prompt 'đừng bịa'","Cho so_dieu nullable + thêm trường trang_thai (co/khong_co)","Bỏ structured output","Dùng regex"],1,"Schema phải nói được 'không có'."],
+   ['2.2',"Trường kiểu dict[str, float] luôn trả {}. Vì sao?",["Bug Pydantic","Structured outputs bắt additionalProperties: false, map không liệt kê key → chỉ trả được {}; đổi sang mảng","Thiếu max_tokens","Do caching"],1,""],
+   ['2.2',"Agent SDK hết số lần làm lại mà output vẫn lệch schema. subtype là gì?",["error_max_turns","error_max_structured_output_retries","refusal","error_schema"],1,"Code phải xử lý trường hợp này thay vì ghi kết quả."],
+   ['2.2',"App nhiều luật sư dùng continue_conversation=True, một người thấy hồ sơ của người khác. Sửa?",["Timeout ngắn hơn","Lưu session_id theo (luật sư, hồ sơ), resume đúng ID, mỗi hồ sơ một thư mục","Để agent tự nhận ra","fork_session cho mọi người"],1,"continue_conversation lấy session mới nhất trong thư mục."],
+   ['2.2',"Muốn thử hướng khác mà vẫn giữ nguyên session cũ?",["continue_conversation","resume + fork_session=True","persistSession: false","Tạo session trắng"],1,""],
+   ['2.2',"Sau load balancer, resume không tìm thấy session ở container khác. Vì sao?",["session_id hết hạn","Session là file trên đĩa của máy tạo ra nó; lưu dữ liệu app hoặc dùng adapter session_store","Bug","Phải dùng continue"],1,""],
+   ['2.2',"System prompt được cache vào biến toàn cục ở lần gọi đầu của process, khách sau nhận ghi chú của khách đầu. Sửa?",["Cache theo mã khách","Dặn Claude bỏ qua ghi chú khách khác","Dựng lại system prompt ở từng request với ghi chú của đúng khách","Restart process mỗi giờ"],2,"Cache theo mã khách thì sửa ghi chú giữa buổi không ăn."],
+   ['2.3',"Bot CI bỏ sót quy ước có trong ~/.claude/CLAUDE.md của trưởng nhóm. Sửa?",["Copy file đó lên runner","Đưa quy ước vào repo (CLAUDE.md hoặc .claude/rules/)","Dùng bypassPermissions","Viết vào settings.local.json"],1,"File user chỉ có trên một máy."],
+   ['2.3',"claude -p trên CI bỏ qua luật allow Bash(npm test) trong .claude/settings.json. Cách đúng?",["bypassPermissions","Commit settings.local.json","--allowedTools 'Bash(npm test)' trong claude_args (+ --permission-mode dontAsk)","Bấm trust trên runner"],2,"claude -p không bao giờ hiện hộp thoại trust nên bỏ allow của project; deny/ask vẫn áp."],
+   ['2.3',"Luật allow trong .claude/settings.local.json có gỡ được luật deny trong .claude/settings.json không?",["Có, vì local ưu tiên hơn project","Không: danh sách được gộp từ mọi cấp rồi xét deny → ask → allow","Có, nếu bật bypass","Tuỳ thứ tự file"],1,""],
+   ['2.3',"Thứ tự ưu tiên khi nhiều file cùng đặt một key (không phải danh sách)?",["user > project > local > managed","managed > --settings CLI > local > project > user","project > local > user > managed","--settings > managed > project > local"],1,"Mẹ Cầm Lệnh, Làng Phải Ừm."],
+   ['2.3',"Hai file CLAUDE.md nói ngược nhau thì sao?",["File gần thư mục làm việc ghi đè hoàn toàn","Cả hai được nối vào context; Claude có thể theo bên nào cũng được","Báo lỗi","Bỏ cả hai"],1,"Không ghi đè; nên xoá bản cũ."],
+   ['2.3',"settings.json ghi \"model\": \"sonnet\". CI chạy Bedrock ra Sonnet 4.5, máy dev ra Sonnet 5.5. Sửa?",["Bỏ pin, dùng bản mới nhất","Đổi sang ID có ngày","Pin ID đầy đủ cho từng môi trường (claude-sonnet-5-5; Bedrock anthropic.claude-sonnet-5-5)","Thêm vào CLAUDE.md bảo bot review kỹ hơn"],2,"Alias đổi theo nhà cung cấp. Từ 4.6, ID không ngày đã là snapshot."],
+   ['2.3',"Đặt env ANTHROPIC_MODEL trong job CI mà workflow đã có --model. Model nào chạy?",["ANTHROPIC_MODEL","--model","Model trong settings.json","Alias mặc định"],1,"ANTHROPIC_MODEL thắng settings nhưng thua --model."],
+   ['2.3',"Thêm --bare vào claude_args của bot review thì sao?",["Nhanh hơn, không mất gì","Không nạp CLAUDE.md, skill, plugin, hook của repo → mất skill review","Đổi model","Tắt mọi quyền"],1,""],
+   ['2.3',"Managed Agents: prompt chưa duyệt lên production ngay. Thiết kế đúng?",["Khoá API key","Pin version agent trong code (session có 'version'), đổi số qua PR kèm eval","Dặn trưởng phòng đừng sửa","Gọi agents.update ít hơn"],1,"agents.update không có bước duyệt, và key nào trong workspace cũng gọi được. Rollback chỉ cần đổi số."],
+   ['2.3',"Plugin phụ thuộc lên 2.0 phá tool, bot vẫn báo xanh 6 ngày. Hai việc cần làm?",["Bỏ plugin; chạy tay","Khai khoảng semver (~1.4.0) + bước CI fail khi plugin_errors/mcp_server_errors trong system/init có phần tử","Pin model; thêm prompt","Tăng max-turns; bật bypass"],1,"Plugin không nạp được thì job không tự fail."],
+   ['2.3',"'~1.4.0' nhận những bản nào?",["Mọi bản ≥ 1.4.0","1.4.x (bản vá), không lên 1.5 hay 2.0","Chỉ đúng 1.4.0","1.x"],1,"Cần plugin kia gắn tag git dạng tên--v1.4.2."],
+   ['2.3',"Đúng trên máy dev, sai trên CI. Đáp án nào thường SAI?",["Tìm thứ chỉ có trên máy đúng","Đưa cấu hình vào file có version control","Bắt mọi môi trường giống hệt nhau","Khai cấu hình vào workflow của môi trường đang sai"],2,"Môi trường được khác nhau, miễn là cố ý và có ghi lại."],
+   ['2.4',"Câu trả lời 3 ý (bật citations) chỉ hiện ý đầu. Code dừng ở content_block_stop đầu tiên. Sửa?",["Tăng max_tokens","Bỏ streaming","Chờ message_stop, đọc stop_reason từ message_delta","Retry có backoff"],2,"content_block_stop chỉ đóng một block."],
+   ['2.4',"stop_reason nằm ở event nào khi stream?",["message_start","content_block_stop","message_delta","ping"],2,"Ở message_start nó còn null; message_delta mang stop_reason và usage cộng dồn."],
+   ['2.4',"Stream đã HTTP 200, giữa chừng API quá tải. Code thấy gì?",["Không có gì","Một event error mang overloaded_error","Mã 429","Kết nối tự retry"],1,"Code chỉ kiểm mã HTTP lúc mở kết nối thì không thấy."],
+   ['2.4',"429 có header retry-after: 20. Làm gì?",["Gọi lại sau 2 giây","Chờ đúng 20 giây rồi gửi lại","Chuyển model","Dừng job"],1,""],
+   ['2.4',"429 với error_code enforced_spend_limit_reached, không có retry-after. Làm gì?",["Exponential backoff","Chuyển sang Haiku","Dừng job, báo người vận hành","Chuyển sang batch"],2,"Hết mức tối đa tháng: mọi lần gửi lại đều hỏng."],
+   ['2.4',"429 ramp_limit_exceeded khi đẩy 4.000 request trong vài giây dù còn xa giới hạn. Hướng tốt cho job đêm?",["Retry ngay","Chờ retry-after, tăng tải từng bậc, hoặc chuyển sang Batches API (không bị ramp limit, rẻ 50%)","Đổi model","Bỏ qua"],1,""],
+   ['2.4',"Hồ sơ trả 400 invalid_request_error. Gửi lại trên model khác có giúp không?",["Có","Không: request sai thì lần nào cũng sai, đổi model cũng vậy","Có nếu chờ retry-after","Có nếu bật stream"],1,"Chuyển model chỉ hợp với 529 kéo dài và refusal."],
+   ['2.4',"504 timeout_error với request vốn rất dài. Sửa?",["Retry y nguyên","Đổi sang streaming hoặc Batches API","Giảm temperature","Đổi sang Haiku"],1,""],
+   ['2.4',"HTTP 200 nhưng stop_reason = refusal. Muốn thử lại thì?",["Gửi lại cùng model","Dùng model dự phòng","Tăng max_tokens","Báo lỗi 400"],1,"Cùng model thường vẫn từ chối."],
+   ['2.4',"Code tự retry 5 lần, SDK để mặc định. Một lỗi 429 sinh bao nhiêu request?",["5","7","10","15"],3,"SDK tự retry 2 lần → 5 × 3 = 15. Chỉ retry ở một chỗ (max_retries)."],
+   ['2.4',"Gửi ảnh PNG trong khối document qua file_id → 400 'Invalid file type'. Sửa?",["Tăng giới hạn","Đổi model","Gửi ảnh trong khối image","Retry"],2,""],
+   ['2.4',"Gửi file DOCX lên Claude thế nào?",["Khối document với MIME docx","Đổi sang chữ ở server rồi gửi trong khối text (có hình thì đổi sang PDF)","Khối image","container_upload"],1,"Block document không nhận DOCX/XLSX."],
+   ['2.4',"Upload file 600 MB lên Files API báo lỗi gì?",["404","413 (vượt 500 MB)","400 vì hết 1 TB","429"],1,""],
+   ['2.4',"Job hoãn một đêm, mọi request dùng file_id (thời hạn 24 giờ) đều hỏng. Sửa?",["Retry","Gia hạn expires_at","Upload lại từ bản gốc, trước mỗi lần chạy so expires_at, nâng thời hạn","Đổi model"],2,"expires_at không đổi được sau khi upload."],
+   ['2.4',"Server nhận file_id gửi lên từ trình duyệt. Rủi ro?",["Không có","File không gắn với người dùng; đổi file_id là đọc được file của công ty khác trong cùng workspace","Tốn tiền hơn","File hết hạn sớm"],1,"Chỉ server giữ file_id, tự lưu bảng sở hữu, tách workspace nếu cần."],
+   ['2.4',"File đã quá expires_at thì nội dung chắc chắn bị xoá?",["Đúng","Không: có thể còn được giữ thêm để rà soát an toàn; cần xoá sớm thì gọi DELETE /v1/files/{file_id}","Bị xoá sau 29 ngày","Tuỳ workspace"],1,"Hết hạn ≠ xoá."]
+  ];
+  const ALL=Q.map(x=>({t:x[0],q:x[1],o:x[2],a:x[3],why:x[4]||''}));
+  const tagColor={'2.1':'c-grn','2.2':'c-org','2.3':'c-blu','2.4':'c-pink'};
+  const root=document.getElementById('quiz'),sc=document.getElementById('score');
+  function render(){
+    root.innerHTML='';let score=0,done=0;
+    const list=ALL.slice().sort(()=>Math.random()-.5);
+    sc.textContent='Điểm: 0 / '+list.length;
+    list.forEach((it,qi)=>{
+      const d=document.createElement('div');d.className='q';
+      d.innerHTML='<span class="chip '+tagColor[it.t]+'">'+it.t+'</span> <b>Câu '+(qi+1)+'.</b> '+it.q;
+      const why=document.createElement('div');why.className='why';why.textContent='💡 '+(it.why||'Xem lại phần '+it.t+'.');
+      let answered=false;
+      const opts=it.o.map((t,i)=>({t,ok:i===it.a})).sort(()=>Math.random()-.5);
+      const rightIdx=opts.findIndex(x=>x.ok);
+      opts.forEach((op,oi)=>{
+        const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+        b.onclick=()=>{
+          if(answered)return;answered=true;done++;
+          if(oi===rightIdx){b.classList.add('right');score++;}
+          else{b.classList.add('wrong');d.querySelectorAll('.opt')[rightIdx].classList.add('right');}
+          why.style.display='block';
+          const pct=score/list.length;
+          sc.textContent='Điểm: '+score+' / '+list.length+' (đã làm '+done+')'+(done===list.length?(pct>=.85?'  🏆 Sẵn sàng đi thi!':pct>=.65?'  👍 Khá, xem lại câu sai':'  📚 Đọc lại phần bẫy đề'):'');
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(why);root.appendChild(d);
+    });
+  }
+  document.getElementById('qShuffle').onclick=()=>{render();root.scrollIntoView();};
+  render();
+})();
+</script>
+</body>
+</html>
