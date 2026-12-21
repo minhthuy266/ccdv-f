@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F – Ôn thi bằng Gấu Bắc Cực 🐻‍❄️ (8 domain)</title>
+<meta name="claude:search" content="Bộ trang ôn thi chứng chỉ CCDV-F của Anthropic bằng tiếng Việt, gồm trang chủ và 8 trang cho 8 domain của đề. Mỗi trang kể chuyện với nhân vật Gấu Bắc Cực, có câu thần chú, bẫy đề, trò xếp loại, quiz và cheat sheet. Giống một cuốn sổ tay ôn thi hay flashcard nhiều màu, nền tối.">
+
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+
+.dgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.dcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:3px solid #343b7a;border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 #0008;transition:transform .15s}
+.dcard:hover{transform:translateY(-3px)}
+.dcard .top{display:flex;align-items:center;gap:10px}
+.dcard .em{font-size:40px}
+.dcard .w{margin-left:auto;font-weight:900;font-size:20px;color:var(--yel)}
+.dcard h3{margin:6px 0 2px}
+.dcard p{margin:4px 0;color:var(--mute);font-size:14px}
+.bar{height:8px;background:#343b7a;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--yel)}
+.prog{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.prog label{cursor:pointer;background:var(--card2);border:2px solid #3b4388;border-radius:10px;padding:3px 8px}
+.prog input{vertical-align:middle}
+.dcard.done{border-color:var(--grn)}
+.total{font-weight:900;font-size:18px;text-align:center;margin:10px 0}
+.order li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🐻‍❄️📚🎯</div>
+  <h1>CCDV-F: ÔN THI BẰNG GẤU BẮC CỰC</h1>
+  <p>8 domain · 24 bài · gần 500 câu quiz · mỗi domain một trang có câu chuyện, câu thần chú, bẫy đề, trò chơi và cheat sheet.</p>
+  <p class="sg">🐻‍❄️ Gấu = Claude: thích tự quyết, hay quên, dễ bị lừa. Câu hỏi vạn năng: <b>"Để Gấu tự quyết, hay phải bắt bằng code?"</b></p>
+</header>
+
+<section>
+  <div class="grid g4">
+    <div class="card" style="text-align:center"><span class="big-em">📝</span><br><b style="font-size:22px">70 câu</b><br><span class="sg">60 tính điểm + 10 câu thử</span></div>
+    <div class="card" style="text-align:center"><span class="big-em">⏱️</span><br><b style="font-size:22px">120 phút</b><br><span class="sg">khoảng 1 phút 40 giây mỗi câu</span></div>
+    <div class="card" style="text-align:center"><span class="big-em">🎯</span><br><b style="font-size:22px">720 / 1.000</b><br><span class="sg">điểm đậu</span></div>
+    <div class="card" style="text-align:center"><span class="big-em">🧩</span><br><b style="font-size:22px">Đọc kỹ đề</b><br><span class="sg">mỗi câu ghi rõ chọn mấy đáp án</span></div>
+  </div>
+  <div class="total" id="total">Tiến độ: 0 / 16</div>
+  <div class="bar" style="max-width:600px;margin:0 auto"><i id="totalBar" style="width:0%"></i></div>
+  <p class="sg" style="text-align:center">Mỗi domain có 2 ô: <b>📖 Đã đọc</b> và <b>🎮 Đã làm quiz</b>. Tiến độ lưu ngay trên trình duyệt của bạn (máy nào lưu máy đó).</p>
+</section>
+
+<section>
+  <div class="ch"><div class="num">🗺️</div><h2>8 domain, xếp theo tỉ trọng đề<small>Bấm thẻ để mở trang của domain đó</small></h2></div>
+  <div class="dgrid" id="dgrid"></div>
+</section>
+
+<section>
+  <div class="ch"><div class="num">⏰</div><h2>Thứ tự ôn khi gấp<small>Ưu tiên domain nặng điểm trước</small></h2></div>
+  <div class="card"><ol class="order">
+    <li><b>Domain 2 (20%) → Domain 1 (17%) → Domain 6 (15%) → Domain 5 (12%)</b>: đọc ô vàng (câu thần chú) và ô đỏ (bẫy đề), làm quiz một lượt.</li>
+    <li><b>Domain 4, 8, 3, 7</b>: lướt nhanh, chơi phòng khám "Thấy gì → chọn gì".</li>
+    <li><b>Sáng hôm thi</b>: đọc cheat sheet cuối mỗi trang và <a href="domain1.html#tips">9 mẹo chọn đáp án</a> (nằm ở đầu trang Domain 1).</li>
+  </ol></div>
+</section>
+
+<section>
+  <div class="ch"><div class="num">🔁</div><h2>Câu thần chú dùng chung nhiều domain<small>Học một lần, ăn điểm nhiều chỗ</small></h2></div>
+  <div class="grid g2">
+    <div class="mnemo"><div class="t">6 bước kiểm quyền (Domain 1, 7, 8)</div><div class="q">🐯 "HỔ ĐÓI ĂN MỰC, AI CHO?"</div><div style="font-weight:600">Hook → Deny rule → Ask rule → Mode → Allow rule → canUseTool</div></div>
+    <div class="mnemo"><div class="t">Nhiều hook cãi nhau, ai thắng (Domain 1, 7)</div><div class="q">🔨 "ĐẬP → ĐẨY → HỎI → THẢ"</div><div style="font-weight:600">deny &gt; defer &gt; ask &gt; allow</div></div>
+    <div class="mnemo"><div class="t">Thứ tự ghép prefix của cache (Domain 2, 5, 6)</div><div class="q">😱 "TÔI SỢ MẸ"</div><div style="font-weight:600">Tools → System → Messages · đổi phần nào mất cache từ đó trở về sau</div></div>
+    <div class="mnemo"><div class="t">Thứ tự ưu tiên settings (Domain 2, 3)</div><div class="q">👑 "MẸ CẦM LỆNH, LÀNG PHẢI ỪM"</div><div style="font-weight:600">Managed &gt; --settings &gt; Local &gt; Project &gt; User · luật quyền thì gộp, xét deny → ask → allow</div></div>
+    <div class="mnemo"><div class="t">allowed_tools (Domain 1, 7)</div><div class="q">🎫 "VÉ VIP, KHÔNG PHẢI HÀNG RÀO"</div><div style="font-weight:600">Muốn giới hạn thật: disallowed_tools · dontAsk + allowed_tools · hook PreToolUse</div></div>
+    <div class="mnemo"><div class="t">CI chạy claude -p (Domain 2, 3)</div><div class="q">🤖 "dontAsk + --allowedTools"</div><div style="font-weight:600">claude -p bỏ qua allow của project; deny/ask vẫn áp; bypass chỉ trong container cách ly</div></div>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Nội dung tóm tắt từ khoá học CCDV-F của Anthropic Exam Pro (đối chiếu docs 11–12/2026). Quiz tự soạn, không phải đề thật.</footer>
+</div>
+
+<script>
+const D=[
+  {n:2,f:'domain2.html',e:'🌾⚖️💊👔',w:20,t:'Applications & Integration',s:'Bốn công ty, một con Gấu: Messages API, surface, ZDR, cấu hình CI, retry, Files API',q:66},
+  {n:1,f:'domain1.html',e:'🏦🥶🛗',w:17,t:'Agents & Workflows',s:'3 vụ án agent: workflow hay agent, hook, quyền, subagent, stop_reason, memory, context',q:41},
+  {n:6,f:'domain6.html',e:'🧱📮🏠🎓',w:15,t:'Prompt & Context Engineering',s:'Gấu ăn chữ tới bội thực: session dài, sửa prompt, structured output, trích nguồn',q:75},
+  {n:5,f:'domain5.html',e:'🪙🎲🏷️💸',w:12,t:'Model Selection & Optimization',s:'Gấu đi chợ đếm xu: token, effort, chọn bậc model, đổi model, cache, chi phí',q:73},
+  {n:4,f:'domain4.html',e:'🧪🔍⚡',w:10,t:'Eval, Testing & Debugging',s:'Gấu bị chấm điểm rồi đi khám bệnh: tiêu chí, golden set, judge, 6 kiểu hỏng',q:61},
+  {n:8,f:'domain8.html',e:'🧰🔌🏷️',w:10,t:'Tools & MCP',s:'Gấu chỉ đọc được nhãn dán: mô tả tool, kết quả, MCP server, chọn cơ chế mở rộng',q:52},
+  {n:3,f:'domain3.html',e:'🚌💻🛵',w:8,t:'Claude Code',s:'Gấu đi làm lập trình viên: bề mặt, CLAUDE.md vs deny, permission mode, skill, plugin',q:49},
+  {n:7,f:'domain7.html',e:'🏝️🛡️🔑',w:8,t:'Security & Safety',s:'Gấu bị lừa nhưng két vẫn khoá: prompt injection, guardrail, API key',q:75}
+];
+const KEY='ccdvf-progress-v1';
+let P={};try{P=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const grid=document.getElementById('dgrid');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}upd();}
+function upd(){
+  let c=0;D.forEach(d=>{['r','q'].forEach(k=>{if(P[d.n+k])c++;});
+    const el=document.getElementById('card'+d.n);if(el)el.classList.toggle('done',!!(P[d.n+'r']&&P[d.n+'q']));});
+  document.getElementById('total').textContent='Tiến độ: '+c+' / 16'+(c===16?' 🏆 Xong hết, đi ngủ thôi!':'');
+  document.getElementById('totalBar').style.width=(c/16*100)+'%';
+}
+D.forEach(d=>{
+  const wrap=document.createElement('div');
+  wrap.innerHTML='<a class="dcard" id="card'+d.n+'" href="'+d.f+'"><div class="top"><span class="em">'+d.e+'</span><span class="w">'+d.w+'%</span></div>'+
+    '<h3>Domain '+d.n+': '+d.t+'</h3><p>'+d.s+'</p><p>🎮 '+d.q+' câu quiz</p><div class="bar"><i style="width:'+(d.w*5)+'%"></i></div></a>'+
+    '<div class="prog"><label><input type="checkbox" data-k="'+d.n+'r"> 📖 Đã đọc</label><label><input type="checkbox" data-k="'+d.n+'q"> 🎮 Đã làm quiz</label></div>';
+  grid.appendChild(wrap);
+});
+grid.querySelectorAll('input[type=checkbox]').forEach(cb=>{cb.checked=!!P[cb.dataset.k];cb.onchange=()=>{P[cb.dataset.k]=cb.checked;save();};});
+upd();
+</script>
+</body>
+</html>
