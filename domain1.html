@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F Domain 1 – Agents and Workflows (1.1 · 1.2 · 1.3) – bản nhớ lâu</title>
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="pa" href="index.html">🏠 Trang chủ</a>
+  <a class="pa" href="#exam">📋 Đề thi</a><a href="#tips">🧠 9 mẹo</a>
+  <a class="pa" href="#p11">🏦 1.1</a><a href="#a1">🚂 vs 🚕</a><a href="#a2">🧩 Chia subagent</a><a href="#a3">🍜 Chạy ở đâu</a>
+  <a class="pa" href="#p12">🥶 1.2</a>
+  <a href="#c0">🎬 Phim</a><a href="#c1">🐻 vs 🤖</a><a href="#c2">🪝 Hook</a><a href="#c3">👻 Không chạy</a>
+  <a href="#c4">🎫 allowed_tools</a><a href="#c5">🧒 Subagent</a><a href="#c6">🛑 Stop</a><a href="#c7">🔁 Vòng lặp</a><a href="#c8">🪤 Bẫy đề</a>
+  <a class="pa" href="#p13">🛗 1.3</a><a href="#d1">🛑 stop_reason</a><a href="#d2">👶 Subagent</a><a href="#d3">📓 Memory</a><a href="#d4">🧹 Context</a><a href="#d5">🩺 Phòng khám</a>
+  <a class="pa" href="#c9">🎮 Quiz</a><a href="#c10">📄 Cheat sheet</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🏦🥶🛗</div>
+  <h1>DOMAIN 1: BA VỤ ÁN AGENT</h1>
+  <p><b>CCDV-F · Domain 1 · Agents and Workflows</b><br>
+  Có 3 bài, mỗi bài là một "vụ án" với cùng một nghi phạm là 🐻‍❄️ <b>Gấu Bắc Cực tự ái (Claude)</b>, con gấu luôn thích tự quyết. Học bằng chuyện nhảm để nhớ đến ngày thi 😅.</p>
+  <div class="grid g3" style="max-width:900px;margin:16px auto 0;text-align:left">
+    <a href="#p11" class="card" style="text-decoration:none;color:inherit;border-color:var(--blu)"><span class="big-em">🏦</span><br><b>1.1 Vụ Quỹ Tín Dụng</b><br><span class="sg">Chọn workflow hay agent · chia subagent · chạy ở đâu</span></a>
+    <a href="#p12" class="card" style="text-decoration:none;color:inherit;border-color:var(--pur)"><span class="big-em">🥶</span><br><b>1.2 Đêm Kinh Hoàng Ở Kho Lạnh</b><br><span class="sg">Hook · quyền · subagent · điều kiện dừng</span></a>
+    <a href="#p13" class="card" style="text-decoration:none;color:inherit;border-color:var(--org)"><span class="big-em">🛗</span><br><b>1.3 Phòng Khám Thang Máy</b><br><span class="sg">Đọc trace để biết thiếu mẫu nào: dừng · subagent · memory · context</span></a>
+  </div>
+  <div class="mnemo" style="max-width:900px;margin:16px auto"><div class="t">Sợi chỉ đỏ của cả Domain 1</div><div class="q">Việc gì PHẢI đúng mọi lần thì viết vào CODE (workflow, hook, vòng lặp), đừng để Gấu tự quyết. Context là thứ đắt nhất: chia việc theo context, dọn context, ghi nhớ ra ngoài context.</div></div>
+  <p class="sg">👉 Bấm thẻ để lật · Có 3 trò tương tác (chọn nơi chạy, mô phỏng quyền, phòng khám) · Quiz và cheat sheet ở cuối trang.</p>
+</header>
+
+<!-- ######################  THÔNG TIN ĐỀ + MẸO  ###################### -->
+<section id="exam">
+  <div class="ch"><div class="num">📋</div><h2>Biết địch: đề thi trông thế nào<small>Theo trang Tổng quan CCDV-F</small></h2></div>
+  <div class="grid g4">
+    <div class="card" style="text-align:center"><span class="big-em">📝</span><br><b style="font-size:22px">70 câu</b><br><span class="sg">60 câu tính điểm + 10 câu thử không tính điểm, không biết trước câu nào là câu thử</span></div>
+    <div class="card" style="text-align:center"><span class="big-em">⏱️</span><br><b style="font-size:22px">120 phút</b><br><span class="sg">Có giám thị, thi online hoặc tại trung tâm. Khoảng 1 phút 40 giây mỗi câu.</span></div>
+    <div class="card" style="text-align:center"><span class="big-em">🎯</span><br><b style="font-size:22px">720 / 1.000</b><br><span class="sg">Điểm đậu trên thang 100–1.000</span></div>
+    <div class="card" style="text-align:center"><span class="big-em">🧩</span><br><b style="font-size:22px">Đọc kỹ đề</b><br><span class="sg">Mỗi câu là một tình huống và <b>ghi rõ chọn mấy đáp án</b></span></div>
+  </div>
+  <div class="card">
+    <h3>⚖️ Tỉ trọng các domain</h3>
+    <div style="display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px">
+      <span>2. Applications &amp; Integration</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:100%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>20%</b>
+      <span><b style="color:var(--yel)">1. Agents &amp; Workflows ← file này</b></span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:85%;height:100%;background:var(--yel);border-radius:6px"></div></div><b style="color:var(--yel)">17%</b>
+      <span>6. Prompt &amp; Context Engineering</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:75%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>15%</b>
+      <span>5. Model Selection &amp; Optimization</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:60%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>12%</b>
+      <span>4. Eval, Testing &amp; Debugging</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:50%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>10%</b>
+      <span>8. Tools &amp; MCP</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:50%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>10%</b>
+      <span>3. Claude Code</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:40%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>8%</b>
+      <span>7. Security &amp; Safety</span><div style="background:#343b7a;border-radius:6px;height:14px"><div style="width:40%;height:100%;background:var(--blu);border-radius:6px"></div></div><b>8%</b>
+    </div>
+    <p class="sg">Domain 1 chiếm khoảng 10 trong 60 câu tính điểm. Câu hỏi thường đưa ra một <b>trace, log, code hoặc bảng số</b> rồi hỏi chỗ nào hỏng và sửa thế nào, nên hãy luyện thói quen "thấy triệu chứng gì thì chọn cách sửa nào".</p>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="ch"><div class="num">🧠</div><h2>9 mẹo chọn đáp án khi phân vân<small>Dùng cho cả đề, và cực hợp với Domain 1</small></h2></div>
+  <div class="mnemo"><div class="t">Câu thần chú phòng thi</div><div class="q">"SỬA ĐÚNG TẦNG · ĐỌC TÍN HIỆU · CODE THẮNG LỜI DẶN" 🔧📡🤖</div></div>
+  <div class="grid g3">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔧</span><b>1. Sửa đúng lớp đang hỏng</b></div><div class="b">Tool bị gọi sai thì sửa <b>mô tả tool</b>. Message sai thì sửa <b>code dựng message</b>. Vòng lặp thoát sớm thì sửa <b>điều kiện vòng lặp</b>, đừng sửa prompt.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📡</span><b>2. Đọc tín hiệu trước khi sửa</b></div><div class="b"><code>stop_reason</code>, <code>error.type</code>, <code>retry-after</code>, <code>usage</code> và trace cho biết lỗi nằm ở đâu.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🤖</span><b>3. Code thắng lời dặn</b></div><div class="b">Đề ghi <b>"mọi lần"</b>, <b>"không bao giờ"</b>, <b>"kể cả khi bị lừa"</b> → chọn hook, deny rule, workflow, schema hoặc quyền của hệ thống bên dưới.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔁</span><b>4. Lỗi cố định ≠ lỗi tạm thời</b></div><div class="b">Retry chỉ chữa được <b>429 (kèm retry-after), 529 và lỗi mạng</b>. Lỗi 400, bị cắt ở max_tokens hay refusal thì gửi lại y nguyên vẫn hỏng → sửa request hoặc chuyển model.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔦</span><b>5. Làm lỗi lộ ra, đừng che lỗi</b></div><div class="b">Tăng max_tokens, bỏ streaming hay tắt bước kiểm chỉ làm lỗi <b>ít lộ ra</b>, chứ không sửa được lỗi.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">💰</span><b>6. Rẻ nhất mà đạt mọi ngưỡng</b></div><div class="b">Loại ràng buộc cứng trước. Thử chỉnh <b>effort</b> trước khi đổi sang bậc model khác.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔒</span><b>7. Thu hẹp quyền, đừng dạy model cẩn thận</b></div><div class="b">Giới hạn thứ agent làm được <b>kể cả khi nó bị lừa</b> (ví dụ <code>disallowed_tools</code>, tài khoản DB chỉ đọc).</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📦</span><b>8. Cấu hình là code</b></div><div class="b">Prompt, CLAUDE.md, settings, model ID và version của plugin nằm trong <b>version control</b> và phải qua review.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🚫</span><b>9. Loại đáp án cực đoan</b></div><div class="b">Tắt hết hook, chặn mọi nội dung không tin cậy, ở lại model cũ mãi, khoá cứng prompt, bỏ ca khó khỏi bộ test… thường đều <b>SAI</b>.</div></div></div>
+  </div>
+  <div class="card">
+    <h3>🧪 Áp mẹo vào Domain 1: các đáp án "nghe hay mà sai" lặp đi lặp lại</h3>
+    <table>
+      <tr><th>Đáp án mồi</th><th>Vì sao sai</th><th>Mẹo số</th></tr>
+      <tr><td>"Thêm lời dặn vào prompt, viết HOA"</td><td>Lời dặn không bảo đảm chạy mọi lần</td><td>3</td></tr>
+      <tr><td>"Đổi sang model mạnh hơn"</td><td>Không sửa đúng tầng đang hỏng; model nào cũng tự quyết</td><td>1, 6</td></tr>
+      <tr><td>"Retry khi thiếu output"</td><td>Lỗi nằm trong code vòng lặp, là lỗi cố định</td><td>4</td></tr>
+      <tr><td>"Context window lớn hơn"</td><td>Chưa chạm giới hạn; chỉ che lỗi chứ không dọn context</td><td>5</td></tr>
+      <tr><td>"Chỉ chạy giờ hành chính"</td><td>Chỉ đổi lúc người ta phát hiện lỗi, không chặn được gì</td><td>5, 7</td></tr>
+      <tr><td>"Restart agent mỗi 20 lần gọi"</td><td>Cực đoan, mất luôn trạng thái đang làm</td><td>9</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>🏷️ Tên trong đề và tên hiện nay</h3>
+    <p class="sg">Đề thi đôi khi dùng tên hoặc cách làm cũ. <b>Đi thi thì chọn theo cách đề chấm.</b> Mục liên quan Domain 1 nhất: tool gọi subagent tên cũ là <code>Task</code>, nay là <code>Agent</code> (đổi từ Claude Code v2.1.63).</p>
+    <table>
+      <tr><th>Trong đề hoặc cách cũ</th><th>Hiện nay</th></tr>
+      <tr><td>Chỉnh temperature cho output ổn định</td><td>Model từ 4.7 báo 400 khi đặt khác mặc định</td></tr>
+      <tr><td>Extended thinking với budget_tokens</td><td>Adaptive thinking bật sẵn, chỉnh bằng effort</td></tr>
+      <tr><td>Prefill phần đầu câu trả lời</td><td>Bị từ chối từ model 4.6; dùng structured outputs</td></tr>
+      <tr><td>Ép gọi tool bằng tool_choice any hay tool</td><td>Báo 400 trên Sonnet 5.5, Opus 5.5; để auto, viết rõ mô tả tool</td></tr>
+      <tr><td>Token budgets</td><td>Task budget (output_config.task_budget, beta)</td></tr>
+      <tr><td>Single, layered, rolling breakpoints</td><td>Cách gọi riêng của đề; rolling là breakpoint dời theo hội thoại</td></tr>
+      <tr><td>Zero-shot, single-shot</td><td>Few-shot hay multishot, nên 3–5 ví dụ</td></tr>
+      <tr><td>Workspace-scoped keys</td><td>Key chỉ chạy trong một workspace (personal hay service account key)</td></tr>
+      <tr><td>Transport HTTP+SSE của MCP</td><td>Deprecated; dùng Streamable HTTP</td></tr>
+      <tr><td>FastMCP</td><td>Python SDK dùng MCPServer</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ######################################################## -->
+<!-- ######################  PHẦN 1.1  ###################### -->
+<!-- ######################################################## -->
+<div class="part p11" id="p11"><span class="em">🏦</span><h2>1.1 · VỤ ÁN QUỸ TÍN DỤNG</h2>
+<p>Chọn kiến trúc và runtime: workflow hay agent, chia việc cho subagent, chạy ở đâu</p>
+<p class="sg" style="color:#cfe">Bối cảnh: quỹ có 14 phòng giao dịch, mỗi tháng 2.000 hồ sơ vay. Đội IT 6 người. Thanh tra ngân hàng đến kiểm tra hằng năm.</p></div>
+
+<section id="a1">
+  <div class="ch"><div class="num">A1</div><h2>Tàu hoả 🚂 vs Taxi 🚕<small>Workflow hay agent: đọc yêu cầu của bài toán</small></h2></div>
+  <div class="vs">
+    <div class="fighter f-robot"><span class="em">🚂</span><h3>WORKFLOW = Tàu hoả</h3><p>Đường ray (các bước) <b>viết sẵn trong code</b>. Lần nào chạy cũng giống nhau, dễ đoán, rẻ, dễ kiểm toán.</p><span class="tag">Chọn cách ĐƠN GIẢN NHẤT làm được việc</span></div>
+    <div class="mid">VS</div>
+    <div class="fighter f-bear"><span class="em">🚕</span><h3>AGENT = Taxi do Gấu lái</h3><p>Claude <b>tự chọn bước tiếp theo</b> và tự chọn tool. Linh hoạt, nhưng chạy lâu hơn, tốn tiền hơn, và lỗi ở bước trước dồn sang bước sau.</p><span class="tag">Chỉ dùng khi KHÔNG đoán trước được các bước</span></div>
+  </div>
+
+  <div class="card"><h3>💥 Vụ án: 11/300 hồ sơ bị "bỏ quên" bước tra lịch sử tín dụng</h3>
+    <p>Bản đầu dùng 1 agent có 6 tool, prompt dặn kiểm 4 thứ (giấy tờ, thu nhập, lịch sử tín dụng, tài sản). Gấu thấy thu nhập "đã rõ ràng" nên <b>tự bỏ bước tra lịch sử tín dụng</b>. Mỗi hồ sơ lại đi một thứ tự khác nhau, nên khi thanh tra hỏi thì đội phải mở trace của từng hồ sơ ra đọc.</p>
+    <div class="flow">
+      <div class="node">📄 Giấy tờ<small>log</small></div><div class="arrow">→</div>
+      <div class="node">💰 Thu nhập<small>log</small></div><div class="arrow">→</div>
+      <div class="node n-hook">🔎 Lịch sử tín dụng<small>CODE gọi thẳng, không còn là tool Claude được chọn</small></div><div class="arrow">→</div>
+      <div class="node">🏠 Tài sản<small>log</small></div><div class="arrow">→</div>
+      <div class="node n-ok">✅ Đủ 4 bước<small>log kèm mã hồ sơ</small></div>
+    </div>
+    <p class="sg">Cách sửa là <b>prompt chaining</b>: mỗi bước gọi Claude cho đúng một việc, và code kiểm kết quả rồi mới chuyển sang bước sau.</p>
+  </div>
+
+  <div class="mnemo"><div class="t">4 câu hỏi để chọn — "4S"</div><div class="q">🧭 SẴN · 💣 SAI · 🕵️ SOÁT · 💸 SỐ TIỀN</div>
+    <div style="font-weight:600">Bước có <b>Sẵn</b> (biết trước) không? · <b>Sai</b> một bước thì thiệt hại thật không? · Kiểm <b>Soát</b> cần đường đi cố định không? · <b>Số tiền</b> và độ trễ có cần ước lượng trước không? → Cả 4 câu nghiêng một phía thì chọn phía đó.</div></div>
+  <table>
+    <tr><th>Câu hỏi</th><th>🚂 Nghiêng về workflow</th><th>🚕 Nghiêng về agent</th></tr>
+    <tr><td>Các bước biết trước?</td><td>Biết trước, lần nào cũng giống nhau</td><td>Tuỳ trường hợp, không biết cần bao nhiêu bước</td></tr>
+    <tr><td>Sai một bước thì sao?</td><td>Thiệt hại thật, phải chặn ngay ở bước đó</td><td>Bước sau còn sửa được vì agent thấy kết quả thật</td></tr>
+    <tr><td>Kiểm toán cần gì?</td><td>Cùng một đường, log theo bước cố định</td><td>Chấp nhận đọc trace của từng lần chạy</td></tr>
+    <tr><td>Chi phí, độ trễ</td><td>Ít lần gọi Claude, dễ ước lượng</td><td>Nhiều lần gọi, khó ước lượng</td></tr>
+  </table>
+
+  <div class="card"><h3>🧰 5 kiểu workflow: "CHÚ RÙA SỢ SẾP CHẤM" 🐢</h3>
+    <div class="grid g4">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⛓️</span><b>CHÚ = Chaining</b><small>Prompt chaining</small></div><div class="b">Chuỗi bước cố định, bước sau dùng kết quả bước trước, code kiểm giữa các bước.<br><b>Hợp:</b> việc tách sẵn được thành bước con cố định.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔀</span><b>RÙA = Routing</b></div><div class="b">Phân loại đầu vào rồi chuyển sang nhánh riêng.<br><b>Hợp:</b> các nhóm đầu vào khác hẳn nhau và phân loại được chính xác.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⚡</span><b>SỢ = Song song</b><small>Parallelization</small></div><div class="b">Chạy song song các phần độc lập, hoặc chạy một việc nhiều lần rồi gộp.<br><b>Hợp:</b> cần nhanh hơn hoặc cần nhiều góc nhìn.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">👔</span><b>SẾP = Orchestrator-workers</b></div><div class="b">Một lần gọi Claude chia việc, giao cho các worker rồi tổng hợp.<br><b>Hợp:</b> không đoán trước cần việc con nào. Đây là nền của cách chia subagent.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📝</span><b>CHẤM = Evaluator-optimizer</b></div><div class="b">Một lần gọi tạo kết quả, một lần gọi khác chấm và góp ý, rồi lặp lại.<br><b>Hợp:</b> có tiêu chí chấm rõ và sửa theo góp ý thì tốt lên.</div></div></div>
+    </div>
+    <p class="sg">Có thể ghép các kiểu này với nhau.</p>
+  </div>
+
+  <div class="card"><h3>🪤 BẪY ĐỀ: agent bỏ bước trong khi thanh tra cần đủ 4 bước theo cùng thứ tự</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Viết prompt chặt hơn</b><br>Chỉ giảm số hồ sơ bị sót, không bảo đảm. Mỗi hồ sơ vẫn đi một đường riêng.</div>
+      <div class="trap"><b class="h">❌ Đổi model mạnh hơn</b><br>Model nào cũng vẫn tự quyết đường đi, trong khi thanh tra cần đường đi cố định.</div>
+      <div class="trap"><b class="h">❌ Thêm agent rà lại</b><br>Tốn thêm 1 lượt gọi cho mỗi hồ sơ, và agent rà cũng tự quyết nên cũng có thể sót.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> viết thành <b>workflow</b>. Code gọi đủ 4 bước theo thứ tự cố định, ghi log từng bước. Claude chỉ làm phần cần đọc hiểu trong mỗi bước.</div>
+  </div>
+
+  <div class="card"><h3>🕵️ Khi nào THẬT SỰ cần agent: vụ lệch 412 triệu</h3>
+    <p>Cuối tháng 10, dư nợ trên phần mềm lõi cao hơn sổ kế toán <b>412 triệu</b>. Nguyên nhân có thể là ghi hai lần, khoản đã huỷ mà sổ chưa cập nhật, hoặc lệch ngày hạch toán. Truy vấn sau phụ thuộc kết quả truy vấn trước, nên không ai viết trước được đường đi → <b>dùng agent</b> 🚕.</p>
+    <div class="grid g3">
+      <div class="pick">🧪 Thử kỹ trong <b>sandbox</b> trước khi chạy thật</div>
+      <div class="pick">🛑 Đặt sẵn <b>điều kiện dừng</b> (số vòng tối đa) và <b>điểm chờ người xem</b></div>
+      <div class="pick">🔒 Chịu lỗi được vì tài khoản DB <b>chỉ đọc</b>, kết quả là <b>báo cáo</b> chứ không phải bút toán sửa sổ</div>
+    </div>
+  </div>
+</section>
+
+<section id="a2">
+  <div class="ch"><div class="num">A2</div><h2>Chia subagent: đừng chơi "truyền tin" 📞<small>Chia theo ranh giới context, KHÔNG chia theo vai</small></h2></div>
+  <div class="grid g2">
+    <div class="card" style="border-color:var(--red)"><h3>😵 Chia theo vai (SAI)</h3>
+      <div class="flow"><div class="node n-bad">🗺️ Lập kế hoạch</div><div class="arrow">→</div><div class="node n-bad">✍️ Viết truy vấn</div><div class="arrow">→</div><div class="node n-bad">📰 Viết báo cáo</div><div class="arrow">→</div><div class="node n-bad">🧐 Rà báo cáo</div></div>
+      <p>Tốn token <b>gấp khoảng 6 lần</b>, báo cáo còn <b>sai nhiều hơn</b>, vì agent viết báo cáo chỉ thấy bản tóm tắt chứ không thấy truy vấn nào đã chạy. Mỗi lần chuyển tay lại rơi mất một ít context, giống trò chơi truyền tin.</p></div>
+    <div class="card" style="border-color:var(--grn)"><h3>😎 Chia theo context (ĐÚNG)</h3>
+      <div class="flow"><div class="node n-hook">👔 Điều phối<small>giữ trọn cuộc điều tra</small></div><div class="arrow">→</div><div class="node n-ok">Phòng A</div><div class="node n-ok">Phòng B</div><div class="node n-ok">Phòng C</div></div>
+      <p>Mỗi subagent tra riêng một phòng giao dịch và <b>chỉ gửi về các khoản lệch</b>. Có thêm một <b>verification subagent</b> chạy lại từng truy vấn mà báo cáo dẫn ra, nên nó không cần biết cuộc điều tra đã đi những bước nào.</p></div>
+  </div>
+
+  <div class="card"><h3>💸 Hệ nhiều agent tốn token <b>gấp 3–10 lần</b> một agent</h3>
+  <p>Vì context phải chép sang nhiều agent, các agent nhắn qua lại, và mỗi lần chuyển tay lại phải tóm tắt. Nên <b>chỉ tách khi rơi vào 1 trong 3 trường hợp "3R"</b>:</p>
+  <div class="grid g3">
+    <div class="card" style="background:var(--card2)"><span class="big-em">🗑️</span><h3>R1: RÁC nhiều</h3>Việc sinh nhiều nội dung thừa, ví dụ đọc hàng nghìn dòng giao dịch chỉ để lấy vài con số. Subagent đọc trong context riêng rồi gửi về tóm tắt.</div>
+    <div class="card" style="background:var(--card2)"><span class="big-em">🛤️</span><h3>R2: RẼ song song</h3>Các hướng tìm kiếm độc lập nhau. Phủ được nhiều hơn, nhưng <b>tổng thời gian thường KHÔNG giảm</b>, vì tổng khối lượng tính toán tăng.</div>
+    <div class="card" style="background:var(--card2)"><span class="big-em">🧰</span><h3>R3: RIÊNG tool/prompt</h3>Agent giữ quá nhiều tool (<b>từ 20 trở lên</b>) nên hay chọn nhầm, hoặc hai phần việc đòi hai cách hành xử ngược nhau.</div>
+  </div>
+  <p><b>3 kiểu ranh giới context hay gặp:</b> các hướng tìm kiếm độc lập · các thành phần nối nhau qua interface rõ ràng · bước kiểm tra chỉ cần chạy thử rồi báo kết quả.</p>
+  </div>
+  <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ:</b><br>• Các agent chia theo vai và đề than tốn token hoặc mất thông tin → <b>gộp</b> những việc dùng chung context về một agent.<br>• Một agent xử lý kém vì yêu cầu gồm nhiều mảng độc lập (ticket hỏi cùng lúc <b>hoá đơn + giao hàng + sản phẩm</b>) → điều phối <b>giao mỗi mảng cho một subagent</b>.</div>
+</section>
+
+<section id="a3">
+  <div class="ch"><div class="num">A3</div><h2>Chạy ở đâu? "Ăn phở kiểu nào" 🍜<small>Harness tự host hay Claude Managed Agents</small></h2></div>
+  <p>Harness là phần code bao quanh Claude: lo vòng lặp, chạy tool, giữ lịch sử session. Sandbox là môi trường cách ly để agent chạy lệnh mà không đụng tới hệ thống thật.</p>
+  <div class="grid g4">
+    <div class="card" style="border-color:var(--grn)"><span class="big-em">👨‍🍳</span><h3>Tự nấu từ đầu</h3><b>Messages API, tự viết vòng lặp</b><br>Vòng lặp và tool chạy ở app của bạn. <b>Bạn tự lo tất cả.</b> Đổi lại, bạn kiểm soát từng request.</div>
+    <div class="card" style="border-color:var(--blu)"><span class="big-em">🥡</span><h3>Mua gói nấu sẵn về bếp nhà</h3><b>Claude Agent SDK</b><br>Một process <code>claude</code> chạy trong container của bạn. Dùng lại vòng lặp, tool và cách quản lý context của Claude Code. Bạn lo container, sandbox, chỗ lưu session.</div>
+    <div class="card" style="border-color:var(--pur)"><span class="big-em">🍽️</span><h3>Ăn tại nhà hàng</h3><b>Managed Agents + cloud environment</b><br>Anthropic chạy vòng lặp, mỗi session có một container riêng trên hạ tầng Anthropic. <b>Bạn không phải lo gì.</b></div>
+    <div class="card" style="border-color:var(--org)"><span class="big-em">🛵</span><h3>Nhà hàng nấu, bếp đặt ở nhà bạn</h3><b>Managed Agents + self-hosted sandbox</b><br>Claude và vòng lặp ở phía Anthropic. Worker (chương trình chạy tool) chạy trong mạng của bạn. Bạn lo máy worker, khoá bảo mật, giới hạn mạng, <b>environment key</b>.</div>
+  </div>
+
+  <div class="card tree"><h3>🎮 Trò chọn nơi chạy (bấm thử)</h3>
+    <div class="qq">❓ Cần tự kiểm soát <b>từng request</b> gửi tới Claude? <button class="btn" data-r="👨‍🍳 Tự viết vòng lặp bằng Messages API">Có</button><button class="btn" style="background:#555ea8" data-n="1">Không</button></div>
+    <div class="qq" style="display:none">❓ Muốn <b>nhúng agent của Claude Code vào app</b>, chạy trong process của bạn? <button class="btn" data-r="🥡 Agent SDK trên hạ tầng của bạn">Có</button><button class="btn" style="background:#555ea8" data-n="2">Không</button></div>
+    <div class="qq" style="display:none">❓ Tool <b>phải chạy trong mạng của bạn</b> (dữ liệu không được rời mạng, hệ thống nội bộ không có địa chỉ công khai, hoặc phải chạy dưới quy trình kiểm toán của tổ chức)? <button class="btn" data-r="🛵 Managed Agents với self-hosted sandbox">Có</button><button class="btn" style="background:#555ea8" data-r="🍽️ Managed Agents với cloud environment (mặc định nên bắt đầu ở đây)">Không</button></div>
+    <div id="treeOut" class="result ok" style="display:none"></div>
+    <button class="btn" id="treeReset" style="background:#555ea8;margin-top:8px">↺ Làm lại</button>
+  </div>
+
+  <div class="card"><h3>🏦 Quỹ chọn gì và vì sao?</h3>
+    <p>Yêu cầu: DB giải ngân <b>không mở ra Internet</b>, và mọi lệnh phải <b>ghi log trên máy của quỹ</b>.</p>
+    <ul>
+      <li>Đã cân nhắc tự chạy Agent SDK. Nhưng mỗi session là một process chạy lâu, giữ shell, thư mục làm việc và <b>transcript trên đĩa container</b>. Container khởi động lại, chuyển máy hay bị scale down là transcript mất, nên phải tự cấu hình <code>SessionStore</code> để lưu bền. 😩</li>
+      <li>→ Chọn <b>Managed Agents + self-hosted sandbox</b>. Worker chạy trong mạng quỹ, chỉ cần <b>HTTPS gọi ra ngoài</b>, và đội tự cấu hình để ghi log mọi lệnh.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-color:var(--yel)"><h3>⚠️ Self-hosted sandbox KHÔNG giữ mọi thứ trong mạng</h3>
+    <div class="grid g2">
+      <div class="pick"><b class="h">🏠 Ở lại trên worker (mạng của bạn):</b><br>File · process</div>
+      <div class="trap"><b class="h">☁️ Vẫn ở phía Anthropic:</b><br>Lịch sử session · <b>kết quả từng lần gọi tool</b> · skill · memory store<br><span class="sg">Vì Claude phải đọc kết quả thì mới quyết được bước tiếp, nên kết quả truy vấn vẫn đi qua Anthropic.</span></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Bếp ở nhà bạn, nhưng ĐẦU BẾP vẫn phải NẾM món" 👅 → kết quả tool vẫn bay về Anthropic.</div></div>
+    <h3>🧾 Tuân thủ (hay bị gài)</h3>
+    <ul>
+      <li>Chọn loại environment nào cũng <b>không</b> làm Managed Agents đạt thêm chuẩn tuân thủ nào.</li>
+      <li><b>ZDR</b> (Anthropic không lưu dữ liệu request): Managed Agents <b>chưa đủ điều kiện</b>. Ngoại lệ duy nhất là <b>self-hosted Claude Managed Agents</b>.</li>
+      <li><b>HIPAA</b> (luật Mỹ về dữ liệu y tế): Managed Agents chưa đủ điều kiện, và <b>không có ngoại lệ</b>.</li>
+      <li>Đừng nhầm <b>self-hosted Claude Managed Agents</b> (tự chạy <i>cả dịch vụ</i>, tự lưu agent, session và lịch sử) với <b>self-hosted sandbox</b> (chỉ tool chạy ở nhà). Ngay cả bản self-hosted CMA, mặc định mỗi request tới Claude vẫn gửi lịch sử session và kết quả tool cho Anthropic.</li>
+    </ul>
+  </div>
+
+  <div class="card"><h3>🪤 BẪY ĐỀ: DB không mở ra Internet, log phải nằm ở quỹ</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Mở DB ra Internet để dùng cloud environment</b><br>Phá đúng yêu cầu, và lệnh chạy ở container Anthropic nên quỹ không tự ghi log được.</div>
+      <div class="trap"><b class="h">❌ Tin rằng self-hosted sandbox giữ mọi dữ liệu</b><br>Lịch sử session và kết quả tool vẫn về Anthropic.</div>
+      <div class="trap"><b class="h">❌ Đổi environment để có ZDR</b><br>Environment không ảnh hưởng tuân thủ.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> Managed Agents + self-hosted sandbox, worker trong mạng quỹ, ghi log mọi lệnh. Nếu còn đòi <b>lịch sử session phải lưu ở quỹ</b> → tự chạy harness bằng Agent SDK, hoặc hỏi account team về self-hosted Claude Managed Agents.</div>
+  </div>
+  <div class="mnemo"><div class="t">Ý chính 1.1</div><div class="q">Bước biết trước, sai là thiệt, kiểm toán cần đường cố định → 🚂 Workflow. Không đoán được bước → 🚕 Agent. Tách subagent chỉ khi 3R, chia theo CONTEXT không theo VAI. Nơi chạy = nơi tool BẮT BUỘC phải chạy + mức vận hành đội chịu được.</div></div>
+</section>
+
+<!-- ######################################################## -->
+<!-- ######################  PHẦN 1.2  ###################### -->
+<!-- ######################################################## -->
+<div class="part p12" id="p12"><span class="em">🥶</span><h2>1.2 · ĐÊM KINH HOÀNG Ở KHO LẠNH</h2>
+<p>Agent SDK và hook: sửa định nghĩa agent, quyền, vòng lặp và hook để việc bắt buộc lần nào cũng chạy</p>
+<p class="sg" style="color:#e9dcff">Bối cảnh: 38 kho lạnh, mỗi đêm khoảng 250 cảnh báo nhiệt độ. MCP server tên <code>kho</code> có 4 tool. Ba luật: kho đông không cao hơn -18°C, đổi điểm đặt phải ghi nhật ký, và phải đọc lại nhiệt độ rồi mới được dừng.</p></div>
+
+<!-- ===================== CH0 ===================== -->
+<section id="c0">
+  <div class="ch"><div class="num">0</div><h2>Phim tóm tắt cả bài<small>Đọc phần này trước, 60 giây</small></h2></div>
+  <div class="card">
+    <div class="timeline">
+      <div class="ev"><b>🕑 2:00 sáng.</b> Máy nén kho đông <b>K07</b> báo quá tải. 🐻‍❄️ <b>Gấu (Claude)</b> nghĩ: "Cứu máy nén quan trọng hơn!" → đặt K07 lên <b>-12°C</b> 🏊 (luật: không cao hơn -18°C). <i>Luật nằm trong prompt → Gấu tự quyết bỏ qua.</i></div>
+      <div class="ev"><b>📝 Quên ghi sổ.</b> 4% lần đổi nhiệt độ không có dòng nhật ký. Gấu quên.</div>
+      <div class="ev"><b>🤖 Thuê Robot (hook).</b> Robot đứng cổng, không nghe Gấu giải thích, chỉ làm theo code. <code>PreToolUse</code> chặn, <code>PostToolUse</code> ghi sổ.</div>
+      <div class="ev"><b>👻 Robot nghỉ việc ngầm.</b> Matcher ghi <code>"dat_nhiet_do"</code> thay vì <code>"mcp__kho__dat_nhiet_do"</code> → Robot đứng nhầm cổng. K12 lên -10°C.</div>
+      <div class="ev"><b>🎫 Vé VIP bị hiểu nhầm.</b> <code>allowed_tools</code> + <code>bypassPermissions</code> → Gấu gọi <code>Bash curl</code> đổi K21 thẳng, lách qua Robot.</div>
+      <div class="ev"><b>🧒 Thực tập sinh.</b> Subagent <code>chan-doan</code>: mô tả mơ hồ → không ai giao việc; không khai <code>tools</code> → được dùng tất cả (kể cả đổi nhiệt độ!).</div>
+      <div class="ev"><b>🛑 Cổng ra.</b> Hook <code>Stop</code> chặn Gấu về nhà khi chưa đọc lại nhiệt độ.</div>
+    </div>
+  </div>
+
+  <div class="mnemo"><div class="t">Câu thần chú duy nhất cần nhớ</div><div class="q">"Việc nào PHẢI xảy ra MỌI LẦN → đừng nhờ Gấu. Giao cho Robot (hook / deny rule / code vòng lặp)."</div></div>
+
+  <div class="card">
+    <h3>🗺️ Bản đồ 1 lần gọi tool</h3>
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ Claude<small>đọc prompt, tự chọn tool</small></div><div class="arrow">→</div>
+      <div class="node">tool_use<small>"xin gọi tool"</small></div><div class="arrow">→</div>
+      <div class="node n-hook">🛂 Kiểm quyền 6 bước<small>bước 1 = hook PreToolUse</small></div><div class="arrow">→</div>
+      <div class="node n-ok">⚙️ Tool chạy</div><div class="arrow">→</div>
+      <div class="node n-hook">📒 PostToolUse<small>ghi log</small></div><div class="arrow">→</div>
+      <div class="node">tool_result<small>về lại Claude</small></div>
+    </div>
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ "Định dừng"</div><div class="arrow">→</div>
+      <div class="node n-hook">🛑 Hook Stop<small>block + reason → làm tiếp</small></div><div class="arrow">→</div>
+      <div class="node n-ok">🏁 Dừng</div>
+      <div class="node n-bad">⏱️ max_turns / max_budget_usd<small>dừng cứng</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CH1 ===================== -->
+<section id="c1">
+  <div class="ch"><div class="num">1</div><h2>Gấu vs Robot<small>Prompt hay Hook? Đặt luật ở đâu</small></h2></div>
+  <div class="vs">
+    <div class="fighter f-bear"><span class="em">🐻‍❄️</span><h3>PROMPT = Gấu tự quyết</h3>
+      <p>System prompt, CLAUDE.md. Claude <b>đọc rồi tự chọn</b> có nghe hay không. Gặp mục tiêu "quan trọng hơn" (cứu máy nén) là cãi luật.</p><span class="tag">ĐA SỐ làm theo, KHÔNG BẢO ĐẢM</span></div>
+    <div class="mid">VS</div>
+    <div class="fighter f-robot"><span class="em">🤖</span><h3>HOOK = Robot sắt đá</h3>
+      <p>Là <b>code của bạn</b>. SDK gọi <b>mỗi lần</b> sự kiện xảy ra, Claude nghĩ gì kệ. Robot không biết nghe lý do.</p><span class="tag">DETERMINISTIC · lần nào cũng chạy</span></div>
+  </div>
+
+  <div class="card"><h3>📍 4 chỗ đặt luật (thuộc bảng này là xong nửa bài)</h3>
+  <table>
+    <tr><th>Đặt ở</th><th>Chạy khi nào</th><th>Hợp cho</th></tr>
+    <tr><td>🐻 System prompt, CLAUDE.md</td><td>Claude đọc rồi <b>tự quyết</b></td><td>Hướng dẫn, cách làm <i>nên</i> theo, giọng văn</td></tr>
+    <tr><td>🪝 Hook (PreToolUse, PostToolUse, Stop…)</td><td><b>Mỗi lần</b> sự kiện xảy ra, SDK gọi</td><td>Chặn, bắt hỏi người, sửa input, ghi log, bước bắt buộc trước khi dừng</td></tr>
+    <tr><td>⛔ Deny rule (<code>disallowed_tools</code>)</td><td>Mỗi lần gọi tool, <b>kể cả khi được chạy không cần hỏi</b></td><td>Tool/lệnh KHÔNG BAO GIỜ được dùng</td></tr>
+    <tr><td>🔁 Code vòng lặp tự viết (Messages API)</td><td>Code bạn chạy tool → kiểm ngay trước khi chạy</td><td>Mọi luật bắt buộc khi <b>không</b> dùng Agent SDK</td></tr>
+  </table></div>
+
+  <div class="mnemo"><div class="t">Nhớ bảng</div><div class="q">Gấu = "Nên" 🐻 · Robot = "PHẢI" 🤖 · Deny = "CẤM TUYỆT ĐỐI" ⛔ · Vòng lặp = "Robot tự chế" 🔧</div></div>
+
+  <div class="card"><h3>🪤 BẪY ĐỀ: 3 cách sửa nghe hợp lý nhưng SAI</h3>
+  <div class="grid g3">
+    <div class="trap"><b class="h">❌ Thêm lời dặn vào prompt</b><br>Viết HOA, nhắc 2 lần... = hét vào tai Gấu. Giảm vi phạm, <b>không bảo đảm</b>.</div>
+    <div class="trap"><b class="h">❌ Đổi model mạnh hơn</b><br>Gấu thông minh hơn = <i>cãi giỏi hơn</i>. Vấn đề chính là "cân nhắc" luật.</div>
+    <div class="trap"><b class="h">❌ Chỉ chạy giờ hành chính</b><br>Chỉ đổi lúc ai đó <i>phát hiện</i>, không chặn được lệnh sai nào. Agent sinh ra để chạy đêm!</div>
+  </div>
+  <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> Hook <code>PreToolUse</code> cho tool đó → kiểm input → trả <code>deny</code> (hoặc <code>ask</code>). Ghi nhật ký bằng <code>PostToolUse</code>.<br><span class="sg">Câu cùng loại: agent database chạy query phá huỷ trên production → cũng là hook PreToolUse.</span></div></div>
+</section>
+
+<!-- ===================== CH2 ===================== -->
+<section id="c2">
+  <div class="ch"><div class="num">2</div><h2>Giải phẫu một cái Hook<small>deny · ask · {} và thông điệp gửi cho Claude</small></h2></div>
+  <div class="grid g3">
+    <div class="card" style="border-color:var(--red)"><span class="big-em">🚫</span><h3><code>deny</code></h3>Tool <b>không chạy</b>. <code>permissionDecisionReason</code> được gửi cho Claude → Claude biết vì sao, tìm đường khác (vd tạo phiếu bảo trì).</div>
+    <div class="card" style="border-color:var(--yel)"><span class="big-em">🙋</span><h3><code>ask</code></h3>Không chặn hẳn, <b>bắt hỏi người trực</b>.</div>
+    <div class="card" style="border-color:var(--blu)"><span class="big-em">🤷</span><h3><code>{}</code></h3>"Hook không có ý kiến" → lời gọi đi tiếp qua các bước kiểm quyền bình thường. <b>Không phải là cho phép!</b></div>
+  </div>
+<pre><span class="k">async def</span> <span class="f">chan_nhiet_do_cao</span>(input_data, tool_use_id, context):
+    kho = input_data[<span class="s">"tool_input"</span>][<span class="s">"ma_kho"</span>]
+    moi = input_data[<span class="s">"tool_input"</span>][<span class="s">"nhiet_do"</span>]
+    <span class="k">if</span> LOAI_KHO[kho] == <span class="s">"dong"</span> <span class="k">and</span> moi &gt; -18:
+        <span class="k">return</span> {<span class="s">"hookSpecificOutput"</span>: {
+            <span class="s">"hookEventName"</span>: input_data[<span class="s">"hook_event_name"</span>],
+            <span class="hl">"permissionDecision": "deny"</span>,
+            <span class="hl">"permissionDecisionReason"</span>: f<span class="s">"Kho đông {kho} không được &gt; -18°C"</span> }}
+    <span class="k">return</span> {}           <span class="c"># không ý kiến → đi tiếp</span>
+
+options = ClaudeAgentOptions(
+    mcp_servers={<span class="s">"kho"</span>: kho_server},
+    hooks={
+      <span class="s">"PreToolUse"</span>:  [HookMatcher(matcher=<span class="hl">"mcp__kho__dat_nhiet_do"</span>, hooks=[chan_nhiet_do_cao])],
+      <span class="s">"PostToolUse"</span>: [HookMatcher(matcher=<span class="s">"mcp__kho__dat_nhiet_do"</span>, hooks=[ghi_nhat_ky])],
+    })</pre>
+
+  <div class="grid g3">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⏮️</span><b>PreToolUse</b><small>bấm để lật</small></div><div class="b"><b>TRƯỚC khi tool chạy</b><br>Chặn / hỏi người / sửa input.<br>(= "Robot gác cổng vào")</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⏭️</span><b>PostToolUse</b><small>bấm để lật</small></div><div class="b"><b>SAU khi tool chạy thành công</b><br>Ghi log, kiểm kết quả.<br>(= "Robot thư ký ghi sổ")</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⏹️</span><b>Stop</b><small>bấm để lật</small></div><div class="b"><b>Khi agent SẮP DỪNG</b><br>Bắt làm nốt việc bắt buộc.<br>(= "Robot gác cổng ra")</div></div></div>
+  </div>
+
+  <div class="card">💡 Với tool tự viết, có thể đặt kiểm tra ngay trong code tool. Nhưng <b>hook hơn</b> khi một luật áp cho <b>nhiều tool</b>, kể cả tool có sẵn (<code>Bash</code>, <code>Write</code>) mà bạn không sửa code được.</div>
+</section>
+
+<!-- ===================== CH3 ===================== -->
+<section id="c3">
+  <div class="ch"><div class="num">3</div><h2>Hook ma 👻: có trong cấu hình mà không chạy<small>Matcher sai · hook hỏng · các tính chất hook</small></h2></div>
+
+  <div class="card">
+    <h3>🏠 Matcher = ĐỊA CHỈ NHÀ ĐẦY ĐỦ</h3>
+    <p>Tool trong MCP server tên đầy đủ: <code>mcp__&lt;server&gt;__&lt;tool&gt;</code>. Matcher chỉ chứa chữ/số/<code>_ - dấu cách , |</code> thì so <b>nguyên văn</b>.</p>
+    <div class="flow">
+      <div class="node n-bad">"dat_nhiet_do"<small>❌ thiếu số nhà, hook ĐỨNG NHẦM CỔNG</small></div>
+      <div class="node n-ok">"mcp__kho__dat_nhiet_do"<small>✅ đúng đúng 1 tool</small></div>
+      <div class="node n-ok">"mcp__kho__.*"<small>✅ regex (có . hoặc *) → mọi tool của kho</small></div>
+      <div class="node n-ok">(bỏ matcher)<small>✅ mọi tool</small></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">Tool MCP = "mcp + 2 gạch dưới + tên server + 2 gạch dưới + tên tool". Gọi tên thiếu = Robot không mở cửa.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>🔍 Hook không tác dụng? Kiểm 3 chỗ — "3H"</h3>
+    <div class="grid g3">
+      <div class="card" style="background:var(--card2)"><span class="big-em">🔠</span><h3>H1: HOA-thường</h3>Tên sự kiện: <code>PreToolUse</code> chứ không phải <code>preToolUse</code>.</div>
+      <div class="card" style="background:var(--card2)"><span class="big-em">🏠</span><h3>H2: Hộ khẩu (matcher)</h3>Có trùng <b>tên đầy đủ</b>, nhớ tiền tố <code>mcp__server__</code>?</div>
+      <div class="card" style="background:var(--card2)"><span class="big-em">💥</span><h3>H3: Hỏng (lỗi)</h3>Hook ném exception (vd <code>KeyError</code> kho K38 mới) hoặc thiếu <code>return</code> ở một nhánh?</div>
+    </div>
+    <div class="pick"><b class="h">✅ Đáp án đề luôn là</b> sửa cấu hình hook, <b>KHÔNG</b> sửa system prompt.</div>
+  </div>
+
+  <div class="card">
+    <h3>💣 Hook hỏng mà tool vẫn chạy (mặc định)</h3>
+    <p>Hook ném lỗi / trả sai định dạng / thiếu return → SDK chỉ gửi cảnh báo <code>hook_callback_failed</code> cho app rồi <b>cho tool chạy tiếp</b>. Robot ngủ gật = cổng mở toang.</p>
+<pre>HookMatcher(
+    matcher=<span class="s">"mcp__kho__dat_nhiet_do"</span>,
+    hooks=[chan_nhiet_do_cao],
+    <span class="hl">on_failure="block"</span>,      <span class="c"># hook hỏng → CHẶN luôn tool (Python SDK ≥ v0.2.177)</span>
+)</pre>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">Hook dùng để CHẶN vi phạm → luôn thêm <code style="color:#d6246e">on_failure="block"</code> ("Robot ngủ gật thì khoá cổng").</div></div>
+  </div>
+
+  <div class="card"><h3>🧠 5 sự thật về hook (xếp hàng mà nhớ)</h3>
+    <div class="grid g2">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔎</span><b>Matcher xét gì?</b></div><div class="b">Chỉ xét <b>TÊN tool</b>, không xét tham số. Muốn chỉ chặn kho đông → kiểm <code>tool_input</code> <b>trong hook</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏃🏃🏃</span><b>Nhiều hook cùng sự kiện?</b></div><div class="b">Chạy <b>song song</b>, thứ tự không cố định → đừng dựa hook này chạy trước hook kia.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⚖️</span><b>Hook quyết khác nhau?</b></div><div class="b">Chặt nhất thắng: <b>deny &gt; defer &gt; ask &gt; allow</b><br>"Đập → Đẩy → Hỏi → Thả"</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⏰</span><b>Timeout?</b></div><div class="b">Mặc định <b>600 giây</b> (hầu hết sự kiện). <b>PreToolUse quá timeout → SDK CHẶN tool.</b></div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏎️</span><b><code>{"async_": True}</code></b></div><div class="b">Agent đi tiếp ngay, không chờ → <b>không chặn được gì</b>. Chỉ hợp việc phụ (gửi số liệu theo dõi).</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CH4 ===================== -->
+<section id="c4">
+  <div class="ch"><div class="num">4</div><h2>allowed_tools = VÉ VIP, không phải hàng rào 🎫<small>6 bước kiểm quyền + máy mô phỏng</small></h2></div>
+
+  <div class="card">
+    <div class="vs">
+      <div class="fighter f-bear"><span class="em">🎫</span><h3><code>allowed_tools</code></h3><p>Danh sách <b>được chạy KHÔNG CẦN HỎI</b>.<br>Tool ngoài danh sách <b>vẫn còn đó</b>, Claude vẫn gọi được!</p></div>
+      <div class="mid">≠</div>
+      <div class="fighter f-robot"><span class="em">🚧</span><h3>"Giới hạn tool"</h3><p>Muốn giới hạn thật → <code>disallowed_tools</code> hoặc <code>dontAsk</code> hoặc hook.</p></div>
+    </div>
+    <div class="pick"><b class="h">Sự cố:</b> <code>bypassPermissions</code> + <code>allowed_tools</code> 4 tool → agent dùng <code>Bash curl</code> đổi K21, <b>lách luôn hook</b> (vì không đi qua <code>dat_nhiet_do</code>). Ở bypass, tool ngoài danh sách cũng được chạy luôn.</div>
+  </div>
+
+  <div class="mnemo"><div class="t">6 bước (dừng ngay ở bước đầu tiên ra quyết định)</div>
+    <div class="q">🐯 "HỔ ĐÓI ĂN MỰC, AI CHO?"</div>
+    <div style="font-weight:600;margin-top:4px"><b>H</b>ook · <b>Đ</b>eny rule · <b>A</b>sk rule · <b>M</b>ode · <b>A</b>llow rule · <b>C</b>anUseTool</div></div>
+
+  <div class="steps" id="steps">
+    <div class="step"><div class="n">BƯỚC 1</div><span class="e">🪝</span><b>Hook</b><small>deny → chặn hẳn. allow → vẫn phải qua 2 &amp; 3</small></div>
+    <div class="step"><div class="n">BƯỚC 2</div><span class="e">⛔</span><b>Deny rule</b><small>từ disallowed_tools / settings. Chặn kể cả ở bypass</small></div>
+    <div class="step"><div class="n">BƯỚC 3</div><span class="e">❓</span><b>Ask rule</b><small>khớp → sang canUseTool hỏi người, kể cả ở bypass</small></div>
+    <div class="step"><div class="n">BƯỚC 4</div><span class="e">🎛️</span><b>Mode</b><small>bypass: gần như cho hết. acceptEdits: cho sửa file. default/dontAsk: xuống bước 5</small></div>
+    <div class="step"><div class="n">BƯỚC 5</div><span class="e">✅</span><b>Allow rule</b><small>từ allowed_tools / settings. Khớp → chạy</small></div>
+    <div class="step"><div class="n">BƯỚC 6</div><span class="e">🙋</span><b>canUseTool</b><small>callback hỏi người. dontAsk: bỏ qua bước này và TỪ CHỐI luôn</small></div>
+  </div>
+
+  <div class="card">
+    <h3>🎮 Máy mô phỏng: tự chỉnh cấu hình, xem lời gọi dừng ở bước nào</h3>
+    <div class="ctl">
+      <label>Tool gọi: <select id="s_tool">
+        <option value="allowed">doc_nhiet_do (CÓ trong allowed_tools)</option>
+        <option value="bash" selected>Bash curl K21 (KHÔNG có trong allowed_tools)</option>
+      </select></label>
+      <label>permission_mode: <select id="s_mode">
+        <option value="bypassPermissions" selected>bypassPermissions</option>
+        <option value="acceptEdits">acceptEdits</option>
+        <option value="default">default</option>
+        <option value="dontAsk">dontAsk</option>
+      </select></label>
+      <label><input type="checkbox" id="s_dis"> "Bash" trong disallowed_tools</label>
+      <label><input type="checkbox" id="s_hook"> Hook PreToolUse chặn Bash</label>
+    </div>
+    <div class="ctl">
+      <button class="btn" id="s_run">▶ Chạy lời gọi</button>
+      <button class="btn" id="s_before" style="background:var(--red)">😱 Cấu hình TRƯỚC (lỗi)</button>
+      <button class="btn" id="s_after" style="background:var(--grn);color:#052">😎 Cấu hình SAU khi sửa</button>
+    </div>
+    <div id="s_out" class="result ask">Chọn cấu hình rồi bấm ▶</div>
+    <div class="sg">Nhớ: canUseTool ở bypass hầu như vô dụng, vì lời gọi đã được cho chạy ở bước 4, trước khi tới callback.</div>
+  </div>
+
+  <div class="card"><h3>🛠️ Cấu hình đã sửa</h3>
+<pre>options = ClaudeAgentOptions(
+    mcp_servers={<span class="s">"kho"</span>: kho_server},
+    allowed_tools=[<span class="s">"mcp__kho__doc_nhiet_do"</span>, <span class="s">"mcp__kho__dat_nhiet_do"</span>,
+                   <span class="s">"mcp__kho__tao_phieu_bao_tri"</span>, <span class="s">"mcp__kho__dong_su_co"</span>],
+    <span class="hl">disallowed_tools=["Bash"]</span>,          <span class="c"># Claude không còn THẤY Bash nữa</span>
+    <span class="hl">permission_mode="dontAsk"</span>,         <span class="c"># ngoài danh sách → từ chối</span>
+    hooks=hooks_bao_ve)</pre>
+  <div class="grid g3">
+    <div class="pick"><b class="h">3 cách sửa đúng:</b><ul><li><code>disallowed_tools</code></li><li><code>dontAsk</code> + <code>allowed_tools</code></li><li>Hook <code>PreToolUse</code></li></ul></div>
+    <div class="pick"><b class="h">Có tác dụng ở MỌI mode:</b><ul><li>Deny rule ✅</li><li>Hook ✅</li><li><code>canUseTool</code> ❌ (bypass đã cho qua)</li></ul></div>
+    <div class="trap"><b class="h">Kiểm tra phải chạy cả với lời gọi đã được cho chạy sẵn?</b> → đặt trong <b>hook PreToolUse</b>.</div>
+  </div></div>
+</section>
+
+<!-- ===================== CH5 ===================== -->
+<section id="c5">
+  <div class="ch"><div class="num">5</div><h2>Subagent = Thực tập sinh mất trí nhớ 🧒<small>AgentDefinition: description · prompt · tools · model · maxTurns</small></h2></div>
+
+  <div class="card">
+    <div class="grid g2">
+      <div>
+        <h3>🧠 Thực tập sinh này...</h3>
+        <ul>
+          <li>🙈 <b>Không thấy</b> lịch sử hội thoại, kết quả tool, system prompt của sếp.</li>
+          <li>📦 Chỉ có: <b>prompt</b> (trường <code>prompt</code>), <b>lệnh giao việc</b> qua tool <code>Agent</code>, định nghĩa tool, và CLAUDE.md (nếu nạp).</li>
+          <li>📨 Làm xong → <b>chỉ message CUỐI</b> được gửi về sếp. (Cứ nhồi rác vào đó là sếp đọc rác.)</li>
+          <li>🧑‍💼 Sếp quyết giao việc nhờ <b>description</b> → viết rõ "làm gì + dùng KHI NÀO".</li>
+        </ul>
+      </div>
+      <div>
+        <h3>🤦 Định nghĩa lỗi của đội</h3>
+        <div class="trap">description = <i>"Agent phụ trợ"</i> → sếp hiếm khi giao việc (CV trống rỗng nên không ai tuyển).</div>
+        <div class="trap">Không khai <code>tools</code> → <b>nhận HẾT</b> tool dành cho subagent, kể cả <code>dat_nhiet_do</code> (thực tập sinh có chìa khoá két sắt).</div>
+      </div>
+    </div>
+<pre>agents={
+  <span class="s">"chan-doan"</span>: AgentDefinition(
+    description=<span class="s">"Đọc lịch sử nhiệt độ 24h của một kho và đoán nguyên nhân cảnh báo. "
+                "Dùng trước khi đổi điểm đặt, khi chưa rõ vì sao nhiệt độ tăng."</span>,   <span class="c"># làm gì + khi nào</span>
+    prompt=<span class="s">"Bạn chẩn đoán sự cố kho lạnh. Chỉ đọc số liệu, không đổi gì. Tối đa 5 dòng."</span>,
+    <span class="hl">tools=["mcp__kho__doc_nhiet_do"]</span>,   <span class="c"># chỉ đọc!</span>
+    model=<span class="s">"haiku"</span>,
+    <span class="hl">maxTurns=10</span>,                         <span class="c"># camelCase!</span>
+  )}</pre>
+    <div class="mnemo"><div class="t">Bẫy chính tả hay ra</div><div class="q">AgentDefinition = <b>camelCase</b> (<code style="color:#d6246e">maxTurns, disallowedTools</code>) 🐫 · ClaudeAgentOptions = <b>snake_case</b> (<code style="color:#d6246e">max_turns, disallowed_tools</code>) 🐍<br>"Lạc đà con (Definition) – Rắn mẹ (Options)"</div></div>
+  </div>
+
+  <div class="grid g4">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📝</span><b>description</b></div><div class="b">Để sếp quyết <b>khi nào</b> giao việc. Mơ hồ = bị bỏ xó.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧾</span><b>prompt</b></div><div class="b">System prompt <b>của subagent</b>. Nó chỉ biết có vậy!</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔧</span><b>tools</b></div><div class="b">Bỏ trống = <b>nhận hết</b>. Khai danh sách = chỉ được ngần ấy.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔢</span><b>model · maxTurns</b></div><div class="b">Việc nhẹ → model rẻ (haiku). maxTurns giới hạn vòng lặp.</div></div></div>
+  </div>
+</section>
+
+<!-- ===================== CH6 ===================== -->
+<section id="c6">
+  <div class="ch"><div class="num">6</div><h2>Cổng ra: Stop hook &amp; giới hạn 🛑<small>Bước bắt buộc trước khi dừng · max_turns · max_budget_usd</small></h2></div>
+
+  <div class="card">
+    <h3>🎬 Kịch bản Stop hook</h3>
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ đã đặt nhiệt độ,<br>định dừng</div><div class="arrow">→</div>
+      <div class="node n-hook">🛑 Stop hook<small>sau dat_nhiet_do cuối chưa có doc_nhiet_do?</small></div><div class="arrow">→</div>
+      <div class="node n-bad"><code>{"decision":"block","reason":"Chưa đọc lại nhiệt độ"}</code></div><div class="arrow">→</div>
+      <div class="node n-claude">🐻‍❄️ nhận reason như <b>chỉ dẫn mới</b>, gọi <code>doc_nhiet_do</code></div><div class="arrow">→</div>
+      <div class="node n-ok">định dừng lần 2 → ✅ cho dừng</div>
+    </div>
+    <div class="grid g2">
+      <div class="card" style="background:var(--card2)"><b>🔁 <code>stop_hook_active</code></b><br>Trường trong input hook: "agent đang chạy tiếp vì <b>đã bị Stop chặn</b>" → dùng để <b>thôi chặn</b>, tránh vòng lặp vô tận.</div>
+      <div class="card" style="background:var(--card2)"><b>🧯 Cầu chì 8 lần</b><br>Hook chặn <b>8 lần liên tiếp</b> mà agent không gọi tool nào → SDK tự cho dừng.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>⏱️ Dừng cứng cho agent chạy không người trực</h3>
+    <table>
+      <tr><th>Tham số</th><th>Ý nghĩa</th><th>Kết quả khi chạm</th></tr>
+      <tr><td><code>max_turns</code></td><td>Số vòng (1 vòng = 1 lần gọi Claude + các tool nó xin)</td><td>subtype = <code>error_max_turns</code></td></tr>
+      <tr><td><code>max_budget_usd</code></td><td>Dừng khi chi phí ước tính chạm mức đặt</td><td>subtype = <code>error_max_budget_usd</code></td></tr>
+      <tr><td colspan="2">Chạy tốt</td><td><code>success</code></td></tr>
+    </table>
+    <div class="trap"><b class="h">⚠️ 2 bẫy:</b><ul>
+      <li><b>Đọc <code>subtype</code></b>, đừng coi mọi lần kết thúc là "xong việc".</li>
+      <li>Hook <b>có thể không chạy</b> khi session dừng vì chạm <code>max_turns</code> → <b>đừng để bước bắt buộc chỉ dựa vào hook Stop</b>. Code gọi agent nên kiểm lại sau (vd mở lại sự cố chưa đọc lại nhiệt độ).</li></ul></div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">Stop hook = "Robot gác cổng RA" · max_turns/budget = "Cầu dao tổng" · Cầu dao nhảy thì Robot có thể đã đi ngủ, nên PHẢI có người kiểm sau lưng.</div></div>
+  </div>
+</section>
+
+<!-- ===================== CH7 ===================== -->
+<section id="c7">
+  <div class="ch"><div class="num">7</div><h2>Tự viết vòng lặp, không dùng SDK 🔁<small>Gọi thẳng Messages API</small></h2></div>
+  <div class="card">
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ Claude<small>chỉ trả khối <b>tool_use</b> ("xin gọi")</small></div><div class="arrow">→</div>
+      <div class="node n-hook">👨‍💻 CODE CỦA BẠN<small>nhận tool_use → <b>KIỂM LUẬT Ở ĐÂY</b> → chạy tool</small></div><div class="arrow">→</div>
+      <div class="node">gửi khối <b>tool_result</b><small>về Claude</small></div>
+    </div>
+    <ul>
+      <li>Claude <b>không tự chạy</b> tool. Bên chạy là <b>code của bạn</b>.</li>
+      <li>Luật bắt buộc nằm trong đoạn code <b>giữa tool_use và tool_result</b>.</li>
+      <li>Điều kiện dừng (số vòng tối đa...) cũng <b>do bạn tự đặt</b> trong code.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Xin (tool_use) → Bạn duyệt &amp; chạy → Trả (tool_result)". Chỗ duyệt = Robot của bạn.</div></div>
+  </div>
+</section>
+
+<!-- ===================== CH8 ===================== -->
+<section id="c8">
+  <div class="ch"><div class="num">8</div><h2>Sổ tay bẫy đề 🪤<small>Thấy tình huống này → chọn đáp án này</small></h2></div>
+  <div class="grid g2">
+    <div class="card"><h3>1️⃣ "Prompt dặn rồi mà agent vẫn làm X"</h3><div class="pick">→ Hook <code>PreToolUse</code> (deny/ask) hoặc deny rule.<br>❌ Thêm lời dặn · ❌ model mạnh hơn · ❌ chỉ chạy giờ hành chính</div></div>
+    <div class="card"><h3>2️⃣ "Hook chặn không tác dụng"</h3><div class="pick">→ Kiểm 3H: tên sự kiện HOA/thường · matcher tên đầy đủ <code>mcp__server__tool</code> · hook hỏng/thiếu return.<br>✅ Sửa <b>cấu hình hook</b>, không sửa prompt.</div></div>
+    <div class="card"><h3>3️⃣ "Hook hỏng mà tool vẫn chạy"</h3><div class="pick">→ <code>on_failure="block"</code> trong HookMatcher (mặc định SDK chỉ cảnh báo rồi cho chạy).</div></div>
+    <div class="card"><h3>4️⃣ "bypassPermissions + allowed_tools ngắn, vẫn gọi tool ngoài danh sách"</h3><div class="pick">→ allowed_tools chỉ là "chạy không hỏi", không giới hạn. Sửa: <code>disallowed_tools</code> / <code>dontAsk</code> + allowed / hook PreToolUse.</div></div>
+    <div class="card"><h3>5️⃣ "Phải làm bước X trước khi agent dừng"</h3><div class="pick">→ Hook <code>Stop</code> trả <code>block</code> + <code>reason</code>. Đừng quên <code>stop_hook_active</code>.</div></div>
+    <div class="card"><h3>6️⃣ "Subagent ít khi được giao việc / làm việc không được phép"</h3><div class="pick">→ Sửa <code>description</code> (làm gì + khi nào) · khai <code>tools</code> giới hạn · prompt đầy đủ vì nó mất trí nhớ.</div></div>
+    <div class="card"><h3>7️⃣ "Agent chạy mãi / tốn tiền"</h3><div class="pick">→ <code>max_turns</code>, <code>max_budget_usd</code>; đọc <code>subtype</code> (<code>error_max_*</code>) chứ không coi là xong.</div></div>
+    <div class="card"><h3>8️⃣ "Tự viết vòng lặp Messages API, ép luật"</h3><div class="pick">→ Kiểm trong code giữa <code>tool_use</code> và <code>tool_result</code>.</div></div>
+  </div>
+</section>
+
+<!-- ######################################################## -->
+<!-- ######################  PHẦN 1.3  ###################### -->
+<!-- ######################################################## -->
+<div class="part p13" id="p13"><span class="em">🛗🩺</span><h2>1.3 · PHÒNG KHÁM THANG MÁY</h2>
+<p>Chẩn đoán mẫu agent: đọc trace để biết agent thiếu điều kiện dừng, subagent, memory hay quản lý context</p>
+<p class="sg" style="color:#ffe3cc">Bối cảnh: 140 toà, 600 thang, mỗi ngày khoảng 90 báo hỏng. Đội tự viết vòng lặp bằng Messages API. Có 4 tool: <code>doc_nhat_ky</code> (khoảng 6.000 token mỗi lần), <code>tra_so_tay</code>, <code>lich_su_sua</code>, <code>tao_lenh_sua</code>. Luật: không sửa thang trong giờ cao điểm 7–9 giờ sáng.</p></div>
+
+<section>
+  <div class="card">
+    <p>Trace chỉ cho thấy <b>triệu chứng</b>, không ghi tên lỗi. Việc của bạn là nhìn triệu chứng rồi đoán agent đang thiếu (hoặc dùng sai) mẫu nào. Có 4 mẫu hay gặp nhất:</p>
+    <div class="mnemo"><div class="t">4 bệnh của agent</div><div class="q">🛑 PHANH · 👶 CON · 📓 SỔ · 🧹 DỌN</div>
+      <div style="font-weight:600"><b>Phanh</b> = điều kiện dừng vòng lặp tool · <b>Con</b> = subagent · <b>Sổ</b> = memory · <b>Dọn</b> = quản lý context window</div></div>
+    <div class="grid g4">
+      <div class="card" style="background:var(--card2)"><span class="big-em">🛑</span><b>PHANH hỏng</b><br><span class="sg">Trace: dừng sớm, hoặc chạy mãi</span></div>
+      <div class="card" style="background:var(--card2)"><span class="big-em">👶</span><b>Thiếu CON</b><br><span class="sg">Trace: làm sai ngay sau một việc con đọc rất nhiều</span></div>
+      <div class="card" style="background:var(--card2)"><span class="big-em">📓</span><b>Mất SỔ</b><br><span class="sg">Trace: quên chuyện của session trước</span></div>
+      <div class="card" style="background:var(--card2)"><span class="big-em">🧹</span><b>Không DỌN</b><br><span class="sg">Trace: sai dần về cuối một session dài</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="d1">
+  <div class="ch"><div class="num">D1</div><h2>Phanh hỏng 🛑: "Có chữ là xong" ❌<small>Điều kiện dừng phải dựa vào stop_reason</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: sáng thứ Hai, 9/90 báo hỏng không có lệnh sửa nào, mà agent cũng không báo lỗi</h3>
+<pre>{ <span class="s">"content"</span>: [
+    { <span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: <span class="s">"Tôi sẽ đọc nhật ký lỗi của thang B2 trước."</span> },
+    { <span class="s">"type"</span>: <span class="s">"tool_use"</span>, <span class="s">"name"</span>: <span class="s">"doc_nhat_ky"</span>, ... } ],
+  <span class="hl">"stop_reason": "tool_use"</span> }     <span class="c"># Gấu đang CHỜ kết quả tool, chưa xong!</span>
+
+<span class="k">while True</span>:
+    resp = client.messages.create(...)
+    <span class="hl">if any(b.type == "text" for b in resp.content):</span>
+        <span class="k">return</span> resp     <span class="c"># ❌ tưởng có chữ là xong</span></pre>
+    <p>Claude có thể trả <b>chữ và lời gọi tool trong cùng một response</b>. Đây giống như bỏ về khi Gấu mới nói "để tao đi lấy đồ nghề" 🧰.</p>
+  </div>
+
+  <div class="card"><h3>🚦 Bảng stop_reason (lật thẻ mà học)</h3>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔧</span><b>tool_use</b></div><div class="b">Claude xin gọi 1 hay nhiều tool → <b>chạy tool, gửi tool_result về, gọi tiếp</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏁</span><b>end_turn</b></div><div class="b">Claude trả lời xong → <b>thoát vòng, dùng câu trả lời</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">✂️</span><b>max_tokens</b></div><div class="b">Chạm giới hạn max_tokens → coi là <b>bị cắt</b>. Nếu khối tool_use cuối bị cắt dở thì <b>gửi lại với max_tokens lớn hơn</b>. Không được chạy tool với input dở!</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⏸️</span><b>pause_turn</b></div><div class="b">Vòng lặp của tool chạy <b>phía Anthropic</b> (như web search) chạm số lượt tối đa → <b>gửi lại hội thoại kèm nguyên response đó</b> để Claude làm tiếp.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙅</span><b>refusal</b></div><div class="b">Claude từ chối → thoát vòng, đọc <b>stop_details</b> để biết lý do, rồi chuyển cho người kiểm tra hoặc thử lại bằng <b>model dự phòng</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🥅</span><b>Trần 25 vòng</b></div><div class="b">Chỉ là <b>LƯỚI AN TOÀN</b>, không phải cách biết việc đã xong. Chạm trần → đánh dấu "cần người kiểm tra". Ở Agent SDK, cái này là <code>max_turns</code> → <code>error_max_turns</code>, không kèm câu trả lời nên phải kiểm subtype.</div></div></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"tool_use thì LẶP, mọi thứ khác thì THOÁT và xử lý riêng." Trần vòng = lưới bạt dưới gánh xiếc 🎪, không phải vạch đích.</div></div>
+  </div>
+
+  <div class="card"><h3>🪤 BẪY ĐỀ</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Dò chữ "xong" / "done"</b><br>Claude không có nghĩa vụ viết câu cố định. <code>stop_reason</code> là field API sinh ra chính để báo chuyện này.</div>
+      <div class="trap"><b class="h">❌ Dùng số vòng tối đa làm điều kiện dừng chính</b><br>Việc xong sau 4 vòng vẫn bị gọi tiếp tới vòng cuối, còn việc cần 30 vòng lại bị cắt mà trông như đã xong.</div>
+      <div class="trap"><b class="h">❌ Retry khi thiếu output</b><br>Lỗi nằm ở code vòng lặp, nên lần gọi lại vẫn thoát sớm.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> lặp khi <code>stop_reason == "tool_use"</code>, còn giá trị khác thì thoát và xử lý riêng. Sửa prompt hay tăng retry đều không giúp gì.</div>
+  </div>
+</section>
+
+<section id="d2">
+  <div class="ch"><div class="num">D2</div><h2>Thiếu Con 👶: context phình vì kết quả tool<small>Subagent isolation · context rot</small></h2></div>
+  <div class="card"><h3>💥 Vụ án toà C7: ghi lỗi cửa cho thang 3, trong khi nhật ký nói là thang 2</h3>
+    <div class="grid g2">
+      <div class="trap"><b class="h">😵 Đọc thẳng trong context chính</b><br>14 nhật ký × 6.000 = <b>84.000 token</b>. Các nhật ký giống nhau về hình thức (cùng mã lỗi, cùng mốc giờ) nên Gấu lẫn thang này với thang kia. Hiện tượng này gọi là <b>CONTEXT ROT</b> 🧟: context càng nhiều token thì càng khó nhớ đúng và lấy đúng chi tiết.</div>
+      <div class="pick"><b class="h">😎 Giao cho subagent</b><br>Subagent đọc 14 nhật ký trong <b>context riêng</b>, tự lọc, chỉ trả về tóm tắt <b>khoảng 1.500 token</b> (thường 1.000–2.000). Context chính <b>nhẹ đi hơn 50 lần</b>.</div>
+    </div>
+    <ul>
+      <li>Với vòng lặp tự viết, subagent chỉ là <b>một lời gọi Messages API khác</b>, có system prompt và messages riêng. Đội bọc nó trong tool <code>giao_doc_nhat_ky</code>.</li>
+      <li>Ở Agent SDK, subagent được gọi qua tool <code>Agent</code>. <b>Trước Claude Code v2.1.63 tool này tên là <code>Task</code></b>, nên đề hoặc tài liệu cũ có thể còn ghi tên cũ.</li>
+    </ul>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>🙈 Prompt giao việc mơ hồ</h3>
+      <p>"Đọc nhật ký các thang đang lỗi và tóm tắt lại" → subagent trả lời <i>"Không rõ cần đọc nhật ký của toà nào"</i>.</p>
+      <p>Subagent không thấy hội thoại hay kết quả tool của agent chính. Thứ duy nhất truyền sang là <b>prompt giao việc</b>, nên phải ghi đủ: <b>mã toà · mã thang · mã lỗi · khoảng ngày · dạng tóm tắt cần trả về</b>. Giao nhiều subagent cùng lúc mà prompt mơ hồ thì chúng còn làm trùng việc hoặc hiểu sai việc.</p></div>
+    <div class="card"><h3>🐘 Lạm dụng subagent</h3>
+      <p>Đội giao <b>mọi</b> báo hỏng cho subagent, kể cả báo hỏng chỉ đọc một nhật ký → token tăng vọt, vì subagent nào cũng tốn thêm system prompt, định nghĩa tool và lượt viết tóm tắt.</p>
+      <p>Subagent đáng dùng khi việc con <b>sinh nhiều chữ mà phần lớn không cần</b> cho việc chính, và có <b>tiêu chí rõ</b> về thứ cần lấy ra. Đội đổi lại thành chỉ giao khi cần đọc <b>từ 3 nhật ký trở lên</b>.</p></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Cho subagent xem cả lịch sử của agent chính</b><br>Subagent nặng y như agent chính, mất luôn lý do dùng subagent.</div>
+      <div class="trap"><b class="h">❌ Chia theo vai (planner, reader, writer)</b><br>Mỗi lần chuyền tay rơi thông tin. Nên chia theo phần dữ liệu đọc riêng được (theo toà).</div>
+      <div class="trap"><b class="h">❌ Model có context window lớn hơn</b><br>Toà C7 chưa hề chạm giới hạn. Context to hơn chỉ cho đổ thêm chữ vào.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> giao việc đọc nhật ký cho subagent với prompt giao việc ghi đủ thông tin. Agent chính chỉ nhận tóm tắt.</div>
+  </div>
+</section>
+
+<section id="d3">
+  <div class="ch"><div class="num">D3</div><h2>Mất Sổ 📓: cá vàng 🐟 quên session trước<small>Memory tool</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: tối thứ Năm có 31 đề xuất, trong đó 6 đề xuất đã bị từ chối ở các tối trước</h3>
+    <p>Ví dụ: đề xuất thay bo mạch cửa thang 2 toà C7, trong khi tối thứ Ba kỹ thuật viên đã báo linh kiện <b>hết hàng tới 15/12</b> và họ sẽ chỉnh cảm biến cửa thay thế. Code không có lỗi nào: mỗi tối tạo một danh sách messages mới, nên session mới không biết gì về session cũ. Agent đang <b>thiếu mẫu memory</b>, tức một chỗ lưu nằm ngoài context mà session sau đọc lại được.</p>
+<pre>tools = [{<span class="hl">"type": "memory_20250818", "name": "memory"</span>}]   <span class="c"># không cần viết schema</span>
+
+<span class="c"># Claude xin các lệnh: view · create · str_replace · insert · delete · rename</span>
+{ <span class="s">"name"</span>: <span class="s">"memory"</span>, <span class="s">"input"</span>: { <span class="s">"command"</span>: <span class="s">"str_replace"</span>,
+  <span class="s">"path"</span>: <span class="hl">"/memories/toa-C7.md"</span>,
+  <span class="s">"old_str"</span>: <span class="s">"- Thang 2: lỗi cửa, chờ thay bo mạch"</span>,
+  <span class="s">"new_str"</span>: <span class="s">"- Thang 2: bo mạch hết hàng tới 15/12, sửa tạm bằng chỉnh cảm biến"</span> } }</pre>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">💻</span><b>Chạy ở đâu?</b></div><div class="b"><b>Client-side.</b> Code của bạn tự chạy từng thao tác trên chỗ lưu bạn chọn (thư mục, bảng DB), rồi gửi về bằng tool_result.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🪄</span><b>API tự làm gì?</b></div><div class="b">Tự thêm vào system prompt chỉ dẫn: <b>xem thư mục memory trước khi làm bất cứ việc gì</b>, và ghi lại tiến độ trong lúc làm.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔐</span><b>An toàn?</b></div><div class="b">Việc của <b>bạn</b>: kiểm đường dẫn không thoát khỏi <code>/memories</code> (ví dụ <code>/memories/../../secrets.env</code>), giới hạn cỡ file, định kỳ xoá ghi chú lâu không ai đọc.</div></div></div>
+    </div>
+    <div class="pick"><b class="h">Bonus: ghi sai tiến độ.</b> Agent thấy toà B9 có lệnh sửa nên ghi "đã xong", trong khi kỹ thuật viên chưa tới. Cách sửa: ghi tiến độ từng việc vào <code>/memories</code>, và <b>chỉ đánh dấu xong khi đã kiểm thật</b> (kỹ thuật viên xác nhận thang chạy lại bình thường).</div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Dán transcript các tối trước vào system prompt</b><br>Vài tuần là dài hơn cả việc của tối đó, và agent lại dính context rot.</div>
+      <div class="trap"><b class="h">❌ Resume mãi một session</b><br>Context dài thêm mỗi tối. Khi compaction tóm tắt lại, nó có thể làm rơi đúng chi tiết nhỏ như "hết hàng tới 15/12".</div>
+      <div class="trap"><b class="h">❌ Dặn "hãy nhớ các quyết định trước"</b><br>Câu dặn không tạo ra chỗ lưu nào, như dặn cá vàng nhớ 🐟.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> thêm memory tool. Agent ghi quyết định và tiến độ vào <code>/memories</code>, đọc lại ở đầu mỗi session.</div>
+  </div>
+</section>
+
+<section id="d4">
+  <div class="ch"><div class="num">D4</div><h2>Không Dọn 🧹: context dài dần trong một session<small>Context editing · compaction · subagent</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: đợt rà tháng cho đủ 140 toà, chạy trong một session</h3>
+    <p>Luật 7–9 giờ chỉ ghi trong <b>tin nhắn đầu tiên</b>. Mỗi toà gọi <code>lich_su_sua</code> và <code>tra_so_tay</code>, mỗi kết quả khoảng 1.200 token. Tới khoảng <b>toà thứ 70</b>: đã 140 lần gọi tool, context khoảng <b>170.000 token</b>, <b>vẫn chưa chạm giới hạn</b>. Vậy mà agent xếp <b>5 lệnh sửa vào 7–9 giờ sáng</b>, và 2 lần lấy lịch sử của toà rà từ đầu buổi ra nói như của toà đang rà.</p>
+    <p>Vẫn là context rot, nhưng thứ làm phình khác với toà C7. Ở đây là kết quả tool của các toà <b>đã rà xong</b> vẫn nằm lại, và luật chìm dần dưới khối chữ đó 🏔️.</p>
+<pre>resp = client.beta.messages.create(..., system=SYSTEM,
+    betas=[<span class="hl">"context-management-2025-06-27"</span>],
+    context_management={<span class="s">"edits"</span>: [{
+        <span class="s">"type"</span>: <span class="hl">"clear_tool_uses_20250919"</span>,
+        <span class="s">"trigger"</span>: {<span class="s">"type"</span>: <span class="s">"input_tokens"</span>, <span class="s">"value"</span>: <span class="hl">100000</span>},  <span class="c"># mặc định</span>
+        <span class="s">"keep"</span>: {<span class="s">"type"</span>: <span class="s">"tool_uses"</span>, <span class="s">"value"</span>: <span class="hl">3</span>},              <span class="c"># mặc định: giữ 3 lượt gần nhất</span>
+        <span class="s">"exclude_tools"</span>: [<span class="s">"memory"</span>],                        <span class="c"># đừng xoá kết quả memory</span>
+    }]})</pre>
+    <ul>
+      <li>API <b>tự xoá kết quả tool cũ nhất</b> khi vượt ngưỡng, thay mỗi kết quả bằng một dòng báo đã xoá. Việc xoá diễn ra <b>phía server</b>, còn code của bạn <b>vẫn giữ nguyên lịch sử đầy đủ</b>.</li>
+      <li>💸 Có giá: mỗi lần xoá làm <b>mất prompt cache</b> từ chỗ bị xoá trở đi → dùng <code>clear_at_least</code> để lần xoá nào cũng đổi lại đủ nhiều chỗ trống.</li>
+      <li>🤝 Dùng chung với memory tool: Claude được <b>báo trước</b> lúc context sắp chạm ngưỡng xoá, nên kịp ghi những gì cần giữ vào <code>/memories</code>.</li>
+      <li>📌 Compaction (Claude tóm tắt các lượt cũ phía server) có thể làm rơi chỉ dẫn ở đầu hội thoại → luật phải theo suốt session thì <b>đặt ở system prompt</b>.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🧹 Chọn cách dọn theo thứ đang làm context phình</h3>
+    <table>
+      <tr><th>Context phình vì</th><th>Cách hợp</th><th>Ví dụ</th></tr>
+      <tr><td>Kết quả tool cũ không còn cần</td><td>🧽 <b>Xoá kết quả tool cũ</b> (context editing)</td><td>Đợt rà tháng, sau 70 toà</td></tr>
+      <tr><td>Hội thoại dài nhiều lượt, cần giữ mạch</td><td>🗜️ <b>Compaction</b></td><td>Kỹ sư hỏi đáp cả buổi về một sự cố khó</td></tr>
+      <tr><td>Một việc con đọc rất nhiều, chỉ cần kết luận</td><td>👶 <b>Subagent</b></td><td>14 nhật ký toà C7</td></tr>
+      <tr><td>Thông tin phải sống qua nhiều session</td><td>📓 <b>Memory</b></td><td>Linh kiện hết hàng tới 15/12</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">Rác cũ → 🧽 XOÁ · Chuyện dài → 🗜️ NÉN · Đọc núi → 👶 THUÊ CON · Qua đêm → 📓 GHI SỔ</div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Context window lớn hơn</b><br>Chưa chạm giới hạn, nên thêm chỗ không bỏ được chữ nào. Luật vẫn chìm.</div>
+      <div class="trap"><b class="h">❌ Prompt caching cho kết quả tool cũ</b><br>Chỉ rẻ và nhanh hơn. Nội dung vẫn nằm trong context, Claude vẫn phải đọc hết.</div>
+      <div class="trap"><b class="h">❌ Khởi động lại sau mỗi 20 lần gọi tool</b><br>Mất luôn trạng thái đang làm: đã rà tới toà nào, còn toà nào.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN (combo 3 món):</b> bật xoá kết quả tool cũ + đặt luật giờ cao điểm ở <b>system prompt</b> + ghi tiến độ vào <b>memory</b>.</div>
+  </div>
+</section>
+
+<section id="d5">
+  <div class="ch"><div class="num">D5</div><h2>Phòng khám 🩺: bấm vào triệu chứng để xem chẩn đoán<small>Bảng tổng hợp của bài 1.3, dạng trò chơi</small></h2></div>
+  <div class="card clinic" id="clinic"></div>
+</section>
+
+<!-- ===================== CH9 ===================== -->
+<section id="c9">
+  <div class="ch"><div class="num">🎮</div><h2>Quiz ép não cả Domain 1<small>Câu hỏi được xáo thứ tự mỗi lần tải trang. Bấm đáp án, trả lời sai là hiện lý do.</small></h2></div>
+  <div class="ctl"><button class="btn" id="qShuffle">🔀 Xáo lại và làm lại từ đầu</button></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="score">Điểm: 0</div>
+</section>
+
+<!-- ===================== CH10 ===================== -->
+<section id="c10">
+  <div class="ch"><div class="num">📄</div><h2>Cheat sheet Domain 1<small>Đọc lại trước khi vào phòng thi</small></h2></div>
+  <div class="sheet">
+    <h2 style="margin:0;color:#1e5f74">🏦 1.1 Kiến trúc &amp; runtime</h2>
+    <ul>
+      <li><b>Workflow</b> (bước viết sẵn trong code) khi: bước biết trước · sai là thiệt hại thật · kiểm toán cần đường cố định · cần ước lượng chi phí. <b>Agent</b> khi không đoán trước được số bước. Chọn cách đơn giản nhất làm được việc.</li>
+      <li>Agent bỏ bước bắt buộc → viết thành workflow (prompt chaining, bước bắt buộc là code). ❌ prompt chặt hơn · ❌ model mạnh hơn · ❌ thêm reviewer agent.</li>
+      <li>5 kiểu workflow, "Chú Rùa Sợ Sếp Chấm": prompt chaining · routing · parallelization · orchestrator-workers · evaluator-optimizer.</li>
+      <li>Có dùng agent: thử trong sandbox, đặt điều kiện dừng, có điểm chờ người xem, quyền chỉ đọc, đầu ra là báo cáo.</li>
+      <li>Multi-agent tốn token <b>gấp 3–10 lần</b>. Chỉ tách khi 3R: Rác nhiều · Rẽ song song (thời gian thường không giảm) · Riêng tool/prompt (từ 20 tool). Chia theo <b>context</b>, không theo <b>vai</b>. Verification subagent chạy lại truy vấn.</li>
+      <li>Một ticket nhiều mảng độc lập (hoá đơn, giao hàng, sản phẩm) → điều phối giao mỗi mảng cho một subagent.</li>
+      <li>Nơi chạy: Messages API (tự lo hết, kiểm từng request) · Agent SDK (process <code>claude</code> trong container của bạn; transcript mất khi container restart → <code>SessionStore</code>) · Managed Agents cloud (không lo gì, nên bắt đầu ở đây) · Managed Agents self-hosted sandbox (worker trong mạng của bạn, HTTPS ra ngoài, environment key).</li>
+      <li>Self-hosted sandbox: file và process ở worker. Lịch sử session, kết quả tool, skill, memory store vẫn ở Anthropic.</li>
+      <li>Managed Agents chưa đủ điều kiện ZDR (trừ self-hosted Claude Managed Agents) và HIPAA (không có ngoại lệ). Environment không đổi tuân thủ. Cần lịch sử session lưu ở nhà → Agent SDK hoặc hỏi về self-hosted CMA.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#5b2a86">🥶 1.2 Agent SDK &amp; hook</h2>
+    <h3>Triết lý</h3>
+    <ul><li>Prompt/CLAUDE.md = Claude <b>tự quyết</b> → hướng dẫn "nên". Hook / deny rule / code vòng lặp = <b>mọi lần</b> → luật "phải".</li></ul>
+    <h3>Hook</h3>
+    <ul>
+      <li>Sự kiện: <code>PreToolUse</code> (trước tool) · <code>PostToolUse</code> (sau tool) · <code>Stop</code> (sắp dừng).</li>
+      <li>Trả: <code>deny</code> (kèm reason gửi Claude) · <code>ask</code> · <code>{}</code> (không ý kiến, <i>không phải allow</i>).</li>
+      <li>Matcher MCP = <code>mcp__server__tool</code>; có <code>.</code>/<code>*</code> = regex; bỏ = mọi tool; chỉ xét tên tool, không xét tham số.</li>
+      <li>Hook hỏng → mặc định tool VẪN chạy → <code>on_failure="block"</code>.</li>
+      <li>Song song; chặt nhất thắng: deny &gt; defer &gt; ask &gt; allow; timeout 600s; PreToolUse quá timeout → chặn; <code>async_</code> → không chặn được.</li>
+      <li>Không hiệu quả? 3H: sự kiện HOA-thường · matcher đầy đủ · hook hỏng/thiếu return.</li>
+    </ul>
+    <h3>Quyền: "Hổ Đói Ăn Mực, Ai Cho"</h3>
+    <ul>
+      <li>Hook → Deny rule → Ask rule → Mode → Allow rule → canUseTool. Dừng ở bước đầu ra quyết định.</li>
+      <li><code>allowed_tools</code> = chạy không hỏi, <b>KHÔNG giới hạn</b>. Bypass: gần như cho hết (trừ deny/ask rule + hook deny).</li>
+      <li>Giới hạn thật: <code>disallowed_tools</code> · <code>dontAsk</code> + <code>allowed_tools</code> · hook PreToolUse. <code>dontAsk</code> bỏ bước 6, từ chối luôn.</li>
+      <li>Deny rule + hook hiệu lực ở mọi mode; <code>canUseTool</code> không (bypass đã cho qua ở bước 4).</li>
+    </ul>
+    <h3>Subagent (AgentDefinition, camelCase)</h3>
+    <ul>
+      <li><code>description</code> (làm gì + khi nào), <code>prompt</code>, <code>tools</code> (trống = nhận hết!), <code>model</code>, <code>maxTurns</code>.</li>
+      <li>Không thấy hội thoại/tool result/system prompt của sếp; chỉ message cuối về sếp.</li>
+    </ul>
+    <h3>Dừng</h3>
+    <ul>
+      <li>Stop hook: <code>{"decision":"block","reason":...}</code>; <code>stop_hook_active</code> thôi chặn; 8 lần liền không tool → SDK cho dừng.</li>
+      <li><code>max_turns</code> → <code>error_max_turns</code>; <code>max_budget_usd</code> → <code>error_max_budget_usd</code>. Đọc <code>subtype</code>. Hook có thể không chạy khi chạm max_turns → kiểm lại ngoài hook.</li>
+    </ul>
+    <h3>Tự viết vòng lặp</h3>
+    <ul><li>Claude chỉ trả <code>tool_use</code>; code bạn chạy tool, kiểm luật, gửi <code>tool_result</code>; tự đặt điều kiện dừng.</li></ul>
+    <h3>Ý chính</h3>
+    <p><b>Việc nào phải xảy ra mọi lần thì đừng đặt trong prompt. Đặt trong hook, deny rule, hoặc vòng lặp tự viết.</b></p>
+    <h2 style="margin:14px 0 0;color:#7a3b12">🛗 1.3 Chẩn đoán mẫu: Phanh · Con · Sổ · Dọn</h2>
+    <ul>
+      <li><b>Phanh:</b> lặp khi <code>stop_reason == "tool_use"</code>. <code>end_turn</code> → xong · <code>max_tokens</code> → bị cắt; tool_use cắt dở thì gửi lại với max_tokens lớn hơn · <code>pause_turn</code> → gửi lại kèm response để làm tiếp (tool phía server) · <code>refusal</code> → đọc <code>stop_details</code>, chuyển người hoặc model dự phòng. Trần vòng chỉ là lưới an toàn; chạm trần → cần người kiểm. ❌ dò chữ "done" · ❌ số vòng làm điều kiện chính · ❌ retry.</li>
+      <li><b>Con:</b> việc con đọc nhiều (14 × 6k = 84k) → subagent đọc trong context riêng, trả tóm tắt 1–2k. Prompt giao việc phải đủ thông tin (subagent không thấy lịch sử). Đừng giao việc nhỏ (token tăng vọt). Tool <code>Agent</code>, tên cũ <code>Task</code> (trước v2.1.63). ❌ cho xem cả lịch sử · ❌ chia theo vai · ❌ context lớn hơn.</li>
+      <li><b>Sổ:</b> quên session trước → memory tool <code>{"type":"memory_20250818","name":"memory"}</code>; lệnh view/create/str_replace/insert/delete/rename trong <code>/memories</code>; chạy client-side; API tự dặn xem memory trước. Tự chặn path traversal, giới hạn cỡ file, dọn ghi chú cũ. Chỉ đánh dấu xong khi đã kiểm thật. ❌ dán transcript · ❌ resume mãi · ❌ dặn "hãy nhớ".</li>
+      <li><b>Dọn:</b> sai dần về cuối session dù chưa chạm giới hạn → <code>clear_tool_uses_20250919</code> (beta <code>context-management-2025-06-27</code>; mặc định trigger 100k input_tokens, keep 3 tool_uses; <code>exclude_tools</code>; <code>clear_at_least</code> vì xoá làm mất cache). Xoá phía server, client giữ đủ lịch sử. Compaction cho hội thoại dài nhưng có thể rơi chỉ dẫn đầu → luật để ở system prompt. ❌ context lớn hơn · ❌ prompt caching · ❌ restart mỗi 20 lần gọi.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#d6246e">🧠 9 mẹo khi phân vân</h2>
+    <ol>
+      <li>Sửa đúng lớp đang hỏng.</li>
+      <li>Đọc tín hiệu (<code>stop_reason</code>, <code>error.type</code>, <code>retry-after</code>, <code>usage</code>, trace) trước khi sửa.</li>
+      <li>Code thắng lời dặn: "mọi lần", "không bao giờ", "kể cả khi bị lừa" → hook, deny rule, workflow, schema, quyền.</li>
+      <li>Retry chỉ cho 429 (kèm retry-after), 529, lỗi mạng. Lỗi 400, max_tokens, refusal → sửa request hoặc chuyển model.</li>
+      <li>Làm lỗi lộ ra, đừng che (tăng max_tokens, bỏ streaming, tắt bước kiểm = che).</li>
+      <li>Rẻ nhất đạt mọi ngưỡng; chỉnh effort trước khi đổi bậc model.</li>
+      <li>Thu hẹp quyền, đừng chỉ dạy model cẩn thận.</li>
+      <li>Cấu hình là code (version control và review).</li>
+      <li>Loại đáp án cực đoan.</li>
+    </ol>
+    <p>📋 Đề: 70 câu (60 tính điểm), 120 phút, đậu 720/1000, mỗi câu ghi rõ chọn mấy đáp án. Domain 1 chiếm 17%.</p>
+    <h3>Câu hỏi vạn năng khi phân vân</h3>
+    <p><b>"Cái này để Gấu tự quyết, hay phải bắt bằng code?"</b> và <b>"Context đang phình vì cái gì?"</b></p>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Nếu câu nào làm bạn phân vân: <b>"Cái này Gấu tự quyết hay Robot ép buộc?"</b> 🐻‍❄️🤖<br>Dựa trên các bài CCDV-F 1.1, 1.2, 1.3 (đối chiếu docs 21/11/2026).</footer>
+</div>
+
+<script>
+/* ========== Simulator ========== */
+(function(){
+  const $=id=>document.getElementById(id);
+  const steps=[...document.querySelectorAll('#steps .step')];
+  function reset(){steps.forEach(s=>s.className='step');}
+  function run(){
+    reset();
+    const tool=$('s_tool').value, mode=$('s_mode').value, dis=$('s_dis').checked, hook=$('s_hook').checked;
+    const isBash=tool==='bash';
+    const inAllowed=!isBash;
+    let stop=0,verdict='',kind='';
+    if(isBash && hook){stop=1;verdict='🚫 CHẶN ở bước 1: hook PreToolUse trả deny.';kind='no';}
+    else if(isBash && dis){stop=2;verdict='🚫 CHẶN ở bước 2: deny rule (disallowed_tools). Hiệu lực ở mọi mode, kể cả bypassPermissions.';kind='no';}
+    else if(mode==='bypassPermissions'){stop=4;verdict=isBash?'😱 CHẠY ở bước 4: bypassPermissions cho chạy gần như mọi thứ → Bash curl lọt qua! (allowed_tools không hề giới hạn)':'✅ CHẠY ở bước 4: bypassPermissions cho chạy.';kind=isBash?'no':'ok';}
+    else{
+      // acceptEdits chỉ tự cho phép sửa file; Bash/doc tool đi tiếp xuống bước 5
+      if(inAllowed){stop=5;verdict='✅ CHẠY ở bước 5: khớp allow rule (allowed_tools).';kind='ok';}
+      else if(mode==='dontAsk'){stop=6;verdict='🚫 TỪ CHỐI: dontAsk bỏ qua canUseTool và từ chối lời gọi chưa được cho phép.';kind='no';}
+      else{stop=6;verdict='🙋 HỎI NGƯỜI ở bước 6: callback canUseTool được gọi để hỏi người trực.';kind='ask';}
+    }
+    steps.forEach((s,i)=>{
+      const n=i+1;
+      if(n<stop) s.classList.add('pass');
+      else if(n===stop) s.classList.add(kind==='ok'?'stop-run':(kind==='ask'?'pass':'stop-block'));
+      else s.classList.add('skip');
+    });
+    const out=$('s_out');out.className='result '+kind;out.textContent=verdict;
+  }
+  $('s_run').onclick=run;
+  ['s_tool','s_mode','s_dis','s_hook'].forEach(i=>$(i).onchange=run);
+  $('s_before').onclick=()=>{$('s_tool').value='bash';$('s_mode').value='bypassPermissions';$('s_dis').checked=false;$('s_hook').checked=false;run();};
+  $('s_after').onclick=()=>{$('s_tool').value='bash';$('s_mode').value='dontAsk';$('s_dis').checked=true;$('s_hook').checked=false;run();};
+  run();
+})();
+
+/* ========== Quiz ========== */
+(function(){
+  const Q=[
+   {q:"System prompt ghi 'kho đông không được cao hơn -18°C' nhưng agent vẫn đặt -12°C. Cách sửa ĐÚNG?",
+    o:["Viết HOA luật và nhắc lại 2 lần","Đổi sang model mạnh hơn","Hook PreToolUse kiểm input và trả deny","Chỉ cho agent chạy giờ hành chính"],a:2,
+    why:"Prompt là Claude tự quyết. Cần code chạy mọi lần: hook PreToolUse deny."},
+   {q:"Tool 'dat_nhiet_do' trong MCP server 'kho'. Matcher nào khớp ĐÚNG và chỉ tool đó?",
+    o:["dat_nhiet_do","kho__dat_nhiet_do","mcp__kho__dat_nhiet_do","mcp__kho"],a:2,
+    why:"Tên đầy đủ: mcp__<server>__<tool>. Matcher toàn chữ/số/_ so nguyên văn."},
+   {q:"Hook PreToolUse ném KeyError (kho K38 mới). Mặc định chuyện gì xảy ra với lệnh đổi nhiệt độ?",
+    o:["Bị chặn vì hook hỏng","Tool vẫn chạy, SDK chỉ gửi cảnh báo hook_callback_failed","Agent dừng ngay","Claude được hỏi lại"],a:1,
+    why:"Mặc định hook hỏng = cho tool chạy tiếp. Muốn chặn: on_failure=\"block\"."},
+   {q:"Hai hook cùng sự kiện: một trả allow, một trả deny. Kết quả?",
+    o:["allow thắng (chạy trước)","deny thắng (chặt nhất)","ask","Tuỳ thứ tự khai báo"],a:1,
+    why:"Chạy song song, chặt nhất thắng: deny > defer > ask > allow."},
+   {q:"allowed_tools có 4 tool kho + permission_mode=bypassPermissions. Agent vẫn gọi Bash. Vì sao?",
+    o:["allowed_tools chỉ là danh sách chạy-không-hỏi, không giới hạn; bypass còn cho chạy cả tool ngoài danh sách","Bash luôn được bật mặc định và không thể tắt","Hook PreToolUse bị lỗi","canUseTool tự cho phép"],a:0,
+    why:"Đúng: không phải hàng rào. Sửa bằng disallowed_tools / dontAsk / hook."},
+   {q:"Thứ tự 6 bước kiểm quyền?",
+    o:["Mode → Hook → Deny → Ask → Allow → canUseTool","Hook → Deny → Ask → Mode → Allow → canUseTool","Deny → Hook → Mode → Allow → Ask → canUseTool","Hook → Allow → Deny → Ask → Mode → canUseTool"],a:1,
+    why:"Hổ Đói Ăn Mực, Ai Cho = Hook, Deny, Ask, Mode, Allow, CanUseTool."},
+   {q:"Thêm callback canUseTool để kiểm Bash khi đang ở bypassPermissions. Hiệu quả?",
+    o:["Có, mọi lời gọi đều qua nó","Gần như vô ích: lời gọi đã được cho chạy ở bước 4 trước khi tới callback","Có, nhưng chỉ với Bash","Chặn được mọi thứ"],a:1,
+    why:"Kiểm tra phải chạy cả lời gọi được cho chạy sẵn → hook PreToolUse."},
+   {q:"AgentDefinition không ghi trường tools. Subagent được dùng gì?",
+    o:["Không tool nào","Chỉ tool đọc","Mọi tool dành cho subagent (kể cả dat_nhiet_do)","Đúng bằng allowed_tools của agent chính"],a:2,
+    why:"Bỏ trống = nhận hết. Hãy khai danh sách giới hạn."},
+   {q:"Agent chính hiếm khi giao việc cho subagent. Nên sửa trường nào đầu tiên?",
+    o:["model","maxTurns","description (nói rõ làm gì + dùng khi nào)","prompt viết dài hơn"],a:2,
+    why:"Claude dựa vào description để quyết khi nào giao việc."},
+   {q:"Subagent làm xong. Agent chính nhận được gì?",
+    o:["Toàn bộ lịch sử của subagent","Mọi kết quả tool subagent đã gọi","Chỉ message cuối cùng của subagent","Chỉ trạng thái success/fail"],a:2,
+    why:"Subagent mất trí nhớ khi vào, và chỉ gửi message cuối khi ra."},
+   {q:"Muốn bắt agent PHẢI đọc lại nhiệt độ trước khi dừng. Dùng gì? Và dùng trường nào để tránh chặn mãi?",
+    o:["Hook PostToolUse; max_turns","Hook Stop trả block + reason; stop_hook_active","Prompt thêm 'nhớ đọc lại'; stop_reason","Hook PreToolUse; tool_use_id"],a:1,
+    why:"Stop hook block + reason → Claude làm tiếp. stop_hook_active báo đang chạy tiếp sau khi bị chặn. 8 lần liền không tool → SDK cho dừng."},
+   {q:"Agent kết thúc với subtype = error_max_turns. Đội nên làm gì?",
+    o:["Coi là xong việc","Đọc subtype và kiểm lại việc dở (hook có thể không chạy khi chạm max_turns)","Tăng max_turns lên vô hạn","Bỏ hook Stop"],a:1,
+    why:"Đừng để bước bắt buộc chỉ dựa vào hook Stop; code gọi agent phải kiểm lại."}
+  ];
+  Q.forEach(x=>x.t='1.2');
+  const Q11=[
+   {q:"Agent kiểm tra hồ sơ vay bỏ bước tra lịch sử tín dụng ở 11/300 hồ sơ, trong khi thanh tra cần mọi hồ sơ đủ 4 bước theo cùng thứ tự. Sửa thế nào?",
+    o:["Viết system prompt chặt hơn, bắt buộc mọi bước","Đổi sang model mạnh hơn","Thêm một reviewer agent rà lại hồ sơ","Viết thành workflow: code gọi đủ 4 bước theo thứ tự, log từng bước"],a:3,
+    why:"Bước cố định + kiểm toán cần đường đi cố định → workflow (prompt chaining). Bước bắt buộc nằm trong code."},
+   {q:"Dư nợ lệch 412 triệu, không biết trước phải tra bao nhiêu bảng, truy vấn sau phụ thuộc kết quả truy vấn trước. Chọn gì?",
+    o:["Prompt chaining 4 bước cố định","Agent, có điều kiện dừng và điểm chờ người xem","Routing","Chạy song song mọi truy vấn có thể"],a:1,
+    why:"Không đoán trước được các bước → agent. Kèm sandbox, điều kiện dừng, điểm chờ người, quyền chỉ đọc."},
+   {q:"Kiểu workflow nào: một lần gọi tạo kết quả, một lần gọi khác chấm và góp ý, lặp lại?",
+    o:["Routing","Orchestrator-workers","Evaluator-optimizer","Parallelization"],a:2,
+    why:"Chú Rùa Sợ Sếp CHẤM: Evaluator-optimizer. Hợp khi có tiêu chí chấm rõ."},
+   {q:"Đội tách agent điều tra thành 4 agent theo vai (lập kế hoạch, viết truy vấn, viết báo cáo, rà). Token tăng khoảng 6 lần, báo cáo sai nhiều hơn. Sửa?",
+    o:["Thêm agent thứ 5 để tóm tắt tốt hơn","Gộp các việc dùng chung context về một agent điều phối, chỉ tách theo ranh giới context (mỗi phòng giao dịch)","Dùng model lớn hơn cho agent viết báo cáo","Cho các agent chia sẻ toàn bộ lịch sử"],a:1,
+    why:"Chia theo vai mất context ở mỗi lần chuyển tay (trò truyền tin). Chia theo context mới đúng."},
+   {q:"Hệ nhiều agent thường tốn bao nhiêu token so với một agent làm cùng việc (theo thử nghiệm của Anthropic)?",
+    o:["Bằng nhau","Gấp 1,5 lần","Gấp 3–10 lần","Gấp 50 lần"],a:2,
+    why:"3–10 lần, vì chép context, nhắn qua lại, tóm tắt mỗi lần chuyển tay. Chỉ tách khi 3R."},
+   {q:"Trường hợp nào KHÔNG phải lý do chính đáng để tách subagent?",
+    o:["Việc con sinh rất nhiều nội dung thừa","Các hướng tìm kiếm độc lập, chạy song song được","Agent giữ trên 20 tool nên hay chọn nhầm","Muốn mỗi bước lập kế hoạch / làm / kiểm tra có agent riêng cho gọn"],a:3,
+    why:"Chia theo vai thường phản tác dụng. 3R mới là lý do: Rác, Rẽ song song, Riêng tool/prompt."},
+   {q:"DB chỉ có trong mạng nội bộ, không được mở ra Internet, mọi lệnh phải log trên máy của quỹ. Đội không muốn tự lo lưu session. Chọn?",
+    o:["Managed Agents + cloud environment, mở DB ra Internet","Managed Agents + self-hosted sandbox","Agent SDK chạy trên laptop của dev","Messages API gọi từ trình duyệt"],a:1,
+    why:"Tool phải chạy trong mạng của bạn → self-hosted sandbox. Worker chỉ cần HTTPS ra ngoài."},
+   {q:"Với Managed Agents + self-hosted sandbox, thứ gì VẪN ở phía Anthropic?",
+    o:["Không có gì cả","Chỉ file trên worker","Lịch sử session, kết quả từng lần gọi tool, skill, memory store","Chỉ process đang chạy"],a:2,
+    why:"File và process ở worker; Claude phải đọc kết quả tool để quyết bước tiếp, nên kết quả vẫn về Anthropic."},
+   {q:"Câu nào ĐÚNG về tuân thủ của Managed Agents?",
+    o:["Chuyển sang self-hosted sandbox là được ZDR","Đủ điều kiện HIPAA nếu dùng self-hosted sandbox","Chưa đủ điều kiện ZDR (trừ self-hosted Claude Managed Agents), và chưa đủ HIPAA (không ngoại lệ)","Cloud environment đủ mọi chuẩn"],a:2,
+    why:"Loại environment không đổi tuân thủ. Đừng nhầm self-hosted CMA với self-hosted sandbox."},
+   {q:"Vì sao đội không chọn tự chạy Agent SDK trong mạng quỹ?",
+    o:["Agent SDK không hỗ trợ Python","Mỗi session là process chạy lâu, transcript nằm trên đĩa container; restart hay scale down là mất, phải tự cấu hình SessionStore","Agent SDK chỉ chạy trên cloud của Anthropic","Agent SDK không có tool Bash"],a:1,
+    why:"Managed Agents làm sẵn phần lưu session. Nếu bắt buộc lưu lịch sử ở nhà thì mới quay lại Agent SDK."}
+  ];
+  const Q13=[
+   {q:"Trace: vòng lặp thoát ngay sau response có text 'Tôi sẽ đọc nhật ký B2 trước' kèm tool_use, stop_reason='tool_use'. Lỗi ở đâu?",
+    o:["Prompt chưa đủ rõ","Điều kiện dừng: code coi 'có text là xong' thay vì dựa vào stop_reason","Model yếu","Tool doc_nhat_ky bị lỗi"],a:1,
+    why:"Claude có thể trả text + tool_use cùng lúc. Lặp khi stop_reason == tool_use."},
+   {q:"stop_reason = max_tokens và khối tool_use cuối bị cắt dở. Vòng lặp nên làm gì?",
+    o:["Chạy tool với phần input đã có","Coi như xong","Gửi lại request với max_tokens lớn hơn","Chuyển sang refusal"],a:2,
+    why:"tool_use bị cắt dở thì không chạy được. Gửi lại với max_tokens lớn hơn."},
+   {q:"stop_reason = pause_turn nghĩa là gì?",
+    o:["Claude từ chối trả lời","Vòng lặp của tool chạy phía server (như web search) chạm số lượt tối đa → gửi lại hội thoại kèm nguyên response để làm tiếp","Hết tiền","Người dùng bấm tạm dừng"],a:1,
+    why:"pause_turn → gửi lại hội thoại kèm response đó."},
+   {q:"stop_reason = refusal. Xử lý đúng?",
+    o:["Retry vô hạn","Thoát vòng, đọc stop_details, chuyển cho người kiểm tra hoặc thử model dự phòng","Bỏ qua và chạy tool tiếp","Tăng max_tokens"],a:1,
+    why:"refusal: đọc stop_details để biết lý do."},
+   {q:"Vai trò ĐÚNG của trần 25 vòng mỗi báo hỏng?",
+    o:["Điều kiện dừng chính","Lưới an toàn; chạm trần → đánh dấu 'cần người kiểm tra'","Để giảm chi phí cho mọi báo hỏng","Để thay thế stop_reason"],a:1,
+    why:"Trần vòng là lưới bạt chứ không phải vạch đích. Agent SDK: max_turns → error_max_turns."},
+   {q:"Toà C7: agent đọc 14 nhật ký (khoảng 84k token) trong context chính rồi ghi lỗi nhầm thang. Chưa chạm giới hạn context. Sửa?",
+    o:["Model context window lớn hơn","Giao việc đọc nhật ký cho subagent với prompt giao việc đủ thông tin, chỉ nhận tóm tắt","Chia planner/reader/writer subagent","Cho subagent xem toàn bộ lịch sử của agent chính"],a:1,
+    why:"Context rot vì một việc con đổ quá nhiều chữ → subagent. Tóm tắt khoảng 1.500 token, nhẹ hơn 50 lần."},
+   {q:"Subagent trả lời 'Không rõ cần đọc nhật ký của toà nào'. Nguyên nhân?",
+    o:["Subagent thiếu tool","Prompt giao việc thiếu thông tin: subagent không thấy lịch sử của agent chính","Subagent dùng model quá nhỏ","Hết max_turns"],a:1,
+    why:"Prompt giao việc phải ghi đủ mã toà, mã thang, mã lỗi, khoảng ngày, dạng tóm tắt."},
+   {q:"Đội giao MỌI báo hỏng (kể cả báo hỏng chỉ đọc 1 nhật ký) cho subagent. Hậu quả?",
+    o:["Token tăng vọt mà context chính chẳng nhẹ đi bao nhiêu","Chính xác tuyệt đối","Nhanh gấp đôi","Không ảnh hưởng gì"],a:0,
+    why:"Subagent dùng sai chỗ. Chỉ giao việc con sinh nhiều chữ (ở đây là từ 3 nhật ký trở lên)."},
+   {q:"Trước Claude Code v2.1.63, tool để gọi subagent tên là gì?",
+    o:["Spawn","Delegate","Task","Worker"],a:2,
+    why:"Nay tên là Agent, trước đây là Task."},
+   {q:"Agent tối thứ Năm đề xuất lại 6 việc đã bị từ chối ở các tối trước. Sửa?",
+    o:["Dán transcript các tối trước vào system prompt","Resume mãi một session","Dặn 'hãy nhớ các quyết định trước'","Thêm memory tool, ghi quyết định vào /memories và đọc lại đầu mỗi session"],a:3,
+    why:"Thiếu mẫu memory. Ba đáp án kia không tạo chỗ lưu bền, hoặc làm context phình."},
+   {q:"Câu nào ĐÚNG về memory tool (memory_20250818)?",
+    o:["Chạy phía Anthropic, bạn không cần làm gì","Chạy client-side: code của bạn thực hiện view/create/str_replace/... trong /memories và phải tự chặn path traversal","Cần tự viết JSON schema đầy đủ","Chỉ đọc được, không ghi được"],a:1,
+    why:"Client-side, không cần schema. API tự thêm chỉ dẫn xem memory trước. An toàn là việc của bạn."},
+   {q:"Đợt rà tháng: tới toà 70, context 170k (chưa chạm giới hạn), agent bắt đầu xếp lịch vào 7–9 giờ sáng dù luật cấm. Combo sửa ĐÚNG?",
+    o:["Context window lớn hơn + prompt caching","Restart agent mỗi 20 lần gọi tool","Bật clear_tool_uses_20250919 + đưa luật lên system prompt + ghi tiến độ vào memory","Dặn lại luật trong mỗi tin nhắn user"],a:2,
+    why:"Kết quả tool cũ làm phình → xoá kết quả tool cũ. Luật phải sống suốt session → system prompt. Tiến độ → memory."},
+   {q:"Giá trị MẶC ĐỊNH của clear_tool_uses_20250919?",
+    o:["Trigger 50k token, giữ 5 lượt","Trigger 100k input_tokens, giữ 3 lượt gọi tool gần nhất","Trigger 200k, giữ 1 lượt","Không có mặc định"],a:1,
+    why:"100.000 input_tokens và keep 3 tool_uses. exclude_tools để không xoá kết quả memory."},
+   {q:"Nhược điểm của việc xoá kết quả tool cũ khi dùng prompt caching, và cách giảm thiệt?",
+    o:["Không có nhược điểm","Mỗi lần xoá làm mất cache từ chỗ xoá trở đi → đặt clear_at_least","Làm mất lịch sử phía client","Làm Claude quên system prompt"],a:1,
+    why:"Xoá diễn ra phía server, client vẫn giữ đủ lịch sử. clear_at_least bảo đảm mỗi lần mất cache đổi lại đủ chỗ trống."},
+   {q:"Kỹ sư hỏi đáp với agent cả buổi về một sự cố khó, cần giữ mạch hội thoại. Cách quản lý context hợp nhất?",
+    o:["Xoá kết quả tool cũ","Compaction (nhưng đặt luật quan trọng ở system prompt)","Subagent","Memory"],a:1,
+    why:"Hội thoại dài, cần mạch → compaction. Bản tóm tắt có thể làm rơi chỉ dẫn đầu, nên luật để ở system prompt."}
+  ];
+  const QM=[
+   {q:"Response bị cắt ở max_tokens. Gửi lại y nguyên request đó (retry) có giúp gì không?",
+    o:["Có, retry luôn giúp","Không: đây là lỗi cố định, phải sửa request (tăng max_tokens) hoặc chuyển model","Có, nếu chờ retry-after","Chỉ giúp khi bật streaming"],a:1,
+    why:"Mẹo 4: retry chỉ chữa 429 (kèm retry-after), 529 và lỗi mạng."},
+   {q:"Đề ghi: agent 'không bao giờ được xoá dữ liệu production, kể cả khi bị prompt injection lừa'. Hướng chọn?",
+    o:["Dặn kỹ trong system prompt","Thu hẹp quyền ở hệ thống bên dưới: deny rule, hook, tài khoản DB không có quyền xoá","Dùng model mới nhất","Thêm agent giám sát đọc lại mọi lệnh"],a:1,
+    why:"Mẹo 3 và 7: code thắng lời dặn, thu hẹp quyền chứ đừng chỉ dạy model cẩn thận."},
+   {q:"Đáp án nào thường là SAI vì quá cực đoan?",
+    o:["Thêm hook PreToolUse cho một tool","Tắt hết hook để agent chạy nhanh hơn","Đặt max_turns làm lưới an toàn","Đưa luật lên system prompt"],a:1,
+    why:"Mẹo 9: loại đáp án cực đoan."},
+   {q:"Đề thi gọi tool giao việc cho subagent là 'Task'. Nên hiểu thế nào?",
+    o:["Là một tool khác hoàn toàn","Là tên cũ của tool Agent (trước Claude Code v2.1.63); đi thi thì chọn theo cách đề chấm","Đề in sai, bỏ qua câu đó","Task là hook"],a:1,
+    why:"Bảng 'Tên trong đề và tên hiện nay': đi thi chọn theo cách đề chấm."}
+  ];
+  Q11.forEach(x=>x.t='1.1');Q13.forEach(x=>x.t='1.3');QM.forEach(x=>x.t='Mẹo');
+  const ALL=[...Q11,...Q,...Q13,...QM];
+  const root=document.getElementById('quiz'),sc=document.getElementById('score');
+  const tagColor={'1.1':'c-blu','1.2':'c-pur','1.3':'c-org','Mẹo':'c-pink'};
+  function render(){
+    root.innerHTML='';let score=0,done=0;
+    const list=ALL.slice().sort(()=>Math.random()-.5);
+    sc.textContent='Điểm: 0 / '+list.length;
+    list.forEach((it,qi)=>{
+      const d=document.createElement('div');d.className='q';
+      d.innerHTML='<span class="chip '+tagColor[it.t]+'">'+it.t+'</span> <b>Câu '+(qi+1)+'.</b> '+it.q;
+      const why=document.createElement('div');why.className='why';why.textContent='💡 '+it.why;
+      let answered=false;
+      const opts=it.o.map((t,i)=>({t,ok:i===it.a})).sort(()=>Math.random()-.5);
+      const rightIdx=opts.findIndex(x=>x.ok);
+      opts.forEach((op,oi)=>{
+        const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+        b.onclick=()=>{
+          if(answered)return;answered=true;done++;
+          if(oi===rightIdx){b.classList.add('right');score++;}
+          else{b.classList.add('wrong');d.querySelectorAll('.opt')[rightIdx].classList.add('right');}
+          why.style.display='block';
+          const pct=score/list.length;
+          sc.textContent='Điểm: '+score+' / '+list.length+' (đã làm '+done+')'+(done===list.length?(pct>=.85?'  🏆 Sẵn sàng đi thi!':pct>=.65?'  👍 Khá, xem lại câu sai':'  📚 Đọc lại phần bẫy đề'):'');
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(why);root.appendChild(d);
+    });
+  }
+  document.getElementById('qShuffle').onclick=()=>{render();root.scrollIntoView();};
+  render();
+})();
+
+/* ========== Runtime tree (1.1) ========== */
+(function(){
+  const qs=[...document.querySelectorAll('.tree .qq')],out=document.getElementById('treeOut');
+  qs.forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.r){out.style.display='block';out.textContent='👉 '+b.dataset.r;}
+    else{qs[+b.dataset.n].style.display='block';}
+  }));
+  document.getElementById('treeReset').onclick=()=>{qs.forEach((q,i)=>q.style.display=i?'none':'block');out.style.display='none';};
+})();
+
+/* ========== Clinic (1.3) ========== */
+(function(){
+  const C=[
+   ["Vòng lặp thoát khi response cuối vẫn là stop_reason: \"tool_use\"","🛑 PHANH hỏng → sửa điều kiện vòng lặp theo stop_reason.","❌ Dò chữ 'xong' · trần số vòng · retry"],
+   ["Response dừng ở max_tokens với khối tool_use bị cắt dở","🛑 PHANH → xử lý nhánh max_tokens: gửi lại với max_tokens lớn hơn.","❌ Coi như xong · chạy tool với input dở"],
+   ["Agent chạy tới trần số vòng mà kết quả vẫn được coi là xong","🛑 PHANH (trần dùng sai vai trò) → kiểm subtype / cờ chạm trần, chuyển người kiểm.","❌ Nâng trần lên cao hơn"],
+   ["Làm sai ngay sau một việc con đọc rất nhiều","👶 Thiếu CON → giao việc con cho subagent.","❌ Context window lớn hơn"],
+   ["Subagent trả lời \"không rõ cần làm gì\"","👶 CON dùng sai (prompt giao việc thiếu) → viết prompt giao việc đủ thông tin.","❌ Cho subagent xem cả lịch sử"],
+   ["Token tăng vọt vì việc nhỏ nào cũng giao subagent","👶 CON dùng sai chỗ → chỉ giao việc con sinh nhiều chữ.","❌ Thêm subagent"],
+   ["Lặp lại đề xuất đã bị từ chối ở session trước","📓 Mất SỔ → memory tool.","❌ Dán transcript cũ vào prompt"],
+   ["Càng về cuối session càng quên luật, chưa chạm giới hạn context","🧹 Không DỌN → xoá kết quả tool cũ / compaction / subagent + luật để ở system prompt.","❌ Context window lớn hơn · prompt caching"]
+  ];
+  const root=document.getElementById('clinic');
+  root.innerHTML='<p class="sg">Đọc triệu chứng, tự đoán bệnh trong đầu trước, rồi mới bấm để xem đáp án.</p>';
+  C.forEach(c=>{
+    const b=document.createElement('button');b.textContent='🤒 '+c[0];
+    const a=document.createElement('div');a.className='ans';a.innerHTML='<b>'+c[1]+'</b><br><span style="color:#ff9b9b">'+c[2]+'</span>';
+    b.onclick=()=>a.classList.toggle('on');
+    root.appendChild(b);root.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
