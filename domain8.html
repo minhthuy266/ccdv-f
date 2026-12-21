@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F Domain 8 – Tools and MCP (8.1 · 8.2 · 8.3) – bản nhớ lâu</title>
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+
+.p31{background:linear-gradient(135deg,#1f5a6b,#0f2f3d)}
+.p32{background:linear-gradient(135deg,#6b3a1f,#3d1f0f)}
+.sorter .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card2);border:2px solid #3b4388;border-radius:12px;padding:8px 10px;margin:6px 0}
+.sorter .item .txt{flex:1;min-width:220px}
+.sorter .item button{background:#555ea8;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.sorter .item.ok{border-color:var(--grn);background:#0e3a2c}
+.sorter .item.no{border-color:var(--red);background:#3a1226}
+.sorter .fb{width:100%;font-size:13px;color:var(--yel);display:none}
+.sorter .item.ok .fb,.sorter .item.no .fb{display:block}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin:10px 0}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(2,1fr)}}
+.rung{border-radius:14px;padding:8px;text-align:center;border:3px solid #3b4388;background:var(--card2)}
+.rung .e{font-size:30px;display:block}
+.rung small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+
+/* ===== Domain 8 ===== */
+.p81{background:linear-gradient(135deg,#1f4f7a,#122b4a)}
+.p82{background:linear-gradient(135deg,#6a2a6e,#2d1240)}
+.p83{background:linear-gradient(135deg,#2f6b2a,#123d1f)}
+.light{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+@media(max-width:700px){.light{grid-template-columns:1fr}}
+.lamp{border-radius:16px;padding:12px;text-align:center;border:3px solid;box-shadow:4px 4px 0 #000a}
+.lamp .e{font-size:38px;display:block}
+.lamp small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.l-g{border-color:var(--grn);background:#0e3a2c}.l-y{border-color:var(--yel);background:#3a3410}.l-r{border-color:var(--red);background:#3a1226}
+.again{display:inline-block;font-size:12px;background:#4cc9f033;border:1px solid var(--blu);color:var(--blu);border-radius:8px;padding:1px 8px;margin-left:6px;font-weight:700;vertical-align:middle}
+@media print{nav,.score,.ctl{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="pa" href="index.html">🏠 Trang chủ</a>
+  <a class="pa" href="#p81">📱 8.1</a><a href="#a1">🏷️ Mô tả + schema</a><a href="#a2">🍱 Kết quả + lỗi</a><a href="#a3">🔨 Ai chạy tool</a><a href="#a4">🚦 Bước duyệt</a><a href="#a5">🧰 Bộ tool gọn</a>
+  <a class="pa" href="#p82">🏋️ 8.2</a><a href="#b1">🏢 Tool · Resource · Prompt</a><a href="#b2">📢 stdio vs HTTP</a><a href="#b3">🔐 Xác thực</a><a href="#b4">🔌 Nối vào 3 app</a>
+  <a class="pa" href="#p83">🧊 8.3</a><a href="#c1">🏠 Nhà · Chủ · Cửa</a><a href="#c2">🔨 Built-in trước</a><a href="#c3">🥤 Custom tool</a><a href="#c4">📘 Skill</a><a href="#c5">🚰 MCP server</a>
+  <a class="pa" href="#tc">🎯 Chọn gì</a><a href="#ten">📛 Tên cũ</a><a class="pa" href="#quizSec">🎮 Quiz</a><a class="pa" href="#sheet">📄 Cheat sheet</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🧰🐻‍❄️🔌🏷️</div>
+  <h1>DOMAIN 8: GẤU MÒ HỘP ĐỒ NGHỀ MÀ CHỈ ĐỌC ĐƯỢC NHÃN DÁN</h1>
+  <p><b>CCDV-F · Domain 8 · Tools and MCP · 10% đề (khoảng 6 câu tính điểm)</b><br>
+  🐻‍❄️ <b>Gấu (Claude)</b> không bao giờ được mở hộp xem ruột tool. Gấu chỉ đọc <b>nhãn dán</b> (tên, mô tả, schema) và <b>thứ tool nhả ra</b> (kết quả). Nhãn mơ hồ là Gấu cầm nhầm, hộp quá nhiều là Gấu hoa mắt.</p>
+  <div class="grid g3" style="max-width:960px;margin:16px auto 0;text-align:left">
+    <a href="#p81" class="card" style="text-decoration:none;color:inherit;border-color:var(--blu)"><span class="big-em">📱</span><br><b>8.1 Trung tâm bảo hành điện thoại</b><br><span class="sg">Mô tả + schema, định dạng kết quả, lỗi is_error, client tool vs server tool, bước duyệt, gom bộ tool</span></a>
+    <a href="#p82" class="card" style="text-decoration:none;color:inherit;border-color:var(--pur)"><span class="big-em">🏋️</span><br><b>8.2 Chuỗi phòng tập</b><br><span class="sg">MCP server: tool / resource / prompt, stdio vs Streamable HTTP, OAuth, nối vào Claude Code, Agent SDK, Messages API</span></a>
+    <a href="#p83" class="card" style="text-decoration:none;color:inherit;border-color:var(--grn)"><span class="big-em">🧊</span><br><b>8.3 Siêu thị điện máy</b><br><span class="sg">Chọn built-in tool, custom tool, Skill hay MCP server theo nơi nằm, ai bảo trì, Claude tìm ra thế nào</span></a>
+  </div>
+  <div class="mnemo" style="max-width:960px;margin:16px auto"><div class="t">Sợi chỉ đỏ của cả Domain 8</div><div class="q">"ĐỌC NHÃN 🏷️ · CẮM Ổ 🔌 · CHỌN HỘP 🧰"<br><span style="font-size:15px;font-weight:600">8.1: Gấu chỉ đọc nhãn → sai ở đâu sửa đúng nhãn đó (mô tả, schema, kết quả, bộ tool). 8.2: cắm ổ MCP đúng → <b>ai bấm? chạy ở đâu? ai được vào?</b> 8.3: chọn hộp đúng → <b>nhà ở đâu? chủ là ai? Gấu vào cửa nào?</b> Lý do "mới nhất, quen nhất, dễ nhất" = đáp án sai.</span></div></div>
+  <p class="sg">👉 Bấm thẻ để lật · 7 trò phân loại (sửa ở đâu, ai chạy tool, mức rủi ro, tool/resource/prompt, stdio hay HTTP, MCP connector làm được không, chọn cơ chế) · Phòng khám "thấy gì chọn gì" · Quiz và cheat sheet ở cuối trang.</p>
+</header>
+
+<!-- ############################## 8.1 ############################## -->
+<div class="part p81" id="p81"><span class="em">📱🔧</span><h2>8.1 · TRUNG TÂM BẢO HÀNH ĐIỆN THOẠI</h2>
+<p>Thiết kế tool: mô tả và schema, định dạng kết quả, lỗi, nơi chạy, bước duyệt, bộ tool gọn</p>
+<p class="sg" style="color:#d6ebff">Bối cảnh: chuỗi <b>25 trung tâm</b> bảo hành điện thoại. Agent chat với khách (máy sửa tới đâu, khi nào lấy, phí bao nhiêu), chạy <b>Claude Sonnet 5.5</b> qua Claude API, vòng lặp tool <b>tự viết bằng Python</b>, tool gọi vào hệ thống phiếu sửa chữa nội bộ (mã phiếu dạng <code>BH-2611-004127</code>). Khoảng <b>3.000 cuộc chat mỗi ngày</b>.</p></div>
+
+<section id="a1">
+  <div class="ch"><div class="num">A1</div><h2>Gấu chỉ đọc nhãn dán 🏷️<small>Mô tả và schema quyết định Claude gọi tool thế nào</small></h2></div>
+  <div class="card">
+    <p>📝 Trong đề, nhóm kỹ năng này tên là <b>tool design and response shaping</b>: <span class="chip c-blu">function schema</span><span class="chip c-blu">description that drives correct invocation</span><span class="chip c-yel">response shaping</span><span class="chip c-red">error handling</span><span class="chip c-grn">execution side</span><span class="chip c-org">approval pattern</span><span class="chip c-pur">assembling the tool set for performance</span></p>
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ Claude<small>chỉ thấy name, description, input_schema (+ input_examples, strict)</small></div><div class="arrow">→</div>
+      <div class="node">① tool_use<small>chọn tool, điền input</small></div><div class="arrow">→</div>
+      <div class="node n-hook">② cho chạy?<small>code của bạn duyệt + chạy</small></div><div class="arrow">→</div>
+      <div class="node">③ tool_result<small>kết quả gọn / lỗi is_error</small></div><div class="arrow">→</div>
+      <div class="node n-ok">④ gọi tiếp<small>hoặc trả lời khách</small></div>
+    </div>
+    <p class="sg">Trace = bản ghi từng bước agent gọi tool. Đọc trace để biết sửa ở <b>mô tả</b>, <b>schema</b>, <b>kết quả</b> hay <b>cả bộ tool</b>, và tool nào phải có người duyệt.</p>
+  </div>
+  <div class="card"><h3>💥 Vụ án: khách nhắn "Máy em gửi hôm thứ Hai, IMEI 356938035643809". Agent đem nguyên dãy IMEI đi tra phiếu, nhận lỗi, rồi báo khách "Không tìm thấy phiếu sửa chữa của anh chị"</h3>
+    <div class="vs">
+      <div class="fighter f-robot" style="border-color:var(--red);background:#3a1226"><span class="em">🤷</span><h3>Nhãn cũ (tệ)</h3>
+<pre style="text-align:left">{ <span class="s">"name"</span>: <span class="s">"tra_phieu"</span>,
+  <span class="s">"description"</span>: <span class="hl">"Tra phiếu."</span>,
+  <span class="s">"input_schema"</span>: { ...
+    <span class="s">"properties"</span>: { <span class="hl">"ma"</span>: {<span class="s">"type"</span>:<span class="s">"string"</span>} },
+    <span class="s">"required"</span>: [<span class="s">"ma"</span>] } }</pre></div>
+      <div class="mid">→</div>
+      <div class="fighter f-bear" style="border-color:var(--grn);background:#0e3a2c"><span class="em">🧐</span><h3>Nhãn mới (tốt)</h3>
+<pre style="text-align:left">{ <span class="s">"name"</span>: <span class="hl">"baohanh_tra_phieu"</span>,
+  <span class="s">"description"</span>: <span class="s">"Tra tình trạng một phiếu (chờ linh kiện,
+   đang sửa, đã xong, đã trả máy) + ngày hẹn + phí dự kiến.
+   Dùng khi khách hỏi máy sửa tới đâu. <span class="hl">Chỉ nhận mã
+   BH-YYMM-xxxxxx, không nhận IMEI, SĐT, tên</span>. Chưa có mã
+   thì <span class="hl">hỏi khách mã in trên biên nhận</span>. Không trả
+   lịch sử các lần sửa trước."</span>,
+  <span class="s">"input_schema"</span>: { <span class="s">"properties"</span>: { <span class="hl">"ma_phieu"</span>: {
+     <span class="s">"type"</span>:<span class="s">"string"</span>, <span class="s">"description"</span>:<span class="s">"Mã in trên biên nhận,
+     ví dụ BH-2611-004127"</span> } }, <span class="s">"required"</span>:[<span class="s">"ma_phieu"</span>] },
+  <span class="hl">"input_examples"</span>: [{ <span class="s">"ma_phieu"</span>: <span class="s">"BH-2611-004127"</span> }] }</pre></div>
+    </div>
+    <ul>
+      <li>🙈 Claude <b>không bao giờ thấy code</b> của tool. Chỉ <b>tên, mô tả, schema</b> quyết định lúc nào gọi và điền gì. Trong ba thứ này, <b>mô tả ảnh hưởng nhiều nhất</b>.</li>
+      <li>📏 Mô tả tốt dài <b>ít nhất 3–4 câu</b>, nói đủ <b>4 điều</b> (xem ô vàng).</li>
+      <li>🔤 Tên tham số rõ nghĩa: <code>ma_phieu</code> hơn <code>ma</code>, <code>user_id</code> hơn <code>user</code>. Tiền tố <code>baohanh_</code> trên tên tool: lý do ở phần gom bộ tool (<a href="#a5">A5</a>).</li>
+    </ul>
+    <div class="mnemo"><div class="t">4 điều của một mô tả tốt: "LẨU · KHÔ · TÔM · GÀ" 🍲 (L-K-T-G)</div><div class="q">🍲 <b>L</b>àm gì · ⏰ <b>K</b>hi nào dùng (và khi nào KHÔNG) · 🔣 <b>T</b>ham số: nghĩa, định dạng, ảnh hưởng kết quả · 🚧 <b>G</b>iới hạn (tool không trả loại thông tin nào)</div></div>
+  </div>
+  <div class="card"><h3>🧰 Ba thứ giúp Claude điền đúng tham số, mỗi thứ chỉ làm được một phần</h3>
+    <table>
+      <tr><th>Thứ</th><th>✅ Làm được</th><th>❌ Không làm được</th></tr>
+      <tr><td>🪧 Mô tả tool + mô tả tham số</td><td>Cho Claude biết khi nào gọi, điền gì, thiếu thì làm gì</td><td>Bảo đảm input đúng kiểu dữ liệu</td></tr>
+      <tr><td>🖼️ <code>input_examples</code></td><td>Cho xem input mẫu hợp lệ với schema. Có ích nhất khi tham số có <b>định dạng riêng</b> hoặc là <b>object lồng nhau</b>. Mỗi ví dụ tốn thêm khoảng <b>100–200 token input</b></td><td>Thay cho mô tả</td></tr>
+      <tr><td>🧁 <code>strict: true</code> (đặt trong định nghĩa tool)</td><td>Input luôn đúng JSON Schema, vì model chỉ được sinh token khớp schema</td><td>Phân biệt IMEI với mã phiếu (cả hai đều là string hợp lệ)</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">🪧 Mô tả = <b>biển chỉ đường</b> · 🖼️ input_examples = <b>ảnh món mẫu</b> (không thay được thực đơn) · 🧁 strict = <b>khuôn bánh</b>: bánh luôn đúng hình, nhưng khuôn không biết nhân là IMEI hay mã phiếu</div></div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎯</span><b>tool_choice</b></div><div class="b">Tham số của request, bắt Claude phải gọi tool. Chặn được chuyện bỏ qua tool, <b>không đổi được giá trị</b> Claude điền. Trên <b>Sonnet 5.5</b>, đặt <code>any</code> hoặc <code>tool</code> thì API trả <b>lỗi 400</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧱</span><b>structured error</b></div><div class="b">Thông báo lỗi nói rõ <b>sai chỗ nào</b> và <b>định dạng đúng</b> là gì, để model tự sửa.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧾</span><b>trace</b></div><div class="b">Bản ghi từng bước agent gọi tool. Nơi lỗi tham số, đọc nhầm, chọn nhầm tool hiện ra.</div></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ (câu mẫu của đề: agent điền <b>tên khách</b> vào tool tra đơn hàng cần <b>mã đơn</b>, mô tả chỉ ghi "Tra đơn hàng.")</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Thêm chỉ dẫn chung vào system prompt</b><br><i>(add a system prompt instruction to always use identifiers)</i><br>Chỉ dẫn chung <b>yếu hơn</b> chỉ dẫn gắn ngay vào tool, nơi Claude đọc đúng lúc quyết định gọi. 📢 = loa phường, 🪧 = biển ngay trước cửa.</div>
+      <div class="trap"><b class="h">❌ Ép gọi tool mọi lượt</b><br><i>(set tool_choice to force the tool)</i><br>Chặn được việc bỏ qua tool nhưng <b>vẫn điền sai giá trị</b>. Sonnet 5.5 với <code>any</code>/<code>tool</code> còn <b>lỗi 400</b>.</div>
+      <div class="trap"><b class="h">❌ Thêm tool thứ hai tra theo tên</b><br><i>(add a second lookup-by-name tool)</i><br>Thêm tool = thêm chỗ gọi sai. Tên trùng → trả nhầm phiếu người khác. Agent thôi hỏi lại mã → thiếu mã vẫn còn mà không ai thấy. Tra theo IMEI cũng không ổn: máy cũ qua nhiều chủ → một IMEI ứng với phiếu của nhiều người.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> sửa <b>ngay trong mô tả và schema</b> của tool: tham số là mã gì, định dạng ra sao, có ví dụ, dặn hỏi lại khách khi chưa có mã. Tool nhận giá trị sai thì trả <b>structured error</b>.</div>
+  </div>
+</section>
+
+<section id="a2">
+  <div class="ch"><div class="num">A2</div><h2>Hộp cơm vừa đủ ăn 🍱 + Lỗi biết chỉ đường 🧭<small>Response shaping · is_error · luật gửi tool_result</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: <code>baohanh_lich_su_khach</code> trả nguyên bảng (mọi lần sửa, mỗi lần <b>40 field</b>, có UUID nội bộ, đường dẫn ảnh). Khách quen → khoảng <b>18.000 token</b>. Agent đọc nhầm phí lần sửa năm ngoái thành phí lần này</h3>
+    <div class="mnemo"><div class="t">4 cách định dạng kết quả: "CẮT · CHỌN · CHẶN · CHẬP" (4 chữ C) ✂️🎚️🚧🧩</div><div class="q">✂️ <b>CẮT</b> field thừa: chỉ trả thứ bước sau cần<br>🎚️ <b>CHỌN</b> mức chi tiết: <code style="color:#a0145a">response_format</code> = concise / detailed<br>🚧 <b>CHẶN</b> độ dài: phân trang, lọc, theo khoảng, cắt bớt + mặc định hợp lý<br>🧩 <b>CHẬP</b> việc hay đi liền thành một tool</div></div>
+    <div class="grid g2">
+      <div class="card" style="background:var(--card2)"><b>✂️ Cắt</b><br>Bỏ field kỹ thuật (UUID, MIME type, đường dẫn ảnh thu nhỏ). Dùng <b>tên và mã có nghĩa, không đổi giữa các lần gọi</b>: Claude xử lý tên đọc được tốt hơn hẳn chuỗi ngẫu nhiên.</div>
+      <div class="card" style="background:var(--card2)"><b>🎚️ Chọn</b><br><code>concise</code> khi chỉ cần trả lời khách. <code>detailed</code> kèm các mã cần thiết, khi Claude còn phải gọi tool khác.</div>
+      <div class="card" style="background:var(--card2)"><b>🚧 Chặn</b><br>Vd <b>20 lần sửa gần nhất</b>. Khi cắt bớt, <b>nói cho Claude biết đã cắt và cách lấy phần còn lại</b>. Mốc tham khảo: Claude Code mặc định cắt kết quả mỗi lần gọi tool ở <b>25.000 token</b>.</div>
+      <div class="card" style="background:var(--card2)"><b>🧩 Chập</b><br>Thay ba tool tra khách, tra phiếu, tra ghi chú bằng <b>một</b> <code>baohanh_tinh_trang_khach</code>: gọi một lần có đủ thứ gần đây và liên quan.</div>
+    </div>
+  </div>
+  <div class="card"><h3>🧭 Khi tool hỏng: đừng ném exception, đừng trả mỗi chữ "failed"</h3>
+<pre>{ <span class="s">"type"</span>: <span class="s">"tool_result"</span>,
+  <span class="s">"tool_use_id"</span>: <span class="s">"toolu_01A9..."</span>,
+  <span class="hl">"is_error": true</span>,
+  <span class="s">"content"</span>: <span class="s">"Không tìm thấy phiếu nào có mã 356938035643809. <span class="hl">Dãy số này trông giống IMEI</span>.
+   <span class="hl">Mã phiếu có dạng BH-YYMM-xxxxxx</span>, in trên biên nhận. <span class="hl">Hãy hỏi khách mã phiếu</span>."</span> }</pre>
+    <div class="mnemo"><div class="t">Lỗi tốt giống GPS: "SAI · ĐÚNG · THỬ" 🧭</div><div class="q">❌ Cái gì SAI · ✅ Định dạng ĐÚNG là gì · 👉 Nên THỬ gì tiếp → Gấu tự sửa thay vì đoán</div></div>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🔁 Giới hạn số lần thử</b><br>Nhận lỗi xong Claude có thể gọi lại tool → vòng lặp cần giới hạn số lần thử.</div>
+      <div class="pick"><b class="h">📨 Role user, tool_result đứng trước</b><br>Kết quả tool gửi trong message <b>role user</b>, và trong đó các khối <code>tool_result</code> phải đứng <b>trước mọi khối text</b>. <span class="again">🔁 Đã gặp ở Domain 2</span></div>
+      <div class="pick"><b class="h">🏭 Server tool hỏng (vd web_search)</b><br><b>Không</b> gửi <code>is_error</code>: API đã tự đưa lỗi vào kết quả của tool đó.</div>
+    </div>
+    <div class="pick"><b class="h">🎯 TRONG ĐỀ CHỌN GÌ:</b> trace thấy Claude <b>gọi sai tham số rồi bỏ cuộc</b> → sửa <b>mô tả, schema, thông báo lỗi</b> của chính tool đó. Claude <b>đọc nhầm, bỏ sót vì kết quả quá dài</b> → sửa <b>cách tool định dạng kết quả</b>. Đáp án sửa chỗ khác (system prompt, đổi model, tool_choice) thường <b>chỉ chữa triệu chứng</b>.</div>
+  </div>
+  <div class="card sorter" id="sortFix"><h3>🎮 Trace thấy thế này → sửa ở đâu?</h3></div>
+</section>
+
+<section id="a3">
+  <div class="ch"><div class="num">A3</div><h2>Ai cầm búa? 🔨<small>Execution side: client tool · tool có schema của Anthropic · server tool · stop_reason</small></h2></div>
+  <div class="card">
+    <table>
+      <tr><th>Nhóm</th><th>Ví dụ</th><th>Ai chạy code</th></tr>
+      <tr><td>🏠 Tool tự định nghĩa (<b>client tool</b>)</td><td><code>baohanh_tra_phieu</code>, gọi database nội bộ</td><td><b>Ứng dụng của bạn</b>: nhận <code>tool_use</code>, tự chạy, gửi <code>tool_result</code> về</td></tr>
+      <tr><td>📜 Tool có <b>schema của Anthropic</b>, chạy phía bạn</td><td><code>bash</code>, <code>text_editor</code>, <code>memory</code></td><td><b>Ứng dụng của bạn</b>. Claude đã được huấn luyện trên đúng schema này → gọi chính xác hơn tool tự viết làm cùng việc</td></tr>
+      <tr><td>🏭 <b>Server tool</b></td><td><code>web_search</code>, <code>web_fetch</code>, <code>code_execution</code>, <code>tool_search</code></td><td><b>Anthropic</b>, có khi chạy nhiều bước trong một request. Bạn chỉ <b>bật tool và đọc kết quả</b></td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">📜 bash / text_editor / memory = <b>công thức của Anthropic, BẠN tự nấu ở nhà</b> 🍳 · 🏭 4 server tool = <b>món nhà hàng Anthropic nấu sẵn</b>: "Tìm web · Lấy web · Chạy code · Tìm tool"<br><span style="font-size:15px">Tool đụng hệ thống nội bộ (DB phiếu) → <b>phải là client tool</b>, vì chỉ code của bạn vào được hệ thống đó</span></div></div>
+    <div class="flow">
+      <div class="node n-hook">🐍 Vòng lặp Python<small>đọc stop_reason, chạy tool</small></div><div class="arrow">⇄</div>
+      <div class="node">🏠 client tool + 📜 bash, text_editor, memory<small>chạy PHÍA BẠN → DB phiếu nội bộ</small></div>
+      <div class="arrow">┃</div>
+      <div class="node n-claude">☁️ PHÍA ANTHROPIC<small>Claude Sonnet 5.5 trả stop_reason · server tool chạy nhiều bước, không đi qua ranh giới này</small></div>
+    </div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙋</span><b>stop_reason: tool_use</b></div><div class="b">Claude nhờ gọi tool → <b>bạn chạy tool</b> rồi gửi <code>tool_result</code> về.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">😮‍💨</span><b>stop_reason: pause_turn</b></div><div class="b">Server tool chạm <b>giới hạn số bước</b> mà chưa xong → <b>gửi lại nguyên cuộc hội thoại</b> để nó làm tiếp.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙇</span><b>end_turn (và giá trị khác)</b></div><div class="b">Lượt đó đã xong.</div></div></div>
+    </div>
+    <div class="mnemo"><div class="t">stop_reason</div><div class="q">🙋 tool_use = Gấu giơ tay nhờ · 😮‍💨 pause_turn = Gấu thở dốc, đẩy lưng cho chạy tiếp · 🙇 end_turn = Gấu cúi chào</div></div>
+  </div>
+  <div class="card sorter" id="sortSide"><h3>🎮 Code của tool này do ai chạy?</h3></div>
+</section>
+
+<section id="a4">
+  <div class="ch"><div class="num">A4</div><h2>Đèn giao thông 🚦<small>Approval pattern: tool có tác dụng phụ phải chờ người duyệt</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: một tuần sau khi chạy thật, agent <b>huỷ nhầm một phiếu</b> chỉ vì khách nhắn "thôi để em suy nghĩ thêm". Hai tool ghi: <code>baohanh_huy_phieu</code>, <code>baohanh_hoan_phi</code></h3>
+    <p>Client tool do code của bạn chạy → <b>bạn quyết định có chạy hay không</b> → bước duyệt đặt <b>trong code, giữa tool_use và lúc chạy</b>. Tự viết vòng lặp thì <b>không có sẵn</b> quy tắc chia rủi ro, phải tự viết. Code xếp mức <b>ngay khi nhận tool_use</b>:</p>
+    <div class="light">
+      <div class="lamp l-g"><span class="e">🟢</span><b>Chỉ đọc</b><small>tra phiếu, xem lịch hẹn<br>→ <b>chạy ngay</b>, không hỏi ai</small></div>
+      <div class="lamp l-y"><span class="e">🟡</span><b>Hoàn tác được</b><small>đổi giờ hẹn lấy máy<br>→ <b>chạy, ghi log, báo khách</b></small></div>
+      <div class="lamp l-r"><span class="e">🔴</span><b>Không hoàn tác / đụng tới tiền</b><small>huỷ phiếu, hoàn phí<br>→ <b>chờ người duyệt</b></small></div>
+    </div>
+    <div class="flow">
+      <div class="node">💬 Khách<small>"thôi để em suy nghĩ thêm"</small></div><div class="arrow">→</div>
+      <div class="node n-claude">🐻‍❄️ tool_use huy_phieu</div><div class="arrow">→</div>
+      <div class="node n-hook">🐍 Code xếp mức 🔴<small>② chờ duyệt</small></div><div class="arrow">→</div>
+      <div class="node">👩‍💼 Nhân viên<small>khách chưa đòi huỷ → ③ từ chối</small></div><div class="arrow">→</div>
+      <div class="node n-ok">④ tool_result nêu lý do<small>⑤ báo khách phiếu vẫn giữ nguyên</small></div>
+    </div>
+    <p class="sg">DB phiếu sửa chữa: lệnh huỷ phiếu chưa tới được đây khi chưa duyệt.</p>
+  </div>
+  <div class="card"><h3>🤖 Agent SDK: chỗ chờ duyệt là callback <code>canUseTool</code></h3>
+    <p>Callback nhận <b>tên tool và input</b>, agent <b>đứng chờ</b> tới khi bạn trả <b>allow</b> hoặc <b>deny</b>. Nhưng trước đó, mỗi lời gọi tool đi qua <b>5 bước theo thứ tự</b>:</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><span class="e">🪝</span><b>Hook</b><small>chặn hẳn hoặc cho đi tiếp</small></div>
+      <div class="step stop-block"><span class="n">2</span><span class="e">⛔</span><b>Deny rule</b><small>chặn hẳn</small></div>
+      <div class="step pass"><span class="n">3</span><span class="e">❓</span><b>Ask rule</b><small>bắt phải hỏi</small></div>
+      <div class="step"><span class="n">4</span><span class="e">🎛️</span><b>Permission mode</b><small>thiết lập quyền chung cả session</small></div>
+      <div class="step stop-run"><span class="n">5</span><span class="e">✅</span><b>Allow rule</b><small>cho chạy luôn</small></div>
+      <div class="step" style="border-color:var(--pur)"><span class="n">cuối</span><span class="e">📞</span><b>canUseTool</b><small>chỉ được hỏi khi chưa bước nào cho chạy hay chặn</small></div>
+    </div>
+    <div class="mnemo"><div class="t">Thứ tự: "HỔ ĐÓI ĂN MỰC, AI CHO?" 🐯 <span class="tag">🔁 Đã gặp ở Domain 1</span></div><div class="q">Hook · Deny rule · Ask rule · Mode · Allow rule · CanUseTool</div></div>
+    <div class="trap"><b class="h">⚠️ Lỗ hổng:</b> nếu một <b>allow rule</b> hay <b>permission mode</b> đã cho qua, callback <b>không bao giờ thấy</b> lời gọi đó → tool nguy hiểm nên chặn bằng <b>deny rule hoặc hook riêng</b>, đừng chỉ trông vào callback.</div>
+  </div>
+  <div class="card sorter" id="sortRisk"><h3>🎮 Tool này thuộc đèn nào?</h3></div>
+</section>
+
+<section id="a5">
+  <div class="ch"><div class="num">A5</div><h2>Dọn hộp đồ nghề 🧰<small>64 tool → 8 tool chính + tool search</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: sau 3 tháng, bọc gần như mọi endpoint thành tool: <b>64 tool</b>. Nhiều tool na ná (<code>baohanh_tra_phieu</code>, <code>baohanh_tra_phieu_theo_sdt</code>, <code>baohanh_xem_phieu_chi_tiet</code>), tool linh kiện và lịch hẹn đặt tên tuỳ hứng. Agent chọn nhầm, định nghĩa tool chiếm phần lớn context mỗi request</h3>
+    <p>🚫 Nhiều tool hơn ≠ agent tốt hơn. Vượt khoảng <b>30–50 tool</b> là Claude bắt đầu chọn đúng tool kém đi. Đội áp 4 cách, còn <b>8 tool chính luôn nạp sẵn</b>.</p>
+    <div class="mnemo"><div class="t">4 cách gom bộ tool: "TỤM · TIỀN · TÁCH · TÌM" (4 chữ T)</div><div class="q">🤝 <b>TỤM</b> tool liên quan: một tool có tham số <code style="color:#a0145a">action</code>; viết theo việc khách cần, không bọc từng endpoint<br>🏷️ <b>TIỀN</b> tố theo dịch vụ (namespacing): <code style="color:#a0145a">baohanh_</code>, <code style="color:#a0145a">linhkien_</code>, <code style="color:#a0145a">lichhen_</code><br>✂️ <b>TÁCH</b> bạch: mỗi tool một việc rõ ràng, không trùng việc tool khác<br>🔍 <b>TÌM</b> khi cần: tool ít dùng đặt <code style="color:#a0145a">defer_loading: true</code>, tool search nạp khi cần</div></div>
+    <div class="flow">
+      <div class="node n-bad">😵 64 tool nạp sẵn<small>chọn nhầm, phình context</small></div><div class="arrow">→</div>
+      <div class="node n-ok">⭐ 8 tool chính<small>luôn nạp sẵn</small></div><div class="arrow">+</div>
+      <div class="node n-hook">🔍 tool_search<small>luôn nạp, tìm và nạp 3–5 tool khi cần</small></div><div class="arrow">+</div>
+      <div class="node">💤 tool ít dùng<small>defer_loading: true</small></div>
+    </div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔍</span><b>tool search</b></div><div class="b">Một <b>server tool</b> giúp Claude tìm trong danh sách tool. Claude tự tìm, nạp khoảng <b>3–5 tool</b> cần cho việc đang làm.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📉</span><b>Tiết kiệm bao nhiêu?</b></div><div class="b">Bộ tool của 5 dịch vụ (GitHub, Slack, Sentry, Grafana, Splunk): thường giảm <b>hơn 85%</b> số token định nghĩa tool.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⚓</span><b>Luật bắt buộc</b></div><div class="b">Bộ tool phải còn <b>ít nhất một tool không đặt defer_loading</b>, thường chính là tool search.</div></div></div>
+    </div>
+    <div class="card" style="background:var(--card2)"><b>📊 Sửa xong thì theo dõi số liệu gọi tool</b>
+      <ul>
+        <li>🔁 Agent <b>gọi lặp lại cùng một tool</b> nhiều lần → có thể <b>phân trang / giới hạn kết quả</b> chưa hợp lý.</li>
+        <li>❗ Nhiều <b>lỗi do sai tham số</b> → có thể <b>mô tả chưa rõ</b> hoặc <b>thiếu ví dụ</b>.</li>
+      </ul></div>
+    <div class="pick"><b class="h">💡 Ý CHÍNH 8.1:</b> Claude chỉ thấy tên, mô tả, schema và kết quả. Gọi sai tham số → sửa <b>mô tả + schema</b>. Đọc nhầm kết quả → sửa <b>cách trả kết quả</b>. Chọn nhầm tool → <b>gom bộ tool</b>. Tác dụng phụ không hoàn tác được → code <b>dừng chờ người duyệt</b> trước khi chạy.</div>
+    <div class="mnemo"><div class="t">Câu thần chú 8.1</div><div class="q">"Sai THAM sửa NHÃN 🏷️ · Nhầm KẾT sửa HỘP CƠM 🍱 · Nhầm TOOL dọn HỘP ĐỒ 🧰 · Tool PHÁ thì ĐÈN ĐỎ 🔴"</div></div>
+  </div>
+</section>
+
+<!-- ############################## 8.2 ############################## -->
+<div class="part p82" id="p82"><span class="em">🏋️🔌</span><h2>8.2 · CHUỖI PHÒNG TẬP</h2>
+<p>Dựng MCP server với tool, resource, prompt · chọn stdio hay HTTP · xác thực · nối vào Claude Code, Agent SDK, Messages API</p>
+<p class="sg" style="color:#f3dcff">Bối cảnh: <b>25 phòng tập</b> ở TP.HCM, khoảng <b>40.000 hội viên</b>. Anh Nam dựng MCP server <code>phong-tap</code> bằng <b>Python SDK của MCP</b> cho 3 ứng dụng: ① đội dev dùng <b>Claude Code</b> trên laptop (và cuối tháng soạn đợt tin nhắc gia hạn cho chị Linh, quản lý vận hành, duyệt) · ② agent chăm sóc hội viên bằng <b>Agent SDK</b> trên <b>3 máy chủ</b>, trả lời Zalo · ③ khung chat website gọi <b>Messages API</b>, bảng giá chép thẳng vào system prompt.</p></div>
+
+<section id="b1">
+  <div class="ch"><div class="num">B1</div><h2>Toà nhà, ống nước và 3 loại đồ 🏢<small>Host · client · server · tool / resource / prompt</small></h2></div>
+  <div class="card">
+    <p>🔌 <b>MCP (Model Context Protocol)</b> = giao thức mở để ứng dụng AI nối với tool và dữ liệu bên ngoài. Viết <b>một lần</b> thành MCP server → dùng được ở mọi ứng dụng biết nói MCP (Claude Code, Agent SDK, Messages API), thay vì viết tích hợp riêng cho từng ứng dụng.</p>
+    <p>📝 Trong đề: <b>MCP Server Development and Integration</b> (building, deploying, and integrating an MCP server into Claude applications and workflows), gồm 3 việc: <span class="chip c-pur">resources, tools, and prompts</span><span class="chip c-blu">choice of transport: stdio or HTTP</span><span class="chip c-red">authentication</span>. Đề hay kể server chạy sai chỗ, thiếu xác thực, hay không hiện ở một ứng dụng → hỏi sửa ở <b>server</b> hay ở <b>cách nối</b>.</p>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏢</span><b>Host</b></div><div class="b">Ứng dụng người dùng làm việc cùng, vd Claude Code. Bên trong chứa các client.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🚿</span><b>Client</b></div><div class="b">Nằm trong host. <b>Mỗi client nối với đúng một server</b> (một ống nước một vòi).</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏭</span><b>Server</b></div><div class="b">Cung cấp tool và dữ liệu. <b>Không thấy</b> cuộc trò chuyện, cũng <b>không thấy</b> các server khác.</div></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>💥 Vụ án: bản đầu có 4 tool <code>tra_lich_lop</code>, <code>dat_cho</code>, <code>huy_cho</code>, <code>soan_tin_gia_han</code>. Một tuần sau, chị Linh thấy khoảng <b>30%</b> cuộc trò chuyện có đoạn nhắc gia hạn chen vào, kể cả khi hội viên chỉ hỏi giờ mở cửa</h3>
+    <p>Nguyên nhân: model thấy <code>soan_tin_gia_han</code> trong danh sách tool, đọc mô tả "dùng khi cần nhắc hội viên gia hạn", rồi <b>tự quyết định gọi</b>.</p>
+    <table>
+      <tr><th>Loại</th><th>Ai quyết định khi nào dùng</th><th>Dùng cho</th><th>Ở phong-tap</th></tr>
+      <tr><td>🔧 <b>Tool</b></td><td><b>Model</b> (model-controlled): tự thấy, tự gọi</td><td>Hành động hay tra cứu cần tham số</td><td><code>tra_lich_lop</code>, <code>dat_cho</code>, <code>huy_cho</code></td></tr>
+      <tr><td>📚 <b>Resource</b></td><td><b>Ứng dụng</b> (application-driven): chọn đưa dữ liệu nào vào context</td><td>Dữ liệu <b>chỉ để đọc</b>, mỗi resource một <b>URI</b> riêng</td><td><code>bang-gia://hien-hanh</code>, <code>noi-quy://chung</code></td></tr>
+      <tr><td>💌 <b>Prompt</b></td><td><b>Người dùng</b> (user-controlled): chủ động chọn</td><td>Mẫu tin nhắn hay quy trình có tham số</td><td><code>soan_tin_gia_han</code></td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Ba loại theo "ai bấm nút": "GẤU BẤM · APP BƯNG · NGƯỜI GÕ"</div><div class="q">🔧 Tool = 🐻‍❄️ Gấu tự bấm · 📚 Resource = 🍽️ App bưng lên bàn (chỉ để đọc, có URI) · 💌 Prompt = 🙋 Người gõ lệnh /</div></div>
+    <ul>
+      <li>✅ Anh Nam chuyển tin gia hạn thành <b>prompt</b>. Trong Claude Code nó hiện thành lệnh <code>/mcp__phong-tap__soan_tin_gia_han</code>, chỉ dùng khi có người gõ. Agent chăm sóc không còn thấy nó trong danh sách tool → hết chen tin gia hạn.</li>
+      <li>📚 Thêm 2 resource cho đội dev (bảng giá, nội quy: ít đổi, chỉ đọc). Trong Claude Code gõ <b>@</b> để chọn như chọn file: <code>@phong-tap:bang-gia://hien-hanh</code>.</li>
+      <li>🪧 Ba tool còn lại do model tự quyết gọi → mô tả phải nói rõ <b>khi nào nên gọi</b>.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🐍 Python SDK tự sinh định nghĩa tool từ <b>type hint + docstring</b></h3>
+<pre><span class="k">from</span> mcp.server <span class="k">import</span> <span class="hl">MCPServer</span>
+<span class="k">from</span> mcp.server.mcpserver.exceptions <span class="k">import</span> <span class="hl">ToolError</span>
+mcp = MCPServer(<span class="s">"phong-tap"</span>)
+
+<span class="hl">@mcp.tool()</span>
+<span class="k">async def</span> <span class="f">dat_cho</span>(ma_hoi_vien: str, ma_lop: str) -> str:
+    <span class="s">"""Đặt một chỗ trong lớp cho hội viên. <span class="hl">Chỉ gọi khi</span> hội viên đã chọn đúng lớp và xác nhận.
+    Args: ma_hoi_vien: vd HV-102938 · ma_lop: lấy từ kết quả tra_lich_lop, vd YOGA-Q3-0715"""</span>
+    ...
+    <span class="k">if</span> lop_da_day:
+        <span class="k">raise</span> <span class="hl">ToolError</span>(<span class="s">"Lớp đã đủ chỗ. Gọi tra_lich_lop để tìm lớp khác cùng khung giờ."</span>)</pre>
+    <ul>
+      <li>🧯 <code>ToolError</code> về tới model dưới dạng kết quả tool có <b><code>isError: true</code></b> kèm lời nhắn bước tiếp theo, <b>thay vì exception thô</b> làm hỏng lời gọi. (Cùng tinh thần <code>is_error</code> ở 8.1.)</li>
+      <li>📛 Đề cũ có thể gọi là <b>FastMCP</b>; hiện nay Python SDK dùng <b><code>MCPServer</code></b> (<code>from mcp.server import MCPServer</code>).</li>
+    </ul>
+  </div>
+  <div class="card sorter" id="sortPrim"><h3>🎮 Khả năng này nên là tool, resource hay prompt?</h3></div>
+</section>
+
+<section id="b2">
+  <div class="ch"><div class="num">B2</div><h2>Gọi với qua vách 📢 hay gọi điện thoại 📞<small>stdio vs Streamable HTTP</small></h2></div>
+  <div class="card">
+    <div class="vs">
+      <div class="fighter f-robot"><span class="em">📢</span><h3>stdio</h3><p>Client <b>tự khởi chạy server thành subprocess</b> trên <b>cùng máy</b>. Hai bên nói qua <b>stdin / stdout</b>. Mỗi message là một message <b>JSON-RPC</b> (định dạng MCP dùng), nằm gọn <b>trên một dòng</b>. Credential qua <b>biến môi trường</b>.</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-bear"><span class="em">📞</span><h3>Streamable HTTP</h3><p>Server chạy ở <b>địa chỉ mạng riêng</b>. Client gửi mỗi message bằng một <b>HTTP POST</b> tới <b>cùng một endpoint MCP</b>. Xác thực <b>OAuth 2.1, Bearer token</b>. (Transport cũ <b>HTTP+SSE</b> đã <b>deprecated</b> → server mới dùng Streamable HTTP.)</p></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"CÙNG NHÀ thì GỌI VỚI qua vách 📢 (stdio) · KHÁC NHÀ thì GỌI ĐIỆN 📞 (Streamable HTTP)"<br><span style="font-size:15px">SSE = "Sắp Sửa Ế" → đã deprecated 🪦</span></div></div>
+    <p>🧑‍💻 Lúc phát triển: Claude Code và server cùng một laptop → <b>stdio</b>, không cần mở cổng mạng hay dựng máy chủ:</p>
+<pre>claude mcp add <span class="hl">--transport stdio</span> phong-tap <span class="hl">--</span> uv run server.py</pre>
+  </div>
+  <div class="card"><h3>💥 Vụ án tháng 2: anh Nam thêm một dòng <code>print()</code> vào <code>dat_cho</code> để xem tham số. Từ đó <code>/mcp</code> (lệnh xem trạng thái MCP server) báo phong-tap lỗi, lời gọi tool nào cũng hỏng</h3>
+    <div class="flow">
+      <div class="node n-ok">🚰 stdout<small>CHỈ dành cho message MCP (JSON-RPC)</small></div><div class="arrow">+</div>
+      <div class="node n-bad">🧋 print("debug...")<small>chen vào giữa các message</small></div><div class="arrow">→</div>
+      <div class="node n-bad">💥 client đọc hỏng</div>
+    </div>
+    <ul>
+      <li>✅ Server stdio phải ghi log ra <b>stderr</b>, vd bằng module <code>logging</code> của Python.</li>
+      <li>🌐 Server HTTP <b>không gặp</b> chuyện này: message đi trong HTTP response, không qua stdout.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"stdout là ỐNG NƯỚC SẠCH 🚰 · print() là đổ trà sữa vào ống 🧋 · log thì đổ vào ống CỐNG stderr 🕳️"</div></div>
+  </div>
+  <div class="card"><h3>🚚 Cũng tháng 2: chuyển agent và khung chat sang một bản Streamable HTTP tại <code>https://mcp.phongtap.vn/mcp</code></h3>
+    <div class="grid g2">
+      <div class="trap"><b class="h">😩 stdio trên 3 máy chủ của agent</b><br>Vẫn chạy được, nhưng = <b>3 bản server riêng</b>, mỗi bản giữ <b>một credential</b> vào hệ thống hội viên, sửa server phải <b>triển khai lại 3 nơi</b>.</div>
+      <div class="pick"><b class="h">😎 Một server HTTP dùng chung</b><br>Chỉ <b>một bản để sửa</b>, <b>một chỗ</b> cấp quyền cho từng ứng dụng.</div>
+    </div>
+    <p>🌍 Khung chat thì <b>không có lựa chọn khác</b>: MCP connector của Messages API nối qua mạng → chỉ nối được <b>server HTTP công khai</b>, không nối được server stdio.</p>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: đội dev dùng Claude Code trên laptop để thử MCP server đang viết, server chạy ngay trên laptop đó</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Dùng HTTP vì tốt hơn stdio mọi trường hợp</b><br><i>(HTTP is preferable to STDIO in any context)</i><br>HTTP cần khi client và server ở hai nơi. Cùng máy thì chỉ bắt mở thêm cổng mạng không cần thiết.</div>
+      <div class="trap"><b class="h">❌ Chạy song song stdio và HTTP cho chắc</b><br><i>(STDIO and HTTP simultaneously for redundancy)</i><br>Hai bản chạy song song chỉ thêm cấu hình phải giữ cho khớp, không làm ổn hơn.</div>
+      <div class="trap"><b class="h">❌ Cho Claude Code polling server qua HTTP</b><br><i>(HTTP polling against the MCP server)</i><br>MCP đã có transport chuẩn để trao đổi message, không cần chốc chốc hỏi lại.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> <b>stdio</b>, vì client và server cùng một máy, không cần dựng mạng.</div>
+  </div>
+  <div class="card sorter" id="sortTransport"><h3>🎮 stdio hay Streamable HTTP?</h3></div>
+</section>
+
+<section id="b3">
+  <div class="ch"><div class="num">B3</div><h2>Ổ khoá cửa 🔐<small>HTTP: OAuth 2.1 + Bearer · stdio: biến môi trường + ${VAR}</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 3: bản HTTP chạy được 3 ngày thì <b>60 chỗ</b> trong các lớp <b>tối thứ sáu</b> bị huỷ cùng lúc. Server chưa yêu cầu xác thực: có người tìm ra <code>mcp.phongtap.vn/mcp</code>, gọi <code>tra_lich_lop</code> lấy danh sách lớp, rồi gọi <code>huy_cho</code> hàng loạt</h3>
+    <ul>
+      <li>🔓 Xác thực trong MCP là <b>tuỳ chọn</b>, nhưng server HTTP nào nhận request từ bên ngoài cũng <b>nên có</b>.</li>
+      <li>🎫 Transport HTTP xác thực theo <b>OAuth 2.1</b>: client lấy <b>access token</b> từ <b>authorization server</b> (dịch vụ cấp quyền), rồi gửi trong header <code>Authorization: Bearer …</code> ở <b>mỗi request</b>.</li>
+    </ul>
+    <div class="vs">
+      <div class="fighter f-robot" style="border-color:var(--red);background:#3a1226"><span class="em">🚪💨</span><h3>Sai: HTTP chưa xác thực</h3><p>Ai tìm ra địa chỉ cũng gọi được <b>mọi tool</b> → 60 chỗ bị huỷ.</p></div>
+      <div class="mid">→</div>
+      <div class="fighter f-bear" style="border-color:var(--grn);background:#0e3a2c"><span class="em">🎫🎫</span><h3>Đúng: mỗi ứng dụng một token</h3><p>🤖 <b>Agent</b> (token_agent): cả 3 tool, nhưng server chỉ cho đặt/huỷ chỗ <b>của chính hội viên đang nhắn</b>.<br>💬 <b>Khung chat</b> (token_web): <b>chỉ <code>tra_lich_lop</code></b>. Muốn đặt chỗ thì đăng nhập website, back end kiểm danh tính trước khi cho đặt.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🖥️</span><b>Claude Code + server HTTP cần OAuth</b></div><div class="b">Server hiện trong <b><code>/mcp</code></b> để bạn đăng nhập.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔑</span><b>Server dùng token cố định</b></div><div class="b">Truyền khi thêm server: <code>--header "Authorization: Bearer …"</code>.</div></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>🔑 Server stdio: KHÔNG dùng luồng OAuth, lấy credential từ <b>biến môi trường</b> client truyền vào lúc khởi chạy</h3>
+<pre><span class="c">// .mcp.json (khai MCP server cho cả dự án) — commit được, key không lọt vào git</span>
+{ <span class="s">"mcpServers"</span>: { <span class="s">"phong-tap"</span>: {
+    <span class="s">"command"</span>: <span class="s">"uv"</span>, <span class="s">"args"</span>: [<span class="s">"run"</span>, <span class="s">"server.py"</span>],
+    <span class="s">"env"</span>: {<span class="s">"PT_API_KEY"</span>: <span class="hl">"${PT_API_KEY}"</span>} } } }</pre>
+    <p>Claude Code thay <code>${PT_API_KEY}</code> bằng giá trị biến môi trường <b>lúc chạy</b>.</p>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"HTTP đeo THẺ Bearer ở cổng 🎫 · stdio giấu CHÌA trong túi biến môi trường 🔑 · .mcp.json chỉ ghi ${TÊN_CHÌA}, không bao giờ ghi chìa thật"</div></div>
+  </div>
+</section>
+
+<section id="b4">
+  <div class="ch"><div class="num">B4</div><h2>Ba ổ cắm, ba loại phích 🔌<small>Claude Code · Agent SDK · Messages API (MCP connector)</small></h2></div>
+  <div class="card"><h3>🖥️ Claude Code: 3 scope</h3>
+    <table>
+      <tr><th>Scope</th><th>Lưu ở</th><th>Tác dụng</th></tr>
+      <tr><td>🏠 <b>Local</b> (mặc định)</td><td><code>~/.claude.json</code></td><td>Chỉ dự án hiện tại</td></tr>
+      <tr><td>👥 <b>Project</b></td><td><code>.mcp.json</code> ở gốc dự án</td><td>Commit cho cả đội dùng chung</td></tr>
+      <tr><td>🙋 <b>User</b></td><td><code>~/.claude.json</code></td><td>Mọi dự án của bạn</td></tr>
+    </table>
+    <ul>
+      <li>Đội để phong-tap ở <b>project</b>. Chế độ tương tác: Claude Code <b>hỏi bạn đồng ý</b> rồi mới dùng server khai trong <code>.mcp.json</code>.</li>
+      <li>🎁 Claude Code nhận <b>đủ cả 3 loại</b>: tool (model gọi), resource (chọn bằng <b>@</b>), prompt (chạy bằng <b>/</b>).</li>
+      <li>⚖️ Một tên khai ở nhiều scope → chỉ nối <b>một lần</b>, theo scope ưu tiên cao nhất: <b>local → project → user</b>. Lấy <b>trọn định nghĩa</b>, <b>không ghép</b> mỗi scope vài trường.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Thứ tự ưu tiên scope MCP: "LÀ · PHẢI · Ừ" 🙆 (Local · Project · User)</div><div class="q">Local lì nhất, User yếu nhất · lấy TRỌN GÓI, không ghép món 🍱</div></div>
+    <h3>💥 Vụ án: một bạn gọi <code>tra_lich_lop</code> toàn nhận lịch của lớp <b>không có thật</b></h3>
+    <div class="flow">
+      <div class="node n-bad">Hồi mới vào khai phong-tap scope <b>local</b><small>trỏ tới server thử nghiệm, rồi quên</small></div><div class="arrow">→</div>
+      <div class="node n-hook"><code>claude mcp list</code><small>cảnh báo: tên này khai ở 2 scope, 2 địa chỉ khác nhau</small></div><div class="arrow">→</div>
+      <div class="node n-ok"><code>claude mcp remove phong-tap --scope local</code><small>quay về bản chung trong .mcp.json</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="trap"><b class="h">❌ Khai thêm một bản đúng ở scope user</b><br>Không tác dụng: user đứng <b>sau</b> cả local lẫn project.</div>
+      <div class="trap"><b class="h">❌ <code>claude mcp reset-project-choices</code></b><br>Chỉ xoá các lựa chọn đồng ý/từ chối đã lưu cho server trong <code>.mcp.json</code>, <b>không đụng</b> tới bản local.</div>
+    </div>
+  </div>
+  <div class="card"><h3>🤖 Agent SDK: khai trong <code>mcp_servers</code>, tên tool dạng <code>mcp__&lt;tên server&gt;__&lt;tên tool&gt;</code></h3>
+<pre>options = ClaudeAgentOptions(
+    <span class="hl">mcp_servers</span>={<span class="s">"phong-tap"</span>: {<span class="s">"type"</span>: <span class="s">"http"</span>, <span class="s">"url"</span>: <span class="s">"https://mcp.phongtap.vn/mcp"</span>,
+                               <span class="s">"headers"</span>: {<span class="s">"Authorization"</span>: f<span class="s">"Bearer {token_agent}"</span>}}},
+    <span class="hl">allowed_tools</span>=[<span class="hl">"mcp__phong-tap__tra_lich_lop"</span>, <span class="s">"mcp__phong-tap__dat_cho"</span>, <span class="s">"mcp__phong-tap__huy_cho"</span>],
+)</pre>
+    <p class="sg"><code>allowed_tools</code> = danh sách tool được chạy mà không phải hỏi; ghi đúng tên đầy đủ.</p>
+  </div>
+  <div class="card"><h3>🌐 Messages API: <b>MCP connector</b> (beta) — API tự nối tới MCP server từ xa, ứng dụng không phải viết MCP client</h3>
+<pre>response = client.beta.messages.create(
+    model=<span class="s">"claude-haiku-5-5"</span>, max_tokens=1024, messages=messages,
+    <span class="hl">mcp_servers</span>=[{<span class="s">"type"</span>: <span class="hl">"url"</span>, <span class="s">"url"</span>: <span class="s">"https://mcp.phongtap.vn/mcp"</span>, <span class="s">"name"</span>: <span class="s">"phong-tap"</span>,
+                  <span class="hl">"authorization_token"</span>: token_web}],
+    tools=[{<span class="s">"type"</span>: <span class="hl">"mcp_toolset"</span>, <span class="s">"mcp_server_name"</span>: <span class="s">"phong-tap"</span>,
+            <span class="hl">"default_config": {"enabled": False}</span>, <span class="hl">"configs": {"tra_lich_lop": {"enabled": True}}</span>}],
+    <span class="hl">betas=["mcp-client-2025-11-20"]</span>,
+)</pre>
+    <ul>
+      <li>🎛️ <code>mcp_toolset</code> trong <code>tools</code> chọn tool nào của server được bật. Khung chat chỉ bật <code>tra_lich_lop</code> → model không thấy <code>dat_cho</code>, <code>huy_cho</code>. Nhưng <b>quyền thật vẫn nằm ở token phía server</b>.</li>
+    </ul>
+    <h3>💥 Vụ án tháng 4: tăng giá gói 12 tháng, đội dev cập nhật resource <code>bang-gia://hien-hanh</code>, khung chat vẫn báo giá cũ</h3>
+    <p>MCP connector hiện <b>chỉ hỗ trợ tool call</b>, <b>không đọc resource hay prompt</b>. Khung chat vẫn trả lời theo bảng giá chép tay trong system prompt.</p>
+    <div class="pick"><b class="h">✅ Sửa:</b> thêm tool <code>tra_bang_gia</code> vào server, cấp quyền gọi cho token của khung chat, bật trong <code>mcp_toolset</code>, bỏ bảng giá khỏi system prompt. Resource <code>bang-gia://hien-hanh</code> vẫn giữ cho đội dev dùng trong Claude Code → <b>cùng một bảng giá, hai dạng</b>, mỗi dạng hợp một ứng dụng.</div>
+    <table>
+      <tr><th>Ứng dụng</th><th>Nối thế nào</th><th>Nhận được</th></tr>
+      <tr><td>🖥️ Claude Code (đội dev)</td><td>scope project, stdio, <code>uv run server.py</code></td><td>🔧 tool · 📚 resource (@) · 💌 prompt (/) — <b>đủ ba loại</b></td></tr>
+      <tr><td>🤖 Agent chăm sóc (Agent SDK, 3 máy chủ)</td><td>Streamable HTTP, OAuth, <code>token_agent</code></td><td>3 tool: tra_lich_lop, dat_cho, huy_cho</td></tr>
+      <tr><td>💬 Khung chat (Messages API)</td><td>MCP connector, HTTP công khai, <code>token_web</code></td><td>Chỉ tool: tra_lich_lop, tra_bang_gia · ❌ resource · ❌ prompt</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">MCP connector của Messages API</div><div class="q">"Connector là ông khách CHỈ BIẾT GỌI MÓN 🍜 (tool): không đọc sách (resource), không nghe kịch bản (prompt), và chỉ tới quán MỞ CỬA ra phố (HTTP công khai)"</div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: một MCP server cho 3 ứng dụng (Claude Code, agent trên máy chủ, khung chat Messages API)</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Viết server chỉ cho ứng dụng đầu tiên, mở rộng dần</b><br><i>(scope the definitions to the first application that needs it)</i><br>Mỗi lần mở rộng lại sửa định nghĩa cũ; ứng dụng sau dễ nhận tool, resource khác ứng dụng trước.</div>
+      <div class="trap"><b class="h">❌ Chỉ chạy server trên máy từng lập trình viên</b><br><i>(deploy only on individual developer machines)</i><br>Agent trên máy chủ và Messages API không nối được tới server chỉ có trên laptop.</div>
+      <div class="trap"><b class="h">❌ Bỏ MCP, mỗi ứng dụng tự tích hợp</b><br><i>(embed each data source directly in every application)</i><br>3 bản tích hợp riêng → hệ thống hội viên đổi là sửa cả 3.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> định nghĩa rõ <b>tool, resource, prompt</b>, chọn <b>transport theo nơi server chạy</b>, rồi triển khai lên <b>nơi mọi ứng dụng đều nối tới được</b>.</div>
+  </div>
+  <div class="card">
+    <div class="pick"><b class="h">🎯 TRONG ĐỀ CHỌN GÌ (MCP server): tự hỏi 3 điều</b>
+      <ol>
+        <li>🙋 <b>Ai quyết định khi nào dùng?</b> Model tự gọi → <b>tool</b> · ứng dụng đưa dữ liệu vào context → <b>resource</b> · người dùng chủ động chọn → <b>prompt</b>.</li>
+        <li>📍 <b>Server chạy ở đâu so với client?</b> Cùng máy → <b>stdio</b> (không in gì ra stdout ngoài message MCP). Khác máy, hoặc client là dịch vụ từ xa như Messages API → <b>Streamable HTTP</b>.</li>
+        <li>🔐 <b>Ai được phép gọi?</b> HTTP → <b>OAuth</b>, mỗi ứng dụng một token quyền riêng. stdio → credential qua <b>biến môi trường</b>, <code>.mcp.json</code> ghi <code>${VAR}</code>.</li>
+      </ol>
+      Ứng dụng không thấy một phần của server → xem ứng dụng đó <b>hỗ trợ gì</b>: MCP connector chỉ gọi tool, chỉ nối server HTTP công khai.</div>
+    <div class="mnemo"><div class="t">3 câu hỏi MCP: "AI BẤM · Ở ĐÂU · AI VÀO" 🙋📍🔐</div><div class="q">Ai bấm → tool / resource / prompt · Ở đâu → stdio / HTTP · Ai vào → OAuth / biến môi trường</div></div>
+  </div>
+  <div class="card sorter" id="sortConn"><h3>🎮 Khung chat dùng MCP connector của Messages API: làm được không?</h3></div>
+</section>
+
+<!-- ############################## 8.3 ############################## -->
+<div class="part p83" id="p83"><span class="em">🧊📺</span><h2>8.3 · SIÊU THỊ ĐIỆN MÁY LONG XUYÊN</h2>
+<p>Chọn built-in tool, custom tool, Skill hay MCP server <span class="again">🔁 Đã gặp ở Domain 3 (skill, plugin trong Claude Code)</span></p>
+<p class="sg" style="color:#dcffd6">Bối cảnh: chuỗi <b>60 siêu thị</b> điện máy miền Tây, trụ sở Long Xuyên. Nhóm phân tích <b>8 người</b> do chị Diễm phụ trách. Anh Hiếu (nhóm nền tảng) dựng trợ lý bằng <b>Claude Agent SDK</b>: đọc CSV doanh số mỗi ngày, lập báo cáo tuần cho ban giám đốc theo mẫu riêng. Số tồn nằm trong hệ thống kho nội bộ, chỉ gọi qua <b>REST API</b>. Nhóm nền tảng còn sở hữu <b>CRM</b> khách hàng thân thiết, đang được <b>4 ứng dụng của 4 nhóm</b> cùng gọi.</p></div>
+
+<section id="c1">
+  <div class="ch"><div class="num">C1</div><h2>Nhà · Chủ · Cửa 🏠👤🚪<small>3 câu hỏi so 4 cơ chế</small></h2></div>
+  <div class="card">
+    <p>📝 Trong đề: <b>Capability Mechanism Selection</b>: nhìn một use case, cân nhắc <span class="chip c-blu">built-in tools</span><span class="chip c-yel">custom tools</span><span class="chip c-grn">Skills</span><span class="chip c-pur">MCP servers</span>, chọn một và <b>giải thích vì sao</b> (justifying the selection). Phần giúp Claude làm được việc gọi là <b>"khả năng" (capability)</b>. Cách nào cũng chạy được → điều cần cân nhắc là cách nào <b>hợp</b>.</p>
+    <div class="mnemo"><div class="t">3 câu hỏi: "NHÀ ở đâu · CHỦ là ai · Gấu vào CỬA nào" 🏠👤🚪</div><div class="q">🏠 Khả năng phải nằm ở đâu? <i style="font-size:14px">(where the capability must live: code ứng dụng, máy chủ Anthropic, thư mục file, dịch vụ riêng)</i><br>👤 Ai bảo trì? <i style="font-size:14px">(who maintains it: Anthropic, đội bạn, nhóm khác trong công ty, bên làm dịch vụ ngoài)</i><br>🚪 Claude tìm ra và gọi thế nào? <i style="font-size:14px">(how Claude discovers and invokes it: đầu session thấy gì, lúc nào chi tiết mới vào context)</i></div></div>
+    <table>
+      <tr><th>Cơ chế</th><th>🏠 Nằm ở đâu</th><th>👤 Ai bảo trì</th><th>🚪 Claude tìm ra và gọi thế nào</th></tr>
+      <tr><td>🔨 <b>Built-in tool</b></td><td>Sẵn trong Agent SDK (Read, Bash, Grep…), hay chạy trên máy chủ Anthropic (web_search, code_execution)</td><td>Anthropic</td><td>Có sẵn trong danh sách tool. Tool chạy trên máy chủ Anthropic thì ứng dụng chỉ cần bật, response trả về khối <code>server_tool_use</code></td></tr>
+      <tr><td>🥤 <b>Custom tool</b></td><td>Trong code ứng dụng của bạn</td><td>Đội viết ứng dụng</td><td>Đọc tên + mô tả để quyết định, gọi bằng khối <code>tool_use</code> kèm tham số, code bạn chạy rồi trả kết quả</td></tr>
+      <tr><td>📘 <b>Skill</b></td><td>Thư mục có <code>SKILL.md</code>, kèm script và tài liệu</td><td>Người nắm quy trình hay kiến thức đó</td><td>Đầu session chỉ nạp tên + mô tả; nội dung SKILL.md nạp khi việc khớp mô tả</td></tr>
+      <tr><td>🚰 <b>MCP server</b></td><td>Process hay dịch vụ riêng, nói giao thức MCP</td><td>Nhóm sở hữu hệ thống, hay bên làm ra server</td><td>Ứng dụng nối tới server, nhận danh sách tool; Claude gọi như mọi tool khác</td></tr>
+    </table>
+    <ul>
+      <li>🤝 Bốn cơ chế <b>không loại trừ nhau</b>, một ứng dụng thường dùng cả bốn. Built-in, custom tool, MCP server cho Claude <b>làm được</b> việc mới (đọc dữ liệu, gọi hệ thống). Skill cho Claude <b>biết cách</b> làm theo quy trình, kiến thức riêng của đội.</li>
+    </ul>
+    <div class="flow">
+      <div class="node">❓ Built-in đã làm được chưa?<small>đọc file, chạy lệnh, tìm web</small></div><div class="arrow">→ có →</div><div class="node n-ok">🔨 Built-in tool</div>
+    </div>
+    <div class="flow">
+      <div class="node">❓ Kiến thức / quy trình,<br>không phải gọi hệ thống?</div><div class="arrow">→ đúng →</div><div class="node n-ok">📘 Skill</div>
+    </div>
+    <div class="flow">
+      <div class="node">❓ Nhiều ứng dụng cùng dùng,<br>hay dịch vụ ngoài đã có MCP server?</div><div class="arrow">→ đúng →</div><div class="node n-ok">🚰 MCP server do bên sở hữu bảo trì</div>
+    </div>
+    <div class="flow">
+      <div class="node">Còn lại: hệ thống chỉ ứng dụng của bạn dùng</div><div class="arrow">→</div><div class="node n-ok">🥤 Custom tool<small>Agent SDK: đăng ký qua create_sdk_mcp_server</small></div>
+    </div>
+    <div class="mnemo"><div class="t">Vè chọn cơ chế 🎤</div><div class="q">"Có SẴN thì XÀI 🔨 · Là KIẾN THỨC thì SKILL 📘 · CẢ XÓM dùng thì MCP 🚰 · MỘT NHÀ thì TỰ CHẾ 🥤"</div></div>
+  </div>
+  <div class="card sorter" id="sortMech"><h3>🎮 Nhu cầu này chọn cơ chế nào?</h3></div>
+</section>
+
+<section id="c2">
+  <div class="ch"><div class="num">C2</div><h2>Đừng tự đúc lại cái búa 🔨<small>Dùng built-in tool trước khi tự viết</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tuần đầu: anh Hiếu viết 2 custom tool <code>doc_csv</code> (đọc file) và <code>chay_lenh</code> (chạy shell) — làm lại đúng việc của <b>Read</b> và <b>Bash</b>. <code>chay_lenh</code> không có permission theo từng lệnh → không giới hạn được chỉ chạy script phân tích. Mất <b>2 ngày</b> sửa lỗi của chính 2 tool này</h3>
+    <ul>
+      <li>🧰 Agent SDK có sẵn <b>Read, Edit, Bash, Glob, Grep</b>: Anthropic bảo trì, nằm sẵn trong cơ chế permission của SDK.</li>
+      <li>✅ Bỏ 2 custom tool, dùng <b>Read</b> và <b>Grep</b>, chỉ cho Bash chạy script trong <code>scripts/</code> bằng luật <code>Bash(python scripts/*)</code>.</li>
+      <li>🌐 Gọi thẳng <b>Messages API</b> (không SDK): nguyên tắc vẫn vậy. Anthropic công bố sẵn schema cho <code>bash</code>, <code>text_editor</code>, <code>memory</code>, <code>computer</code> → Claude gọi đúng hơn tool tự định nghĩa, nhưng <b>ứng dụng vẫn phải tự chạy</b>. Còn <code>web_search</code>, <code>web_fetch</code>, <code>code_execution</code>, <code>tool_search</code> chạy hẳn trên máy chủ Anthropic → <b>chỉ cần bật</b>. <span class="again">🔁 giống A3</span></li>
+      <li>🧩 Chỉ tự viết tool khi built-in <b>thiếu đúng phần bạn cần</b>. Kể cả khi đó, xem built-in có <b>mở rộng</b> được không rồi mới viết riêng.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Đúc lại búa mất 2 ngày, búa của hãng có sẵn khoá an toàn 🔨🔒"</div></div>
+  </div>
+</section>
+
+<section id="c3">
+  <div class="ch"><div class="num">C3</div><h2>Cắm ống hút riêng vào kho 🥤<small>Hệ thống nội bộ, chưa có MCP server, chỉ một ứng dụng dùng → custom tool</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 2: chị Diễm hỏi "tủ lạnh Inverter 320 lít còn bao nhiêu cái ở Châu Đốc". Kho chưa có MCP server hay SDK. Anh Hiếu thử viết Skill mô tả cấu trúc dữ liệu kho và mã sản phẩm, <b>không kèm script gọi API</b> → Claude trả những con số <b>nghe hợp lý mà không lấy từ đâu cả</b></h3>
+    <p>📘 Skill cho Claude biết dữ liệu <b>trông thế nào</b>, không cho Claude <b>đọc được dữ liệu thật</b>.</p>
+<pre><span class="k">from</span> claude_agent_sdk <span class="k">import</span> <span class="hl">tool</span>, <span class="hl">create_sdk_mcp_server</span>, ClaudeAgentOptions
+
+<span class="hl">@tool</span>(<span class="s">"tra_ton_kho"</span>, <span class="s">"Tra số tồn của một mã sản phẩm tại một siêu thị. Dùng khi cần số tồn thật, không ước lượng."</span>,
+      {<span class="s">"ma_sp"</span>: str, <span class="s">"ma_sieu_thi"</span>: str})
+<span class="k">async def</span> <span class="f">tra_ton_kho</span>(args):
+    so_ton = <span class="k">await</span> kho_api.get(f<span class="s">"/ton/{args['ma_sp']}/{args['ma_sieu_thi']}"</span>)   <span class="c"># client HTTP tới REST API kho</span>
+    <span class="k">return</span> {<span class="s">"content"</span>: [{<span class="s">"type"</span>: <span class="s">"text"</span>, <span class="s">"text"</span>: f<span class="s">"Còn {so_ton} cái"</span>}]}
+
+kho = <span class="hl">create_sdk_mcp_server</span>(name=<span class="s">"kho"</span>, version=<span class="s">"1.0.0"</span>, tools=[tra_ton_kho])
+options = ClaudeAgentOptions(mcp_servers={<span class="s">"kho"</span>: kho}, <span class="hl">permission_mode="dontAsk"</span>,
+    allowed_tools=[<span class="hl">"mcp__kho__tra_ton_kho"</span>, <span class="s">"Read"</span>, <span class="s">"Grep"</span>, <span class="s">"Bash(python scripts/*)"</span>])</pre>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📦</span><b>MCP server in-process</b></div><div class="b"><code>create_sdk_mcp_server</code> gói tool vào một MCP server chạy <b>ngay trong process</b> của ứng dụng. Chỉ là cách SDK đóng gói, <b>không phải dịch vụ chạy riêng</b> → tool vẫn là code của ứng dụng.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙅</span><b>dontAsk + allowed_tools</b></div><div class="b"><code>allowed_tools</code>: lời gọi chạy luôn không phải hỏi. Ở <b>dontAsk</b>, lời gọi ngoài danh sách mà cần duyệt thì <b>bị từ chối</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔍</span><b>Tool search mặc định</b></div><div class="b">Agent SDK bật tool search <b>mặc định</b>: đầu session Claude chỉ thấy <b>tên tool</b> trong danh sách gọn, schema đầy đủ nạp khi cần. Đọc mô tả để quyết định, gọi bằng <code>tool_use</code>.</div></div></div>
+    </div>
+    <p class="sg">Theo 3 câu hỏi: 🏠 nằm trong code trợ lý · 👤 nhóm nền tảng bảo trì · 🚪 tên trong danh sách gọn, mô tả quyết định gọi.</p>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: đọc số tồn trong hệ thống kho chỉ gọi qua REST API nội bộ, chưa có MCP server hay SDK (đề cũ: hệ thống <b>sổ cái</b>)</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Viết Skill mô tả cấu trúc dữ liệu, để Claude tự suy ra</b><br><i>(write a Skill that documents the schema and expects Claude to reason from memory)</i><br>Skill không có dữ liệu thật → Claude chỉ <b>đoán</b>.</div>
+      <div class="trap"><b class="h">❌ Cho Claude dùng WebFetch gọi thẳng API</b><br><i>(rely on the built-in WebFetch tool)</i><br>WebFetch là tool có sẵn để đọc web, không phải tool viết riêng cho API nội bộ.</div>
+      <div class="trap"><b class="h">❌ Tìm MCP server cộng đồng gần giống</b><br><i>(search for a community MCP server)</i><br>Hệ thống kho công ty tự làm → không có server cộng đồng nào hỗ trợ.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> viết <b>custom tool</b> gọi REST API nội bộ, đăng ký qua một <b>MCP server in-process</b>.</div>
+  </div>
+</section>
+
+<section id="c4">
+  <div class="ch"><div class="num">C4</div><h2>Sách dạy nấu của đội 📘<small>Quy trình và kiến thức → Skill, nạp dần (progressive disclosure)</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: báo cáo tuần theo quy trình riêng (doanh thu thuần = sau khi trừ hàng khách trả lại <b>trong vòng 7 ngày</b>, so <b>cùng kỳ năm trước</b>, <b>mỗi miền một bảng</b>, biểu đồ vẽ bằng <code>ve_bieu_do.py</code> cho đúng màu công ty). Từ tháng 1 anh Hiếu dán cả quy trình, khoảng <b>6.000 token</b>, vào system prompt</h3>
+    <div class="grid g2">
+      <div class="trap"><b class="h">😩 Hậu quả</b><br>Mọi câu hỏi đều mang 6.000 token, kể cả câu nhanh "doanh số hôm qua ở Long Xuyên bao nhiêu". Hai người trong nhóm mỗi người giữ <b>một bản quy trình hơi khác nhau</b> trong prompt riêng.</div>
+      <div class="pick"><b class="h">✅ Tháng 3: chuyển thành Skill</b><br><code>.claude/skills/bao-cao-tuan/</code> trong repo trợ lý: <code>SKILL.md</code> (phần chính ~<b>3.500 token</b>) + <code>cong-thuc.md</code> (bảng công thức từng ngành hàng) + <code>scripts/ve_bieu_do.py</code>.</div>
+    </div>
+    <ul>
+      <li>⚙️ Agent SDK tìm Skill trong <code>.claude/skills/</code> khi nạp cấu hình từ file dự án, tức khi <code>setting_sources</code> có <code>"project"</code>, như ở cấu hình mặc định.</li>
+    </ul>
+    <table>
+      <tr><th>Mức</th><th>Khi nào nạp</th><th>Tốn bao nhiêu context</th></tr>
+      <tr><td>1️⃣ <code>name</code> + <code>description</code> trong frontmatter</td><td>Luôn có, từ đầu session</td><td>Khoảng <b>100 token</b> mỗi Skill</td></tr>
+      <tr><td>2️⃣ Phần thân <code>SKILL.md</code></td><td>Khi Claude thấy việc khớp description</td><td><b>Dưới 5.000 token</b></td></tr>
+      <tr><td>3️⃣ File và script kèm theo</td><td>Khi cần</td><td>File chỉ nạp khi Claude đọc. Script chạy bằng bash, <b>chỉ output</b> vào context</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Skill = cuốn sách nấu 3 tầng 📘</div><div class="q">📕 BÌA (~100 token, luôn thấy) → 📖 RUỘT (&lt; 5.000, mở khi đúng món) → 🍳 PHỤ LỤC + máy xay (file đọc khi cần, script chỉ nhả kết quả)<br><span style="font-size:15px">Câu nhanh giờ chỉ mang ~100 token thay vì 6.000</span></div></div>
+    <ul>
+      <li>🪧 Claude quyết dùng Skill dựa trên <b>description</b> → mô tả nói cả <b>làm gì</b> lẫn <b>khi nào dùng</b>, vd "Lập báo cáo doanh số tuần cho ban giám đốc. Dùng khi được yêu cầu báo cáo tuần hay so sánh với cùng kỳ."</li>
+      <li>👤 Người viết và sửa Skill: <b>nhóm chị Diễm</b> (nắm quy trình). Thư mục trong repo → cả nhóm dùng <b>chung một bản</b>.</li>
+    </ul>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🖥️🌐</span><b>Skill trong Claude Code</b></div><div class="b">Dùng được <b>mạng</b> như mọi chương trình khác trên máy.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📦🚫🌐</span><b>Skill tải lên Claude API</b></div><div class="b">Chạy trong <b>container không có mạng</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔄❌</span><b>Đồng bộ?</b></div><div class="b">Skill <b>không tự đồng bộ</b> giữa các nơi: Skill trong repo không tự có trên claude.ai hay trên API.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="c5">
+  <div class="ch"><div class="num">C5</div><h2>Một vòi nước chung cho cả xóm 🚰<small>Hệ thống nhiều ứng dụng cùng dùng → MCP server do chủ hệ thống bảo trì</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 4: CRM đổi field <code>hang_the</code> → <code>hang_thanh_vien</code>. 4 ứng dụng (trợ lý phân tích, bot chăm sóc khách, công cụ marketing, app bán hàng) mỗi nhóm tự viết một <code>tra_khach_hang</code>. Chỉ app bán hàng sửa ngay; 3 ứng dụng kia trả sai hạng thành viên <b>gần một tuần</b></h3>
+    <div class="vs">
+      <div class="fighter f-robot" style="border-color:var(--red);background:#3a1226"><span class="em">🥤🥤🥤🥤</span><h3>Sai: 4 custom tool riêng</h3><p>CRM đổi một field → <b>4 chỗ phải sửa</b>, mỗi nhóm tự phát hiện lỗi.</p></div>
+      <div class="mid">→</div>
+      <div class="fighter f-bear" style="border-color:var(--grn);background:#0e3a2c"><span class="em">🚰</span><h3>Đúng: MCP server <code>crm</code></h3><p>Nhóm nền tảng (chủ CRM) dựng, chạy qua <b>HTTP có xác thực</b>, 4 ứng dụng nối tới → <b>1 chỗ phải sửa</b>.</p></div>
+    </div>
+    <ul>
+      <li>📉 Như custom tool, tool của MCP server chỉ hiện <b>tên</b> ở đầu session, schema đầy đủ nạp khi cần → nối thêm server không làm context phình bao nhiêu.</li>
+      <li>🧩 Dịch vụ bên ngoài như <b>Jira</b>: nối <b>MCP server có sẵn</b> của dịch vụ đó thay vì tự viết → bảo trì thuộc về bên làm ra nó.</li>
+      <li>🤝 Kết hợp: server <code>crm</code> cho Claude <b>gọi được</b> CRM, còn một <b>Skill</b> của nhóm chăm sóc khách hướng dẫn <b>cách đọc lịch sử mua hàng và xếp hạng khách</b> theo luật công ty.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"4 nhà 4 cái giếng 🥤 → nước đổi màu phải múc lại 4 lần · 1 vòi nước máy 🚰 → công ty nước sửa 1 chỗ"</div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: 4 ứng dụng dùng chung khả năng tra CRM, và muốn các nhóm xếp hạng khách theo cùng một quy trình. Khi nào Skill, khi nào MCP server?</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Skill và MCP server như nhau, dùng cái nào cũng được</b><br><i>(equivalent extension mechanisms that can be used interchangeably)</i><br>Skill đóng gói <b>hướng dẫn, script, dữ liệu</b> để Claude nạp khi cần. MCP server cung cấp <b>tool, resource, prompt</b> theo giao thức chuẩn. Hai bài toán khác nhau.</div>
+      <div class="trap"><b class="h">❌ Chọn cái mới nhất hay quen tay nhất</b><br><i>(the newest available option, the most familiar to the team)</i><br>Mới hay quen không cho biết khả năng nên nằm đâu và ai bảo trì.</div>
+      <div class="trap"><b class="h">❌ Chọn cái dễ làm nhất lúc này</b><br><i>(the easiest to build)</i><br>4 custom tool riêng là dễ nhất lúc đầu, và chính là lý do 4 ứng dụng lệch nhau khi CRM đổi.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> <b>MCP server crm</b> để gọi CRM (nhiều ứng dụng dùng, chủ CRM bảo trì) + <b>Skill</b> cho quy trình xếp hạng khách (kiến thức của nhóm chăm sóc khách).</div>
+    <div class="mnemo"><div class="t">Cờ đỏ của đáp án sai: "MỚI · QUEN · DỄ" = "MÙ QUÁNG DỄ DÃI" 🙈🚩</div><div class="q">Lý do đúng luôn bám vào 🏠 nơi khả năng nằm · 👤 ai bảo trì · 🚪 Claude tìm ra nó thế nào</div></div>
+  </div>
+  <div class="card">
+    <div class="pick"><b class="h">🎯 TRONG ĐỀ CHỌN GÌ (chọn cơ chế), hỏi lần lượt:</b>
+      <ol>
+        <li>Built-in đã làm được chưa (đọc file, chạy lệnh, tìm web)? Có → <b>built-in</b>, đừng viết lại.</li>
+        <li>Gọi một hệ thống, hay kiến thức và quy trình? Kiến thức, quy trình → <b>Skill</b>. Skill không thay được việc đọc dữ liệu thật.</li>
+        <li>Chỉ ứng dụng của bạn dùng hay nhiều ứng dụng? Một → <b>custom tool</b>. Nhiều, hoặc dịch vụ ngoài đã có MCP server → <b>MCP server</b> do bên sở hữu bảo trì.</li>
+      </ol></div>
+  </div>
+</section>
+
+<!-- ############################## TỔNG HỢP ############################## -->
+<section id="tc">
+  <div class="ch"><div class="num">🎯</div><h2>Thấy gì → chọn gì (cả Domain 8)<small>Bấm vào triệu chứng, tự đoán trước rồi mới xem</small></h2></div>
+  <div class="card">
+    <h3>📋 Bảng "Trong đề chọn gì" của trang tổng quan</h3>
+    <table>
+      <tr><th>👀 Thấy</th><th>✅ Chọn</th></tr>
+      <tr><td>Agent gọi tool sai tham số rồi bỏ cuộc</td><td>Sửa mô tả, schema, lỗi của chính tool</td></tr>
+      <tr><td>Claude đọc nhầm vì kết quả tool quá dài</td><td>Sửa cách tool định dạng kết quả</td></tr>
+      <tr><td>Chọn nhầm giữa nhiều tool gần giống nhau</td><td>Gom tool, namespacing, defer_loading</td></tr>
+      <tr><td>Server chạy cùng máy với client</td><td>stdio, stdout chỉ chứa message MCP</td></tr>
+      <tr><td>Server dùng chung qua mạng, client là Messages API</td><td>Streamable HTTP, OAuth mỗi ứng dụng một token</td></tr>
+      <tr><td>Ứng dụng không thấy resource của server</td><td>MCP connector chỉ gọi tool</td></tr>
+      <tr><td>Hệ thống nội bộ, chỉ một ứng dụng dùng</td><td>Custom tool</td></tr>
+      <tr><td>Nhiều ứng dụng dùng chung một hệ thống</td><td>MCP server</td></tr>
+      <tr><td>Lý do "mới nhất", "quen nhất", "dễ làm nhất"</td><td>🚩 Dấu hiệu của đáp án sai</td></tr>
+    </table>
+  </div>
+  <div class="card clinic" id="d8Clinic"></div>
+</section>
+
+<section id="ten">
+  <div class="ch"><div class="num">📛</div><h2>Tên trong đề và tên hiện nay<small>Đi thi chọn theo cách đề chấm, làm thật theo cột "Hiện nay"</small></h2></div>
+  <div class="card">
+    <table>
+      <tr><th>Trong đề hoặc cách cũ</th><th>Hiện nay</th></tr>
+      <tr><td>🪦 Transport <b>HTTP+SSE</b> của MCP</td><td><b>Deprecated</b>; dùng <b>Streamable HTTP</b></td></tr>
+      <tr><td>🐍 <b>FastMCP</b></td><td>Python SDK dùng <b>MCPServer</b> (<code>from mcp.server import MCPServer</code>)</td></tr>
+      <tr><td>🎯 Ép gọi tool bằng <code>tool_choice</code> <code>any</code> hay <code>tool</code></td><td>Báo <b>400</b> trên Sonnet 5.5, Opus 5.5; để <b>auto</b>, viết rõ mô tả tool</td></tr>
+    </table>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"SSE Sắp Sửa Ế → Streamable 🌊 · FastMCP đổi tên thành MCPServer 🪪 · tool_choice ép buộc → 400 🚫"</div></div>
+  </div>
+</section>
+
+<section id="quizSec">
+  <div class="ch"><div class="num">🎮</div><h2>Quiz ép não Domain 8<small>Câu hỏi và đáp án được xáo mỗi lần tải trang. Trả lời xong là hiện lý do.</small></h2></div>
+  <div class="ctl"><button class="btn" id="qShuffle">🔀 Xáo lại và làm lại từ đầu</button></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="score">Điểm: 0</div>
+</section>
+
+<section id="sheet">
+  <div class="ch"><div class="num">📄</div><h2>Cheat sheet Domain 8<small>Đọc lại trước khi vào phòng thi</small></h2></div>
+  <div class="sheet">
+    <h2 style="margin:0;color:#1f4f7a">📱 8.1 Thiết kế tool (tool design and response shaping)</h2>
+    <ul>
+      <li>Claude chỉ thấy <b>tên, mô tả, schema, kết quả</b>; không thấy code. Mô tả ảnh hưởng nhiều nhất: ít nhất 3–4 câu, đủ 4 điều (làm gì · khi nào dùng/không dùng · tham số nghĩa/định dạng/ảnh hưởng · giới hạn). Tên tham số rõ (<code>ma_phieu</code> &gt; <code>ma</code>, <code>user_id</code> &gt; <code>user</code>).</li>
+      <li>Mô tả: khi nào gọi, điền gì, thiếu thì làm gì (không bảo đảm kiểu). <code>input_examples</code>: input mẫu, có ích cho định dạng riêng / object lồng, ~100–200 token mỗi ví dụ, không thay mô tả. <code>strict: true</code>: input luôn đúng JSON Schema, không phân biệt hai string hợp lệ (IMEI vs mã phiếu).</li>
+      <li>Bẫy "điền tên/IMEI vào tham số mã": ❌ system prompt chung ❌ tool_choice ép gọi (vẫn điền sai; <code>any</code>/<code>tool</code> → 400 trên Sonnet 5.5) ❌ thêm tool tra theo tên (trùng tên, thôi hỏi mã; IMEI nhiều chủ) → ✅ sửa mô tả + schema + ví dụ + dặn hỏi lại + structured error.</li>
+      <li>Response shaping: chỉ trả thứ bước sau cần (bỏ UUID, MIME, ảnh thu nhỏ; tên/mã có nghĩa, ổn định) · <code>response_format</code> concise/detailed · phân trang, lọc, khoảng (20 lần gần nhất), cắt bớt + báo đã cắt và cách lấy tiếp (Claude Code cắt ở 25.000 token) · gom việc đi liền (<code>baohanh_tinh_trang_khach</code>). Vụ 40 field, 18.000 token.</li>
+      <li>Lỗi: vẫn gửi <code>tool_result</code> với <code>is_error: true</code> + nội dung nói sai gì, định dạng đúng, thử gì tiếp. Giới hạn số lần thử. Message role user, <code>tool_result</code> đứng trước text. Server tool hỏng: không gửi is_error.</li>
+      <li>Chọn gì: sai tham số rồi bỏ cuộc → sửa mô tả/schema/lỗi của tool; đọc nhầm vì dài → sửa định dạng kết quả; system prompt, đổi model, tool_choice = chữa triệu chứng.</li>
+      <li>Nơi chạy: client tool (code bạn) · schema của Anthropic chạy phía bạn (<code>bash</code>, <code>text_editor</code>, <code>memory</code>; gọi chính xác hơn) · server tool (Anthropic: <code>web_search</code>, <code>web_fetch</code>, <code>code_execution</code>, <code>tool_search</code>; bật + đọc kết quả). Hệ thống nội bộ → client tool. <code>stop_reason</code>: tool_use → chạy tool; pause_turn → gửi lại nguyên hội thoại; end_turn → xong.</li>
+      <li>Duyệt: bước duyệt trong code giữa tool_use và lúc chạy. 3 mức: chỉ đọc chạy ngay · hoàn tác được chạy + log + báo khách · không hoàn tác/tiền (huỷ phiếu, hoàn phí) chờ người duyệt. Agent SDK: <code>canUseTool</code> (tên tool + input, trả allow/deny), chỉ được hỏi sau Hook → Deny rule → Ask rule → Permission mode → Allow rule; allow/mode cho qua thì callback không thấy → chặn tool nguy hiểm bằng deny rule hoặc hook.</li>
+      <li>Bộ tool: quá 30–50 tool → chọn kém. 64 → 8 tool chính. Gom (tham số <code>action</code>, theo việc khách cần) · namespacing (<code>baohanh_</code>, <code>linhkien_</code>, <code>lichhen_</code>) · mỗi tool một việc · <code>defer_loading: true</code> + tool search nạp 3–5 tool, giảm &gt;85% token (GitHub, Slack, Sentry, Grafana, Splunk), phải còn ≥1 tool không defer (thường là tool search). Theo dõi: gọi lặp → phân trang; nhiều lỗi tham số → mô tả/ví dụ.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#6a2a6e">🏋️ 8.2 MCP server (MCP Server Development and Integration)</h2>
+    <ul>
+      <li>Host (vd Claude Code) chứa client; mỗi client nối đúng một server; server không thấy chat hay server khác.</li>
+      <li>Tool = model-controlled (hành động/tra cứu có tham số) · Resource = application-driven (chỉ đọc, có URI, vd <code>bang-gia://hien-hanh</code>) · Prompt = user-controlled (mẫu tin/quy trình có tham số). Tin gia hạn chen 30% chat → chuyển thành prompt (<code>/mcp__phong-tap__soan_tin_gia_han</code>). Resource trong Claude Code: <code>@phong-tap:bang-gia://hien-hanh</code>.</li>
+      <li>Python SDK: <code>MCPServer</code> (đề cũ: FastMCP), <code>@mcp.tool()</code>, type hint + docstring → định nghĩa tool. <code>raise ToolError("...")</code> → kết quả <code>isError: true</code>, không phải exception thô.</li>
+      <li>stdio: client chạy server thành subprocess cùng máy, stdin/stdout, mỗi message JSON-RPC một dòng; <code>claude mcp add --transport stdio phong-tap -- uv run server.py</code>. stdout chỉ cho message MCP → <code>print()</code> làm hỏng; log ra stderr (<code>logging</code>). Streamable HTTP: server ở địa chỉ mạng riêng, mỗi message một HTTP POST tới cùng endpoint. HTTP+SSE deprecated.</li>
+      <li>3 máy chủ chạy stdio = 3 bản, 3 credential, triển khai 3 nơi → một server HTTP chung. MCP connector chỉ nối server HTTP công khai.</li>
+      <li>Bẫy cùng máy: ❌ HTTP luôn tốt hơn ❌ chạy song song stdio + HTTP ❌ HTTP polling → ✅ stdio.</li>
+      <li>Auth: MCP tuỳ chọn, nhưng HTTP nhận request ngoài nên có. OAuth 2.1, access token từ authorization server, <code>Authorization: Bearer …</code> mỗi request; mỗi ứng dụng một token quyền riêng (vụ 60 chỗ bị huỷ). Claude Code: đăng nhập OAuth qua <code>/mcp</code>; token cố định qua <code>--header</code>. stdio: không OAuth, credential qua biến môi trường; <code>.mcp.json</code> ghi <code>"${PT_API_KEY}"</code>.</li>
+      <li>Claude Code scope: local (mặc định, <code>~/.claude.json</code>, dự án hiện tại) · project (<code>.mcp.json</code>, commit, hỏi đồng ý) · user (<code>~/.claude.json</code>, mọi dự án). Ưu tiên local &gt; project &gt; user, lấy trọn định nghĩa, không ghép. Nhận đủ tool/resource (@)/prompt (/). Sai server → <code>claude mcp list</code> + <code>claude mcp remove phong-tap --scope local</code> (❌ thêm bản user, ❌ <code>reset-project-choices</code>).</li>
+      <li>Agent SDK: <code>mcp_servers</code> (type http, url, headers Bearer), <code>allowed_tools</code> tên <code>mcp__phong-tap__tra_lich_lop</code>.</li>
+      <li>Messages API, MCP connector (beta, <code>mcp-client-2025-11-20</code>): <code>mcp_servers</code> (type url, name, <code>authorization_token</code>) + <code>tools</code> có <code>mcp_toolset</code> (<code>default_config</code> enabled False, <code>configs</code> bật từng tool). Chỉ tool call, không resource/prompt → thêm tool <code>tra_bang_gia</code>. Quyền thật ở token phía server.</li>
+      <li>Bẫy nhiều ứng dụng: ❌ chỉ cho app đầu tiên ❌ chỉ trên máy dev ❌ mỗi app tự tích hợp → ✅ định nghĩa rõ tool/resource/prompt, transport theo nơi chạy, triển khai nơi mọi app nối được.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#2f6b2a">🧊 8.3 Chọn cơ chế (Capability Mechanism Selection)</h2>
+    <ul>
+      <li>3 câu hỏi: nằm ở đâu · ai bảo trì · Claude tìm ra và gọi thế nào. 4 cơ chế không loại trừ nhau; Skill = biết cách, còn lại = làm được.</li>
+      <li>Built-in (Anthropic): Agent SDK có Read, Edit, Bash, Glob, Grep (có permission sẵn); server tool trả <code>server_tool_use</code>. Đừng viết lại (<code>doc_csv</code>, <code>chay_lenh</code> mất 2 ngày) → <code>Bash(python scripts/*)</code>. Messages API: schema có sẵn cho bash, text_editor, memory, computer (app tự chạy); web_search, web_fetch, code_execution, tool_search chạy ở Anthropic. Chỉ viết khi built-in thiếu đúng phần, xem mở rộng được không trước.</li>
+      <li>Custom tool (đội viết app): hệ thống nội bộ chỉ app mình dùng, chưa có MCP/SDK. <code>@tool</code> + <code>create_sdk_mcp_server</code> (in-process, không phải dịch vụ riêng), <code>allowed_tools</code> <code>mcp__kho__tra_ton_kho</code>, <code>permission_mode="dontAsk"</code> (ngoài danh sách cần duyệt → từ chối). Tool search bật mặc định: đầu session chỉ thấy tên. Bẫy: ❌ Skill mô tả schema (Claude bịa số) ❌ WebFetch ❌ MCP cộng đồng.</li>
+      <li>Skill (người nắm quy trình): <code>.claude/skills/bao-cao-tuan/</code>, SKILL.md ~3.500 token, <code>cong-thuc.md</code>, <code>scripts/ve_bieu_do.py</code>; SDK tìm khi <code>setting_sources</code> có <code>"project"</code> (mặc định). Nạp: name + description ~100 token luôn có · thân &lt; 5.000 token khi khớp description · file khi đọc, script chỉ output. Description nói làm gì + khi nào. 6.000 token system prompt → ~100. Claude Code: có mạng; Claude API: container không mạng; không tự đồng bộ giữa repo, claude.ai, API.</li>
+      <li>MCP server (chủ hệ thống): nhiều app dùng chung (CRM đổi <code>hang_the</code> → <code>hang_thanh_vien</code>: 4 chỗ sửa → 1), HTTP có xác thực; tool chỉ hiện tên đầu session. Dịch vụ ngoài (Jira) → dùng server có sẵn. Kết hợp MCP crm + Skill xếp hạng khách.</li>
+      <li>Bẫy: ❌ Skill = MCP ❌ mới nhất/quen nhất ❌ dễ làm nhất → ✅ MCP crm + Skill. "Mới, quen, dễ" = dấu hiệu đáp án sai.</li>
+    </ul>
+    <h3>Câu hỏi vạn năng</h3>
+    <p><b>"Gấu đang đọc nhãn nào bị sai?"</b> (8.1) · <b>"Ai bấm, chạy ở đâu, ai được vào?"</b> (8.2) · <b>"Nhà ở đâu, chủ là ai, Gấu vào cửa nào?"</b> (8.3)</p>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Domain 8 chiếm 10%: nhớ "đọc nhãn · cắm ổ · chọn hộp".<br>Dựa trên các bài CCDV-F 8.1, 8.2, 8.3 và trang Tổng quan (đối chiếu docs 21/11/2026 và 10/12/2026).</footer>
+</div>
+<script>
+function makeSorter(id, choices, items){
+  const root=document.getElementById(id);
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<div class="txt">'+it.q+'</div>';
+    const fb=document.createElement('div');fb.className='fb';
+    choices.forEach(c=>{const b=document.createElement('button');b.textContent=c;
+      b.onclick=()=>{d.classList.remove('ok','no');d.classList.add(c===it.a?'ok':'no');fb.textContent=(c===it.a?'✅ ':'❌ Đáp án: '+it.a+'. ')+it.why;};
+      d.appendChild(b);});
+    d.appendChild(fb);root.appendChild(d);
+  });
+}
+makeSorter('sortFix',['🏷️ Mô tả / schema / lỗi','🍱 Định dạng kết quả','🧰 Gom bộ tool','🚦 Bước duyệt'],[
+  {q:'Agent điền IMEI vào tham số mã phiếu rồi báo khách "không tìm thấy"',a:'🏷️ Mô tả / schema / lỗi',why:'Ghi rõ mã gì, định dạng, ví dụ, dặn hỏi lại; giá trị sai thì trả structured error.'},
+  {q:'Kết quả lịch sử khách dài 18.000 token, agent đọc nhầm phí năm ngoái',a:'🍱 Định dạng kết quả',why:'Chỉ trả field cần, giới hạn 20 lần gần nhất, response_format.'},
+  {q:'64 tool, agent chọn nhầm giữa baohanh_tra_phieu và baohanh_tra_phieu_theo_sdt',a:'🧰 Gom bộ tool',why:'Gom tool, namespacing, mỗi tool một việc, defer_loading.'},
+  {q:'Agent huỷ phiếu khi khách chỉ nhắn "thôi để em suy nghĩ thêm"',a:'🚦 Bước duyệt',why:'Tool không hoàn tác được → code dừng chờ người duyệt trước khi chạy.'},
+  {q:'Số liệu cho thấy agent gọi lặp lại cùng một tool nhiều lần',a:'🍱 Định dạng kết quả',why:'Có thể phân trang hay giới hạn kết quả chưa hợp lý.'},
+  {q:'Số liệu cho thấy nhiều lỗi do sai tham số',a:'🏷️ Mô tả / schema / lỗi',why:'Có thể mô tả chưa rõ hoặc thiếu ví dụ (input_examples).'},
+  {q:'Riêng phần định nghĩa tool đã chiếm phần lớn context mỗi request',a:'🧰 Gom bộ tool',why:'defer_loading: true cho tool ít dùng + tool search.'},
+  {q:'Tool hỏng chỉ trả mỗi chữ "failed", agent đoán bừa',a:'🏷️ Mô tả / schema / lỗi',why:'tool_result với is_error: true, nói sai gì, định dạng đúng, thử gì tiếp.'},
+  {q:'Agent hoàn phí cho khách mà không ai xem',a:'🚦 Bước duyệt',why:'Đụng tới tiền → chờ duyệt.'}
+]);
+makeSorter('sortSide',['🏠 Ứng dụng của bạn','☁️ Anthropic'],[
+  {q:'baohanh_tra_phieu (gọi DB phiếu nội bộ)',a:'🏠 Ứng dụng của bạn',why:'Client tool: chỉ code của bạn vào được hệ thống nội bộ.'},
+  {q:'bash',a:'🏠 Ứng dụng của bạn',why:'Schema của Anthropic nhưng chạy phía bạn.'},
+  {q:'text_editor',a:'🏠 Ứng dụng của bạn',why:'Schema của Anthropic, vòng lặp của bạn chạy.'},
+  {q:'memory',a:'🏠 Ứng dụng của bạn',why:'Schema của Anthropic, chạy phía bạn.'},
+  {q:'web_search',a:'☁️ Anthropic',why:'Server tool; hỏng thì không gửi is_error.'},
+  {q:'web_fetch',a:'☁️ Anthropic',why:'Server tool.'},
+  {q:'code_execution',a:'☁️ Anthropic',why:'Server tool.'},
+  {q:'tool_search',a:'☁️ Anthropic',why:'Server tool giúp Claude tìm trong danh sách tool.'},
+  {q:'tra_ton_kho đăng ký qua create_sdk_mcp_server',a:'🏠 Ứng dụng của bạn',why:'MCP server in-process chỉ là cách SDK đóng gói; tool vẫn là code ứng dụng.'}
+]);
+makeSorter('sortRisk',['🟢 Chạy ngay','🟡 Chạy + log + báo khách','🔴 Chờ người duyệt'],[
+  {q:'Tra phiếu sửa chữa',a:'🟢 Chạy ngay',why:'Chỉ đọc.'},
+  {q:'Xem lịch hẹn',a:'🟢 Chạy ngay',why:'Chỉ đọc.'},
+  {q:'Đổi giờ hẹn lấy máy',a:'🟡 Chạy + log + báo khách',why:'Hoàn tác được.'},
+  {q:'baohanh_huy_phieu',a:'🔴 Chờ người duyệt',why:'Không hoàn tác được.'},
+  {q:'baohanh_hoan_phi',a:'🔴 Chờ người duyệt',why:'Đụng tới tiền.'}
+]);
+makeSorter('sortPrim',['🔧 Tool','📚 Resource','💌 Prompt'],[
+  {q:'tra_lich_lop (tra cứu có tham số, model tự gọi)',a:'🔧 Tool',why:'Model-controlled.'},
+  {q:'dat_cho, huy_cho',a:'🔧 Tool',why:'Hành động cần tham số, model quyết định gọi.'},
+  {q:'soan_tin_gia_han: mẫu tin nhắc gia hạn, chỉ dùng khi có người chủ động chọn',a:'💌 Prompt',why:'User-controlled; hiện thành /mcp__phong-tap__soan_tin_gia_han.'},
+  {q:'Bảng giá bang-gia://hien-hanh, ít đổi, chỉ đọc',a:'📚 Resource',why:'Application-driven, có URI; chọn bằng @ trong Claude Code.'},
+  {q:'Nội quy noi-quy://chung',a:'📚 Resource',why:'Dữ liệu chỉ để đọc.'},
+  {q:'Ứng dụng chọn đưa dữ liệu nào vào context',a:'📚 Resource',why:'Application-driven.'},
+  {q:'Mẫu tin nhắn hay quy trình có tham số, người dùng tự chọn',a:'💌 Prompt',why:'User-controlled.'},
+  {q:'Bảng giá cho khung chat dùng MCP connector của Messages API',a:'🔧 Tool',why:'Connector chỉ gọi tool → tra_bang_gia.'}
+]);
+makeSorter('sortTransport',['📢 stdio','📞 Streamable HTTP'],[
+  {q:'Claude Code và server cùng chạy trên laptop của dev',a:'📢 stdio',why:'Cùng máy, không cần mở cổng mạng.'},
+  {q:'Khung chat gọi Messages API qua MCP connector',a:'📞 Streamable HTTP',why:'Connector chỉ nối server HTTP công khai.'},
+  {q:'Agent trên 3 máy chủ, muốn một bản để sửa, một chỗ cấp quyền',a:'📞 Streamable HTTP',why:'Một server HTTP dùng chung.'},
+  {q:'Client tự khởi chạy server thành subprocess',a:'📢 stdio',why:'Message qua stdin/stdout, JSON-RPC mỗi dòng một message.'},
+  {q:'Mỗi message là một HTTP POST tới cùng một endpoint MCP',a:'📞 Streamable HTTP',why:'Định nghĩa của Streamable HTTP.'},
+  {q:'Một dòng print() làm client đọc hỏng',a:'📢 stdio',why:'stdout chỉ dành cho message MCP; log ra stderr.'},
+  {q:'Xác thực OAuth 2.1, Authorization: Bearer',a:'📞 Streamable HTTP',why:'stdio thì lấy credential từ biến môi trường.'},
+  {q:'.mcp.json ghi env PT_API_KEY = ${PT_API_KEY}',a:'📢 stdio',why:'Credential qua biến môi trường do client truyền lúc khởi chạy.'}
+]);
+makeSorter('sortConn',['✅ Được','❌ Không'],[
+  {q:'Gọi tool tra_lich_lop',a:'✅ Được',why:'MCP connector hỗ trợ tool call.'},
+  {q:'Đọc resource bang-gia://hien-hanh',a:'❌ Không',why:'Connector không đọc resource → thêm tool tra_bang_gia.'},
+  {q:'Chạy prompt soan_tin_gia_han',a:'❌ Không',why:'Connector không đọc prompt.'},
+  {q:'Nối server stdio chạy trên laptop',a:'❌ Không',why:'Chỉ nối server HTTP công khai.'},
+  {q:'Nối https://mcp.phongtap.vn/mcp với authorization_token',a:'✅ Được',why:'mcp_servers type url + authorization_token.'},
+  {q:'Chỉ bật tra_lich_lop bằng mcp_toolset (default_config tắt, configs bật một tool)',a:'✅ Được',why:'Model không thấy dat_cho, huy_cho.'},
+  {q:'Tắt dat_cho trong mcp_toolset là đủ bảo đảm quyền, server khỏi cần kiểm token',a:'❌ Không',why:'Quyền thật vẫn nằm ở token phía server.'}
+]);
+makeSorter('sortMech',['🔨 Built-in','🥤 Custom tool','📘 Skill','🚰 MCP server'],[
+  {q:'Đọc file CSV doanh số các siêu thị gửi về',a:'🔨 Built-in',why:'Read có sẵn; đừng viết doc_csv.'},
+  {q:'Chạy các script phân tích trong scripts/',a:'🔨 Built-in',why:'Bash với luật Bash(python scripts/*).'},
+  {q:'Tìm thông tin trên web',a:'🔨 Built-in',why:'web_search chạy trên máy chủ Anthropic, chỉ cần bật.'},
+  {q:'Tra số tồn kho qua REST API nội bộ, chỉ trợ lý này dùng, chưa có MCP server',a:'🥤 Custom tool',why:'@tool + create_sdk_mcp_server (in-process).'},
+  {q:'Quy trình báo cáo tuần: trừ hàng trả lại trong 7 ngày, so cùng kỳ, mỗi miền một bảng',a:'📘 Skill',why:'Kiến thức và quy trình của đội.'},
+  {q:'CRM mà 4 ứng dụng của 4 nhóm cùng gọi',a:'🚰 MCP server',why:'Nhiều ứng dụng dùng chung, chủ CRM bảo trì.'},
+  {q:'Nối Jira',a:'🚰 MCP server',why:'Dịch vụ ngoài đã có MCP server; bảo trì thuộc bên làm ra nó.'},
+  {q:'Luật xếp hạng khách theo lịch sử mua hàng của nhóm chăm sóc khách',a:'📘 Skill',why:'Kiến thức của nhóm; dùng kết hợp với MCP crm.'}
+]);
+
+/* ===== Clinic ===== */
+(function(){
+  const C=[
+    ['Agent gọi tool sai tham số (IMEI, tên khách thay cho mã) rồi bỏ cuộc','Sửa mô tả + schema của chính tool (mã gì, định dạng, ví dụ, dặn hỏi lại) + structured error.','❌ Chỉ dẫn chung trong system prompt · ❌ tool_choice ép gọi · ❌ Thêm tool tra theo tên'],
+    ['Claude đọc nhầm hay bỏ sót vì kết quả tool quá dài','Response shaping: chỉ trả field cần, tên/mã có nghĩa, response_format concise/detailed, phân trang, cắt bớt có báo, gom việc đi liền.','❌ Sửa system prompt · ❌ Đổi model'],
+    ['Tool hỏng thì vòng lặp ném exception hoặc trả "failed"','Vẫn gửi tool_result với is_error: true, nói sai gì, định dạng đúng, thử gì tiếp. Giới hạn số lần thử.',''],
+    ['API báo lỗi khi gửi kết quả tool kèm text','Message role user, các khối tool_result phải đứng trước mọi khối text.',''],
+    ['Server tool web_search hỏng, có nên gửi is_error?','Không: API đã tự đưa lỗi vào kết quả của tool đó.',''],
+    ['Đặt tool_choice any hoặc tool trên Sonnet 5.5 bị lỗi 400','Để auto, viết rõ mô tả tool.',''],
+    ['stop_reason là pause_turn','Server tool chạm giới hạn số bước → gửi lại nguyên cuộc hội thoại để làm tiếp.',''],
+    ['Agent huỷ phiếu, hoàn phí khi khách chưa yêu cầu','Code xếp mức rủi ro ngay khi nhận tool_use; tool không hoàn tác được hoặc đụng tiền → chờ người duyệt trước khi chạy.',''],
+    ['canUseTool không bao giờ thấy lời gọi tool nguy hiểm','Allow rule hoặc permission mode đã cho qua trước → chặn tool nguy hiểm bằng deny rule hoặc hook riêng.',''],
+    ['64 tool, Claude chọn nhầm giữa các tool gần giống, định nghĩa tool chiếm phần lớn context','Gom tool (tham số action), namespacing (baohanh_, linhkien_, lichhen_), mỗi tool một việc, defer_loading: true + tool search.',''],
+    ['Model tự chen mẫu tin nhắc gia hạn vào 30% cuộc trò chuyện','Chuyển soan_tin_gia_han từ tool sang prompt (user-controlled).',''],
+    ['/mcp báo server stdio lỗi ngay sau khi thêm print() để debug','stdout chỉ cho message MCP → ghi log ra stderr (module logging).',''],
+    ['Dev thử MCP server trên cùng laptop với Claude Code','stdio.','❌ HTTP luôn tốt hơn · ❌ Chạy song song stdio + HTTP · ❌ HTTP polling'],
+    ['Ai biết địa chỉ server HTTP cũng gọi được huy_cho','OAuth 2.1, Authorization: Bearer, mỗi ứng dụng một token với quyền riêng.',''],
+    ['Cần API key cho server stdio mà .mcp.json phải commit','Truyền qua biến môi trường; .mcp.json ghi "${PT_API_KEY}", không ghi key thật.',''],
+    ['Claude Code trên một máy dùng nhầm server thử nghiệm','claude mcp list thấy tên khai ở 2 scope → claude mcp remove phong-tap --scope local (local thắng project).','❌ Thêm bản đúng ở scope user · ❌ claude mcp reset-project-choices'],
+    ['Khung chat Messages API vẫn báo giá cũ dù đã cập nhật resource','MCP connector chỉ gọi tool → thêm tool tra_bang_gia, bật trong mcp_toolset, bỏ bảng giá khỏi system prompt.',''],
+    ['Messages API không nối được server stdio','MCP connector chỉ nối server HTTP công khai → Streamable HTTP.',''],
+    ['Một MCP server cho Claude Code, agent máy chủ và khung chat','Định nghĩa rõ tool/resource/prompt, transport theo nơi chạy, triển khai nơi mọi app nối được.','❌ Chỉ cho app đầu tiên · ❌ Chỉ trên máy dev · ❌ Mỗi app tự tích hợp'],
+    ['Custom tool doc_csv, chay_lenh làm lại việc của Read, Bash','Dùng built-in Read, Grep, Bash(python scripts/*): Anthropic bảo trì, có permission sẵn.',''],
+    ['Skill mô tả dữ liệu kho mà Claude trả số tồn bịa','Custom tool gọi REST API nội bộ, đăng ký qua MCP server in-process.','❌ Skill mô tả schema · ❌ WebFetch · ❌ MCP server cộng đồng'],
+    ['Quy trình 6.000 token dán vào system prompt, mọi câu hỏi đều mang theo','Chuyển thành Skill: chỉ ~100 token mô tả luôn có, thân dưới 5.000 token nạp khi khớp.',''],
+    ['4 ứng dụng mỗi cái tự viết tool gọi CRM, CRM đổi field là lệch','MCP server crm do chủ CRM bảo trì (HTTP có xác thực) + Skill cho quy trình xếp hạng khách.','❌ Skill = MCP · ❌ Mới nhất/quen nhất · ❌ Dễ làm nhất']
+  ];
+  const root=document.getElementById('d8Clinic');
+  const p=document.createElement('p');p.className='sg';p.textContent='Đọc triệu chứng, tự đoán trong đầu trước rồi mới bấm.';root.appendChild(p);
+  C.forEach(c=>{const b=document.createElement('button');b.textContent='🤒 '+c[0];
+    const a=document.createElement('div');a.className='ans';a.innerHTML='<b>'+c[1]+'</b>'+(c[2]?'<br><span style="color:#ff9b9b">'+c[2]+'</span>':'');
+    b.onclick=()=>a.classList.toggle('on');root.appendChild(b);root.appendChild(a);});
+})();
+
+/* ===== Quiz ===== */
+(function(){
+  const Q=[
+   ['8.1',"Agent điền IMEI vào tham số 'ma' của tool có mô tả 'Tra phiếu.', nhận lỗi rồi báo khách không tìm thấy. Sửa thế nào?",["Thêm chỉ dẫn chung vào system prompt luôn dùng mã định danh","Đặt tool_choice để ép gọi tool","Thêm tool thứ hai tra theo tên khách","Sửa mô tả và schema của tool: mã gì, định dạng, ví dụ, dặn hỏi lại; giá trị sai thì trả structured error"],3,"Chỉ dẫn gắn ngay vào tool mạnh hơn chỉ dẫn chung; tool_choice không đổi giá trị điền; thêm tool là thêm chỗ gọi sai."],
+   ['8.1',"Claude dựa vào gì để quyết định gọi tool và điền tham số?",["Code của tool","Tên, mô tả và schema của tool","Log của database","Chỉ system prompt"],1,"Claude không bao giờ thấy code tool."],
+   ['8.1',"Trong tên, mô tả và schema, thứ nào ảnh hưởng NHIỀU NHẤT tới việc gọi đúng?",["Tên tool","Mô tả","Kiểu dữ liệu trong schema","Thứ tự tham số"],1,"Mô tả tốt dài ít nhất 3–4 câu, nói làm gì, khi nào dùng, tham số, giới hạn."],
+   ['8.1',"strict: true bảo đảm điều gì?",["Claude phân biệt được IMEI với mã phiếu","Input luôn đúng JSON Schema, nhưng không phân biệt hai string cùng hợp lệ","Claude luôn gọi tool","Kết quả tool gọn hơn"],1,"Model chỉ được sinh token khớp schema."],
+   ['8.1',"Mỗi input_examples tốn thêm khoảng bao nhiêu token input, và có ích nhất khi nào?",["10–20 token; mọi tham số","100–200 token; tham số có định dạng riêng hoặc object lồng nhau","1.000 token; thay được mô tả","Không tốn; chỉ dùng cho server tool"],1,"input_examples không thay cho mô tả."],
+   ['8.1',"Đặt tool_choice là any hoặc tool trên Sonnet 5.5 thì sao?",["Chạy bình thường","API trả lỗi 400","Bị bỏ qua","Chậm hơn"],1,"Hiện nay để auto và viết rõ mô tả tool."],
+   ['8.1',"Tool lịch sử khách trả 40 field mỗi lần sửa, ~18.000 token, agent đọc nhầm phí năm ngoái. Cách đúng?",["Đổi sang model lớn hơn","Thêm system prompt dặn đọc kỹ","Response shaping: bỏ field kỹ thuật, giới hạn 20 lần gần nhất, response_format concise/detailed","Ép tool_choice"],2,"Đọc nhầm vì kết quả dài → sửa cách tool trả kết quả."],
+   ['8.1',"Claude Code mặc định cắt kết quả mỗi lần gọi tool ở mức nào?",["5.000 token","18.000 token","25.000 token","100.000 token"],2,"Khi cắt bớt, nói cho Claude biết đã cắt và cách lấy phần còn lại."],
+   ['8.1',"Khi tool hỏng, vòng lặp nên làm gì?",["Ném exception","Trả chuỗi 'failed'","Gửi tool_result với is_error: true và lỗi có cấu trúc nói sai gì, định dạng đúng, thử gì tiếp","Không gửi gì, chờ Claude hỏi lại"],2,"Và giới hạn số lần thử vì Claude có thể gọi lại."],
+   ['8.1',"Quy tắc khi gửi kết quả tool về?",["Role assistant, text trước","Role user, các khối tool_result đứng trước mọi khối text","Role system","Mỗi tool_result một request riêng"],1,""],
+   ['8.1',"Server tool web_search bị lỗi. Bạn làm gì với is_error?",["Gửi tool_result is_error: true","Không gửi is_error vì API đã tự đưa lỗi vào kết quả của tool đó","Gửi lại request","Tắt web_search"],1,""],
+   ['8.1',"bash, text_editor, memory do ai chạy?",["Anthropic","Ứng dụng của bạn (schema do Anthropic công bố)","MCP server","Claude tự chạy"],1,"Claude được huấn luyện trên schema đó nên gọi chính xác hơn tool tự viết."],
+   ['8.1',"stop_reason là pause_turn nghĩa là gì?",["Lượt đã xong","Cần chạy client tool","Server tool chạm giới hạn số bước chưa xong → gửi lại nguyên cuộc hội thoại","Hết max_tokens"],2,"tool_use → chạy tool; end_turn → xong."],
+   ['8.1',"Agent huỷ nhầm phiếu khi khách nhắn 'thôi để em suy nghĩ thêm'. Sửa?",["Dặn trong system prompt phải cẩn thận","Xoá tool huỷ phiếu","Code xếp mức rủi ro khi nhận tool_use; huỷ phiếu, hoàn phí phải chờ người duyệt trước khi chạy","Đặt tool_choice none"],2,"Tự viết vòng lặp thì không có sẵn quy tắc chia rủi ro, phải tự viết."],
+   ['8.1',"Agent SDK: vì sao không nên chỉ trông vào canUseTool để chặn tool nguy hiểm?",["Callback chạy quá chậm","Nếu allow rule hay permission mode đã cho qua, callback không bao giờ thấy lời gọi đó","Callback không nhận input","Callback chỉ chạy ở bypass"],1,"Thứ tự: Hook → Deny rule → Ask rule → Permission mode → Allow rule → callback. Chặn bằng deny rule hoặc hook."],
+   ['8.1',"Bộ tool vượt khoảng bao nhiêu thì Claude bắt đầu chọn đúng tool kém đi?",["5–10","30–50","100–200","500"],1,"Đội gom 64 tool còn 8 tool chính."],
+   ['8.1',"defer_loading: true + tool search: Claude nạp khoảng bao nhiêu tool, và ràng buộc là gì?",["Tất cả; không ràng buộc","3–5 tool; bộ tool phải còn ít nhất một tool không defer (thường là tool search)","1 tool; mọi tool đều phải defer","10 tool; chỉ cho client tool"],1,"Với 5 dịch vụ, thường giảm hơn 85% token định nghĩa tool."],
+   ['8.1',"Số liệu cho thấy agent gọi lặp cùng một tool nhiều lần. Nghi ngờ đầu tiên?",["Mô tả thiếu ví dụ","Phân trang hay giới hạn kết quả chưa hợp lý","Model quá nhỏ","Thiếu tool"],1,"Nhiều lỗi sai tham số mới là dấu hiệu mô tả chưa rõ hoặc thiếu ví dụ."],
+   ['8.2',"Model tự chen tin nhắc gia hạn vào khoảng 30% cuộc trò chuyện vì soan_tin_gia_han là tool. Sửa?",["Dặn system prompt đừng gọi","Chuyển thành prompt (user-controlled)","Chuyển thành resource","Đặt tool_choice none"],1,"Gửi tin gia hạn là việc người chủ động chọn."],
+   ['8.2',"Resource trong MCP là gì?",["Hành động có tham số, model tự gọi","Dữ liệu chỉ đọc có URI, ứng dụng chọn đưa vào context","Mẫu tin người dùng chọn","Một transport"],1,"Application-driven."],
+   ['8.2',"Trong Claude Code, chọn resource và chạy prompt của MCP server bằng gì?",["/ và @","@ (vd @phong-tap:bang-gia://hien-hanh) và / (vd /mcp__phong-tap__soan_tin_gia_han)","# và !","Chỉ qua tool"],1,""],
+   ['8.2',"Server Python ném ToolError('Lớp đã đủ chỗ...'). Model nhận được gì?",["Exception thô, lời gọi hỏng","Kết quả tool có isError: true kèm lời nhắn","Không gì","HTTP 500"],1,"Python SDK sinh định nghĩa tool từ type hint và docstring."],
+   ['8.2',"Thêm print() vào server stdio thì /mcp báo lỗi. Vì sao và sửa?",["print chậm; xoá đi","stdout chỉ dành cho message JSON-RPC của MCP; ghi log ra stderr","Thiếu OAuth","Sai scope"],1,"Server HTTP không gặp chuyện này."],
+   ['8.2',"Đội dev thử MCP server ngay trên laptop chạy Claude Code. Transport nào?",["HTTP vì tốt hơn stdio mọi trường hợp","Chạy song song stdio và HTTP cho chắc","Claude Code polling server qua HTTP","stdio"],3,"Cùng máy, không cần dựng mạng."],
+   ['8.2',"Transport HTTP+SSE của MCP hiện nay thế nào?",["Là chuẩn mới nhất","Deprecated; dùng Streamable HTTP","Dùng cho stdio","Chỉ cho Messages API"],1,"Streamable HTTP: mỗi message một HTTP POST tới cùng một endpoint MCP."],
+   ['8.2',"60 chỗ lớp tối thứ sáu bị huỷ cùng lúc vì ai cũng gọi được server HTTP. Sửa?",["Đổi địa chỉ server cho khó đoán","Chuyển sang stdio","OAuth 2.1, Bearer token, mỗi ứng dụng một token với quyền riêng","Xoá tool huy_cho"],2,"Xác thực MCP là tuỳ chọn nhưng server HTTP nhận request ngoài nên có."],
+   ['8.2',"Server stdio cần API key, .mcp.json được commit vào repo. Cách đúng?",["Ghi key thật vào env","Dùng luồng OAuth cho stdio","Ghi 'PT_API_KEY': '${PT_API_KEY}', Claude Code thay bằng biến môi trường lúc chạy","Dùng --header Bearer"],2,""],
+   ['8.2',"Server HTTP dùng token cố định thì truyền vào Claude Code thế nào?",["Qua /mcp đăng nhập","--header 'Authorization: Bearer …' khi thêm server","Ghi vào CLAUDE.md","Không cần"],1,"Server cần đăng nhập OAuth thì hiện trong /mcp để bạn đăng nhập."],
+   ['8.2',"Scope mặc định khi thêm MCP server trong Claude Code?",["Project (.mcp.json)","Local (~/.claude.json, chỉ dự án hiện tại)","User","Managed"],1,""],
+   ['8.2',"Một tên server khai ở cả local, project, user. Claude Code dùng bản nào?",["User","Ghép các trường từ cả ba","Local, lấy trọn định nghĩa","Project"],2,"Thứ tự local → project → user, không ghép."],
+   ['8.2',"Một bạn nhận lịch lớp không có thật vì từng khai phong-tap scope local trỏ tới server thử nghiệm. Sửa?",["Khai thêm bản đúng ở scope user","claude mcp reset-project-choices","claude mcp remove phong-tap --scope local","Cài lại Claude Code"],2,"reset-project-choices chỉ xoá lựa chọn đồng ý/từ chối cho server trong .mcp.json."],
+   ['8.2',"Trong Agent SDK, ghi tool MCP vào allowed_tools theo dạng nào?",["phong-tap.tra_lich_lop","mcp__phong-tap__tra_lich_lop","tra_lich_lop","mcp:phong-tap/tra_lich_lop"],1,""],
+   ['8.2',"Đã cập nhật resource bang-gia://hien-hanh, khung chat Messages API vẫn báo giá cũ. Vì sao?",["Cache của trình duyệt","MCP connector chỉ hỗ trợ tool call, không đọc resource hay prompt","Sai scope","Phải dùng stdio"],1,"Sửa: thêm tool tra_bang_gia, bật trong mcp_toolset, bỏ bảng giá khỏi system prompt."],
+   ['8.2',"Khung chat muốn model chỉ thấy tra_lich_lop của server. Khai thế nào?",["allowed_tools","Trong tools: mcp_toolset với default_config enabled False và configs bật tra_lich_lop","Xoá tool khỏi server","Dặn trong system prompt"],1,"Quyền thật vẫn nằm ở token phía server."],
+   ['8.2',"Server cho Claude Code, agent máy chủ và khung chat Messages API. Cách đúng?",["Viết cho ứng dụng đầu tiên rồi mở rộng dần","Chỉ chạy trên máy từng lập trình viên","Bỏ MCP, mỗi ứng dụng tự tích hợp","Định nghĩa rõ tool/resource/prompt, transport theo nơi chạy, triển khai nơi mọi app nối được"],3,""],
+   ['8.2',"Trong kiến trúc MCP, câu nào đúng?",["Một client nối nhiều server","Mỗi client nối đúng một server; server không thấy cuộc trò chuyện hay server khác","Server đọc được toàn bộ hội thoại","Host nằm trong server"],1,"Host (vd Claude Code) chứa các client."],
+   ['8.3',"Anh Hiếu viết doc_csv và chay_lenh, mất 2 ngày sửa lỗi. Nên làm gì?",["Sửa tiếp hai tool","Dùng built-in Read, Grep và Bash với luật Bash(python scripts/*)","Gói chúng thành MCP server","Viết Skill thay thế"],1,"Built-in do Anthropic bảo trì, nằm sẵn trong cơ chế permission."],
+   ['8.3',"Cần đọc số tồn từ REST API kho nội bộ, chưa có MCP server hay SDK, chỉ trợ lý này dùng. Chọn?",["Skill mô tả cấu trúc dữ liệu","Dùng WebFetch gọi thẳng API","Tìm MCP server cộng đồng","Custom tool gọi REST API, đăng ký qua MCP server in-process"],3,""],
+   ['8.3',"Skill mô tả cấu trúc dữ liệu kho nhưng không kèm script gọi API. Kết quả?",["Claude lấy đúng số tồn","Claude trả số nghe hợp lý nhưng bịa","Báo lỗi","Tự gọi API"],1,"Skill cho biết dữ liệu trông thế nào, không cho đọc dữ liệu thật."],
+   ['8.3',"create_sdk_mcp_server tạo ra gì?",["Một dịch vụ chạy riêng trên mạng","MCP server in-process, chỉ là cách SDK đóng gói; tool vẫn là code ứng dụng","Server stdio","Một Skill"],1,""],
+   ['8.3',"Ở permission_mode dontAsk, lời gọi tool ngoài allowed_tools mà cần duyệt thì sao?",["Hỏi người dùng","Bị từ chối","Chạy luôn","Chuyển sang plan"],1,""],
+   ['8.3',"Agent SDK, đầu session Claude thấy gì của custom tool và tool MCP?",["Toàn bộ schema","Chỉ tên trong danh sách gọn (tool search bật mặc định), schema nạp khi cần","Không thấy gì","Code của tool"],1,"Nên nối thêm server không làm context phình bao nhiêu."],
+   ['8.3',"Quy trình báo cáo tuần ~6.000 token đang dán vào system prompt. Chọn?",["Giữ nguyên","Skill trong .claude/skills/bao-cao-tuan/","Custom tool","MCP server"],1,"Câu hỏi nhanh chỉ còn mang ~100 token mô tả."],
+   ['8.3',"Mức nạp của Skill: name + description và phần thân SKILL.md tốn bao nhiêu?",["~100 token luôn có; thân dưới 5.000 token khi việc khớp description","~1.000; luôn nạp thân","~6.000; khi cần","0; chỉ nạp khi gõ lệnh"],0,"File kèm theo nạp khi đọc; script chạy bằng bash, chỉ output vào context."],
+   ['8.3',"Agent SDK tìm Skill trong .claude/skills/ khi nào?",["Luôn luôn","Khi setting_sources có 'project' (như cấu hình mặc định)","Khi cài plugin","Khi bật dontAsk"],1,""],
+   ['8.3',"Skill tải lên Claude API chạy ở đâu?",["Trên máy bạn, có mạng","Trong container không có mạng","Trên claude.ai","Trong MCP server"],1,"Skill trong Claude Code dùng được mạng; Skill không tự đồng bộ giữa repo, claude.ai và API."],
+   ['8.3',"CRM đổi field, 4 ứng dụng tự viết tool riêng nên 3 cái trả sai gần một tuần. Chọn?",["Mỗi nhóm tự sửa nhanh hơn","MCP server crm do nhóm sở hữu CRM bảo trì, HTTP có xác thực","Skill mô tả field mới","Script đồng bộ code tool"],1,"Sửa một chỗ thay vì bốn."],
+   ['8.3',"Cần nối Jira. Chọn?",["Tự viết MCP server","Nối MCP server có sẵn cho dịch vụ đó","Custom tool","Skill"],1,"Bảo trì thuộc về bên làm ra server."],
+   ['8.3',"4 ứng dụng cần tra CRM và cùng một quy trình xếp hạng khách. Đáp án đúng?",["Skill và MCP như nhau, chọn cái nào cũng được","Chọn cơ chế mới nhất hay quen nhất","Chọn cái dễ làm nhất","MCP server crm để gọi CRM + Skill cho quy trình xếp hạng"],3,"Skill đóng gói hướng dẫn, script; MCP cung cấp tool, resource, prompt theo giao thức chuẩn."],
+   ['8.3',"Lý do chọn cơ chế nào là dấu hiệu đáp án SAI?",["Khả năng nằm trong code ứng dụng","Nhóm sở hữu hệ thống bảo trì","Cơ chế mới nhất, quen nhất hay dễ làm nhất","Claude chỉ thấy tên ở đầu session"],2,"Lý do đúng bám vào nơi nằm, ai bảo trì, Claude tìm ra thế nào."],
+   ['8.3',"Built-in tool chạy trên máy chủ Anthropic thì response trả về khối gì?",["tool_use","server_tool_use","mcp_tool_use","tool_result do bạn gửi"],1,"Ứng dụng chỉ cần bật."],
+   ['8.3',"Câu nào đúng về quan hệ giữa Skill và các cơ chế khác?",["Skill thay được việc đọc dữ liệu thật","Built-in, custom tool, MCP cho Claude làm được việc mới; Skill cho Claude biết cách làm theo quy trình; thường dùng cả bốn","Bốn cơ chế loại trừ nhau","Skill chỉ chạy trên Claude API"],1,""]
+  ];
+  const ALL=Q.map(x=>({t:x[0],q:x[1],o:x[2],a:x[3],why:x[4]||''}));
+  const tagColor={'8.1':'c-blu','8.2':'c-pur','8.3':'c-grn'};
+  const root=document.getElementById('quiz'),sc=document.getElementById('score');
+  function render(){
+    root.innerHTML='';let score=0,done=0;
+    const list=ALL.slice().sort(()=>Math.random()-.5);
+    sc.textContent='Điểm: 0 / '+list.length;
+    list.forEach((it,qi)=>{
+      const d=document.createElement('div');d.className='q';
+      d.innerHTML='<span class="chip '+tagColor[it.t]+'">'+it.t+'</span> <b>Câu '+(qi+1)+'.</b> '+it.q;
+      const why=document.createElement('div');why.className='why';why.textContent='💡 '+(it.why||'Xem lại phần '+it.t+'.');
+      let answered=false;
+      const opts=it.o.map((t,i)=>({t,ok:i===it.a})).sort(()=>Math.random()-.5);
+      const rightIdx=opts.findIndex(x=>x.ok);
+      opts.forEach((op,oi)=>{
+        const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+        b.onclick=()=>{
+          if(answered)return;answered=true;done++;
+          if(oi===rightIdx){b.classList.add('right');score++;}
+          else{b.classList.add('wrong');d.querySelectorAll('.opt')[rightIdx].classList.add('right');}
+          why.style.display='block';
+          const pct=score/list.length;
+          sc.textContent='Điểm: '+score+' / '+list.length+' (đã làm '+done+')'+(done===list.length?(pct>=.85?'  🏆 Sẵn sàng đi thi!':pct>=.65?'  👍 Khá, xem lại câu sai':'  📚 Đọc lại phần bẫy đề'):'');
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(why);root.appendChild(d);
+    });
+  }
+  document.getElementById('qShuffle').onclick=()=>{render();root.scrollIntoView();};
+  render();
+})();
+</script>
+</body>
+</html>
