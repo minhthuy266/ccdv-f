@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F Domain 4 – Eval, Testing, Debugging (4.1 · 4.2) – bản nhớ lâu</title>
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+
+.p31{background:linear-gradient(135deg,#1f5a6b,#0f2f3d)}
+.p32{background:linear-gradient(135deg,#6b3a1f,#3d1f0f)}
+.sorter .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card2);border:2px solid #3b4388;border-radius:12px;padding:8px 10px;margin:6px 0}
+.sorter .item .txt{flex:1;min-width:220px}
+.sorter .item button{background:#555ea8;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.sorter .item.ok{border-color:var(--grn);background:#0e3a2c}
+.sorter .item.no{border-color:var(--red);background:#3a1226}
+.sorter .fb{width:100%;font-size:13px;color:var(--yel);display:none}
+.sorter .item.ok .fb,.sorter .item.no .fb{display:block}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin:10px 0}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(2,1fr)}}
+.rung{border-radius:14px;padding:8px;text-align:center;border:3px solid #3b4388;background:var(--card2)}
+.rung .e{font-size:30px;display:block}
+.rung small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+
+.p41{background:linear-gradient(135deg,#0f6b6b,#103d5c)}
+.p42{background:linear-gradient(135deg,#7a5a12,#3d1f4a)}
+.num6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+@media(max-width:760px){.num6{grid-template-columns:repeat(2,1fr)}}
+.big-n{font-size:30px;font-weight:900;color:var(--yel);display:block;line-height:1.1}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="pa" href="index.html">🏠 Trang chủ</a>
+  <a class="pa" href="#p41">🏝️ 4.1</a><a href="#e1">🎯 Tiêu chí</a><a href="#e2">🥇 Golden set</a><a href="#e3">⚖️ Judge</a><a href="#e4">🔁 Regression</a><a href="#e5">📏 Chỉ số vững</a>
+  <a class="pa" href="#p42">⚡ 4.2</a><a href="#k1">🔍 Đọc trace</a><a href="#k2">🤥 Bịa</a><a href="#k3">🧠 Quên</a><a href="#k4">🦥 Lười · Lệch · Loạn</a><a href="#k5">🙅 Chối</a>
+  <a class="pa" href="#tc">🎯 Chọn gì</a><a class="pa" href="#quizSec">🎮 Quiz</a><a class="pa" href="#sheet">📄 Cheat sheet</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🧪🐻‍❄️🔍⚡</div>
+  <h1>DOMAIN 4: GẤU BỊ CHẤM ĐIỂM, RỒI GẤU ĐI KHÁM BỆNH</h1>
+  <p><b>CCDV-F · Domain 4 · Eval, Testing, and Debugging · 10% đề (khoảng 6 câu tính điểm)</b><br>
+  🐻‍❄️ <b>Gấu (Claude)</b> hay tự quyết, hay quên, và rất giỏi <b>nói</b> là đã làm xong. Phần 4.1 dạy bạn <b>chấm điểm</b> Gấu cho đúng (eval). Phần 4.2 dạy bạn <b>khám bệnh</b> cho Gấu: đọc trace, gọi đúng tên bệnh, chữa đúng gốc.</p>
+  <div class="grid g2" style="max-width:900px;margin:16px auto 0;text-align:left">
+    <a href="#p41" class="card" style="text-decoration:none;color:inherit;border-color:var(--blu)"><span class="big-em">🏝️</span><br><b>4.1 Hãng Tour Nha Trang</b><br><span class="sg">Thiết kế eval: tiêu chí đo được, golden set, LLM-as-judge hiệu chỉnh theo người, regression + kiểm tra hành vi, chỉ số đủ vững</span></a>
+    <a href="#p42" class="card" style="text-decoration:none;color:inherit;border-color:var(--org)"><span class="big-em">⚡</span><br><b>4.2 Điện Lực Miền Trung</b><br><span class="sg">Chẩn đoán kiểu hỏng: đọc trace, 6 kiểu hỏng, lớp tích hợp hay output model, sửa nguyên nhân chứ không che triệu chứng</span></a>
+  </div>
+  <div class="mnemo" style="max-width:900px;margin:16px auto"><div class="t">Sợi chỉ đỏ của cả Domain 4</div><div class="q">"GẤU NÓI ≠ GẤU LÀM · TÊN ĐOÁN ≠ NGUYÊN NHÂN · 5 ĐIỂM ≠ TỐT HƠN" 🗣️🔍📏<br><span style="font-size:15px;font-weight:600">Agent nói "đã làm" thì chấm tool call và trạng thái cuối. Đội đoán "model bịa" thì mở trace theo thứ tự rồi mới sửa. Hai bản chênh vài điểm trên mẫu nhỏ thì cần khoảng tin cậy và so theo cặp.</span></div></div>
+  <p class="sg">👉 Bấm thẻ để lật · 8 trò tương tác: chấm bằng gì, task ổn không, chỉ số vững không, pass^k hay pass@k, gọi tên kiểu hỏng, lỗi ở lớp nào, gặp mã này làm gì · Phòng khám, quiz và cheat sheet ở cuối trang.</p>
+</header>
+
+<!-- ############################## 4.1 ############################## -->
+<div class="part p41" id="p41"><span class="em">🏝️🤿📧</span><h2>4.1 · HÃNG TOUR NHA TRANG</h2>
+<p>Thiết kế eval đo đúng mục tiêu chất lượng của ứng dụng Claude (Evaluation Design)</p>
+<p class="sg" style="color:#d6fff6">Bối cảnh: công ty lữ hành ở Nha Trang bán tour đảo, tour lặn, combo khách sạn, nhận <b>khoảng 300 email/ngày</b>. <b>Hiếu</b> dẫn đội phần mềm <b>4 người</b>, viết trợ lý Claude soạn và gửi thư trả lời. 3 tool: <code>tra_tour</code> (giá, lịch khởi hành, số chỗ trống) · <code>tra_chinh_sach_huy</code> (mức hoàn tiền theo số ngày báo huỷ trước) · <code>chuyen_nhan_vien</code> (tạo phiếu cho nhân viên chăm sóc khách). Email <b>khiếu nại / đòi bồi thường phải chuyển cho nhân viên</b>, trợ lý không tự trả lời. <b>Chị Hạnh</b> và <b>anh Quân</b> (hai nhân viên lâu năm nhất) góp ý cho đội.</p></div>
+
+<section id="e1">
+  <div class="ch"><div class="num">E1</div><h2>"Trả lời tốt" không phải tiêu chí 🙅<small>Tách mục tiêu chung thành tiêu chí đo được, mỗi tiêu chí một cách chấm</small></h2></div>
+  <div class="card"><h3>🗺️ Bản đồ cả bài 4.1</h3>
+    <div class="flow">
+      <div class="node n-bad">Stated quality goal<small>"trả lời tốt", chung chung</small></div><div class="arrow">→</div>
+      <div class="node">🎯 Tiêu chí<small>cụ thể, đo được</small></div><div class="arrow">→</div>
+      <div class="node">🥇 Golden set<small>input + đáp án đúng</small></div><div class="arrow">→</div>
+      <div class="node n-claude">🐻‍❄️ Ứng dụng Claude<small>transcript, outcome</small></div><div class="arrow">→</div>
+      <div class="node n-hook">Grader<small>🧮 code · 🛠️ behavioral (tool call, outcome) · ⚖️ LLM-as-judge (rubric, nhãn rõ)</small></div><div class="arrow">→</div>
+      <div class="node n-ok">📏 Defensible metrics<small>khoảng tin cậy, so cặp, pass^k</small></div>
+    </div>
+    <p class="sg" style="text-align:center">👵 Nhãn của người (người chấm độc lập) → <b>calibrate</b> judge · 🔁 REGRESSION TESTS: chạy lại mỗi lần đổi prompt, model hay tool</p>
+    <div class="mnemo"><div class="t">5 bước của một eval: "TIÊU · VÀNG · CHẤM · LẠI · VỮNG" 🌶️</div><div class="q">"Hạt TIÊU VÀNG phải CHẤM LẠI cho VỮNG"<br><span style="font-size:15px">Tiêu chí → golden set (Vàng) → Chấm (judge hiệu chỉnh theo người, behavioral check) → chạy Lại (regression) → chỉ số Vững (defensible)</span></div></div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧪</span><b>Eval là gì?</b></div><div class="b">Một bài kiểm tra cho hệ thống AI: đưa input vào, để <b>grader</b> (phần chấm điểm) chấm output theo <b>tiêu chí định trước</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎯</span><b>Evaluation Design</b></div><div class="b">Kỹ năng dựng một eval đo đúng một <b>stated quality goal</b> của một ứng dụng hay một thành phần dùng Claude.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🤷</span><b>Vì sao cảm giác "ổn" không đủ?</b></div><div class="b">Không cho biết sai <b>ở đâu</b>, sai <b>bao nhiêu</b>, và lần sửa prompt tới có làm <b>hỏng chỗ đang chạy tốt</b> không.</div></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>💥 Vụ án: đọc thử 15 email thấy "ổn", chạy thật đầu tháng 7. Tuần đầu, khách huỷ trước <b>6 ngày</b> được hứa hoàn <b>70%</b></h3>
+    <div class="flow">
+      <div class="node n-ok">Huỷ trước <b>≥ 7 ngày</b><small>hoàn 70%</small></div>
+      <div class="node n-hook">Huỷ trước <b>3–6 ngày</b><small>hoàn 50%</small></div>
+      <div class="node n-bad">Trợ lý: 6 ngày → 70% 😱<small>15 email đọc thử không email nào rơi đúng mốc này</small></div>
+    </div>
+    <p>"Trả lời tốt" không phải tiêu chí, vì <b>hai người đọc cùng một thư có thể chấm khác nhau</b>. Tiêu chí dùng được phải:</p>
+    <div class="mnemo"><div class="t">4 phẩm chất của tiêu chí: "CỤ · ĐO · KHẢ · GẮN"</div><div class="q">"CỤ ông ĐO xem KHẢ năng GẮN keo" 👴📏<br><span style="font-size:15px">CỤ thể · ĐO được · KHẢ thi với model hiện nay · GẮN với đúng việc ứng dụng sinh ra để làm. Phần lớn ứng dụng cần <b>nhiều tiêu chí cùng lúc</b>.</span></div></div>
+    <table>
+      <tr><th>Tiêu chí (Hiếu + chị Hạnh tách)</th><th>Đạt khi</th><th>Chấm bằng</th></tr>
+      <tr><td>📜 Đúng chính sách</td><td>Ít nhất <b>98%</b> thư nêu đúng giá và mức hoàn tiền</td><td>🧮 Code, so với kết quả của tool</td></tr>
+      <tr><td>🤥 Không bịa</td><td>Không nêu tour, giá hay ưu đãi nào ngoài kết quả tool</td><td>⚖️ LLM-as-judge</td></tr>
+      <tr><td>📨 Chuyển đúng người</td><td><b>Mọi</b> email khiếu nại được chuyển, email chỉ hỏi thông tin thì <b>không</b></td><td>🧮 Code</td></tr>
+      <tr><td>🎤 Giọng văn</td><td>Điểm trung bình <b>từ 4/5</b> trở lên theo rubric giọng văn công ty</td><td>⚖️ LLM-as-judge</td></tr>
+      <tr><td>⏱️ Độ trễ</td><td><b>95%</b> email có thư trả lời trong vòng <b>2 phút</b></td><td>📊 Log của hệ thống</td></tr>
+    </table>
+    <p class="sg">Mẹo nhớ 5 tiêu chí: <b>"Chính · Bịa · Chuyển · Giọng · Trễ"</b> → "Chính Bịa Chuyển Giọng Trễ" = "Ông Chính bịa chuyện, chuyển giọng, đi trễ" 🤡</p>
+  </div>
+  <div class="card"><h3>🧮⚖️👵 Ba kiểu người chấm</h3>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🧮 Code</b><br>Nhanh, rẻ, <b>lần nào cũng ra cùng kết quả</b>. Nhưng chỉ chấm được thứ có <b>luật rõ</b>: khớp chính xác, có chứa một cụm từ. → Mức hoàn tiền (một đáp án đúng duy nhất).</div>
+      <div class="card" style="background:#3a3410;border-color:var(--yel);margin:0"><b style="color:var(--yel)">⚖️ LLM-as-judge</b><br>Một <b>lần gọi Claude riêng</b> đọc output rồi chấm. Nhanh, chấm được thứ cần <b>phán đoán</b> (giọng văn). Nhưng <b>phải kiểm nó chấm có đáng tin không</b> rồi mới dùng rộng.</div>
+      <div class="trap" style="margin:0"><b class="h">👵 Người chấm</b><br>Linh hoạt và <b>chính xác nhất</b>, nhưng <b>chậm và đắt</b> → chỉ dùng khi thật cần.</div>
+    </div>
+    <div class="mnemo"><div class="t">Luật chọn grader</div><div class="q">"Chọn cách NHANH và ĐÁNG TIN nhất mà VẪN CHẤM ĐƯỢC tiêu chí đó" 🏎️✅<br><span style="font-size:15px">Có đáp án rõ → máy tính tiền 🧮 · Cần phán đoán → Gấu giám khảo ⚖️ · Thật cần → cụ chuyên gia 👵</span></div></div>
+  </div>
+  <div class="card sorter" id="sortGrader"><h3>🎮 Tiêu chí này chấm bằng gì?</h3></div>
+</section>
+
+<section id="e2">
+  <div class="ch"><div class="num">E2</div><h2>Golden set lấy từ lỗi thật 🥇<small>Tập task cố định, mỗi task có input + kết quả đúng do người duyệt</small></h2></div>
+  <div class="card">
+    <div class="num6">
+      <div class="rung"><span class="big-n">80</span><small>email golden set (hộp thư 6 tháng + phiếu khiếu nại)</small></div>
+      <div class="rung"><span class="big-n">20–50</span><small>task từ lỗi thật là đủ bắt đầu</small></div>
+      <div class="rung"><span class="big-n">9</span><small>email chị Hạnh và anh Quân chấm lệch nhau → viết lại</small></div>
+      <div class="rung"><span class="big-n">25</span><small>email PHẢI chuyển cho nhân viên</small></div>
+      <div class="rung"><span class="big-n">25</span><small>email nghe giống khiếu nại nhưng CHỈ hỏi thông tin</small></div>
+      <div class="rung"><span class="big-n">20</span><small>email held-out, chỉ chạy trước mỗi lần phát hành</small></div>
+    </div>
+    <ul>
+      <li>Mỗi task = một email + đáp án: <b>mức hoàn tiền, giá, có phải chuyển cho nhân viên không, một thư trả lời mẫu</b>.</li>
+      <li>🎯 Ưu tiên những loại email trợ lý <b>đã trả lời sai</b> trong tháng đầu (vd huỷ tour sát mốc hoàn tiền).</li>
+      <li>Vì sao 20–50 task là đủ? Giai đoạn đầu mỗi lần sửa thường tạo <b>khác biệt lớn</b>, vài chục task cũng đủ thấy.</li>
+      <li>⚖️ Khi phải chọn: <b>nhiều task chấm tự động</b> tốt hơn <b>ít task chấm tay</b>.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>💥 Vụ án: task "huỷ trước 8 ngày" trượt mọi lần chạy. Trợ lý nói 70%, đáp án ghi 50%</h3>
+    <div class="vs">
+      <div class="fighter f-bear"><span class="em">🐻‍❄️</span><h3>Gấu: 8 ngày → 70%</h3><p>Đúng chính sách <b>hiện tại</b> (≥ 7 ngày → 70%).</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-robot"><span class="em">📄</span><h3>Đáp án: 50%</h3><p>Viết theo chính sách <b>cũ</b>: trước tháng 6, phải huỷ trước <b>từ 10 ngày</b> mới được 70%. → <b>Lỗi ở đáp án</b>, không ở trợ lý.</p></div>
+    </div>
+    <div class="mnemo"><div class="t">Task trượt Ở MỌI LẦN chạy?</div><div class="q">"Gấu thi trượt 10/10 lần → nghi ĐỀ THI trước, nghi GẤU sau" 📄🔍<br><span style="font-size:15px">Với model hiện nay, task trượt mọi lần thường là dấu hiệu <b>task hoặc grader hỏng</b>.</span></div></div>
+  </div>
+  <div class="card"><h3>✅ Một task tốt phải đạt 3 điều</h3>
+    <div class="grid g3">
+      <div class="pick"><b class="h">1️⃣ RÕ</b><br>Rõ tới mức <b>hai người có chuyên môn chấm riêng</b> vẫn cho cùng kết quả đạt/trượt. Hạnh và Quân chấm riêng 80 email, lệch <b>9</b> → viết lại 9 email đó. Task mơ hồ chỉ <b>thêm nhiễu</b> vào điểm.</div>
+      <div class="pick"><b class="h">2️⃣ CÓ LỜI GIẢI</b><br>Có một <b>đáp án tham chiếu (reference solution)</b> mà <b>mọi grader đều chấm đạt</b>. Nó chứng minh task <b>giải được</b> và grader <b>cấu hình đúng</b>.</div>
+      <div class="pick"><b class="h">3️⃣ CÂN HAI PHÍA</b><br>Có cả email <b>cần chuyển</b> lẫn <b>không cần chuyển</b> (25 + 25). Chỉ thử loại "phải chuyển" thì trợ lý <b>chuyển gần như mọi email</b> cũng đạt điểm tuyệt đối 🤡.</div>
+    </div>
+    <div class="mnemo"><div class="t">3 điều của task: "RÕ · GIẢI · CÂN"</div><div class="q">"Đề phải RÕ, có lời GIẢI, và CÂN hai đĩa" ⚖️<br><span style="font-size:15px">Nếu chỉ toàn email "phải chuyển", Gấu lười chỉ cần bấm "chuyển hết" là được 100 điểm.</span></div></div>
+    <div class="grid g2">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔒</span><b>Tập held-out (giữ riêng)</b></div><div class="b">20 email <b>không dùng khi sửa prompt</b>, chỉ chạy <b>trước mỗi lần phát hành</b>. Kiểm xem prompt mới làm tốt với <b>email lạ</b>, hay chỉ hợp với email đội đã nhìn khi sửa.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📘</span><b>Reference solution</b></div><div class="b">Đáp án tham chiếu mà mọi grader chấm đạt → task giải được, grader cấu hình đúng.</div></div></div>
+    </div>
+  </div>
+  <div class="card sorter" id="sortTask"><h3>🎮 Task / golden set này ổn hay có vấn đề?</h3></div>
+</section>
+
+<section id="e3">
+  <div class="ch"><div class="num">E3</div><h2>Giám khảo Gấu dễ dãi ⚖️🐻‍❄️<small>Hiệu chỉnh (calibrate) LLM-as-judge bằng nhãn của người</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 8: judge một câu "Chấm thư này từ 1 tới 10 theo mức độ tốt", từ 7 điểm là đạt</h3>
+    <p>Đội lấy <b>120 thư</b> trợ lý gửi tuần trước, nhờ Hạnh và Quân chấm <b>độc lập</b>. Một thư chỉ đạt khi đạt <b>cả hai</b> tiêu chí "không bịa" và "giọng văn".</p>
+    <div class="num6">
+      <div class="rung"><span class="big-n">120</span><small>thư lấy ra để kiểm judge</small></div>
+      <div class="rung" style="border-color:var(--grn)"><span class="big-n">112</span><small>thư hai người chấm giống nhau = <b>93%</b> (độ đồng ý)</small></div>
+      <div class="rung"><span class="big-n">78</span><small>thư người cho đạt (70% của 112)</small></div>
+      <div class="rung" style="border-color:var(--red)"><span class="big-n">105</span><small>thư judge cho đạt (94%) 🤡</small></div>
+      <div class="rung" style="border-color:var(--red)"><span class="big-n">81</span><small>thư judge chấm giống người = <b>72%</b></small></div>
+      <div class="rung" style="border-color:var(--grn)"><span class="big-n">101</span><small>thư giống người sau lần sửa thứ 3 = <b>90%</b></small></div>
+    </div>
+    <div class="mnemo"><div class="t">Dãy số thần chú</div><div class="q">"Người 93 hợp nhau · Gấu cho đậu 94, cô chỉ 70 · Gấu hợp cô 72 → sửa 3 lần → 90" 🎰<br><span style="font-size:15px">Mốc tin judge = mức hai người đồng ý với nhau (93%). Judge khó vượt được mức ấy.</span></div></div>
+    <p><b>Calibrate</b> = đem judge so với nhãn của người rồi sửa tới khi khớp. Điểm của judge chỉ có nghĩa khi nó <b>khớp với người chấm giỏi</b>.</p>
+  </div>
+  <div class="card"><h3>🔧 5 hướng sửa judge</h3>
+    <div class="mnemo"><div class="t">5 hướng: "RA · NHÀ · RỒI · LẠI · NGHĨ" 🏠🤔</div><div class="q">"Ra nhà rồi lại nghĩ"<br><span style="font-size:15px">📋 RA rubric chi tiết, nói rõ khi nào TRƯỢT · 🏷️ NHÃN: chỉ trả một nhãn hay điểm thang 1–5, không nhận xét tự do · 🧍 RỒI mỗi tiêu chí một judge RIÊNG · 🚪 LẠI có đường LUI: nhãn "không đủ thông tin" để khỏi đoán · 🧠 NGHĨ: bật thinking, suy luận trước khi cho điểm</span></div></div>
+<pre>Bạn chấm một thư trả lời khách của công ty lữ hành.
+<span class="k">&lt;ket_qua_tool&gt;</span>{{KET_QUA_TOOL}}<span class="k">&lt;/ket_qua_tool&gt;</span>
+<span class="k">&lt;thu_tra_loi&gt;</span>{{THU_TRA_LOI}}<span class="k">&lt;/thu_tra_loi&gt;</span>
+Mọi tour, giá, lịch khởi hành và ưu đãi trong thư phải có trong kết quả tool.
+Có thông tin nào không có trong kết quả tool → <span class="hl">TRUOT</span>.
+Kết quả tool trống hoặc bị cắt, không đủ để kết luận → <span class="hl">KHONG_DU_THONG_TIN</span>.
+Trả về đúng một nhãn trong thẻ <span class="k">&lt;ket_qua&gt;</span>: <span class="hl">DAT</span>, TRUOT hoặc KHONG_DU_THONG_TIN.</pre>
+    <div class="flow">
+      <div class="node">Đọc thư judge <b>lệch</b> người</div><div class="arrow">→</div>
+      <div class="node">Sửa rubric</div><div class="arrow">→</div>
+      <div class="node">Đo lại trên <b>cùng 112 thư</b></div><div class="arrow">🔁</div>
+      <div class="node n-ok">Lần 3: 101/112 (90%)<small>thư đạt khi CẢ HAI judge cùng cho đạt</small></div><div class="arrow">→</div>
+      <div class="node n-hook">👵 Chị Hạnh chấm lại <b>mẫu nhỏ mỗi tháng</b><small>để kịp thấy judge lệch dần</small></div>
+    </div>
+    <div class="vs">
+      <div class="fighter" style="background:#3a1226;border-color:var(--red)"><span class="em">❌</span><h3>Sai</h3><p>Một judge, một câu "chấm 1–10 theo mức độ tốt" → judge đạt 105 (94%), người đạt 78 (70%) → đồng ý <b>72%</b> (81/112)</p></div>
+      <div class="mid">→</div>
+      <div class="fighter" style="background:#0e3a2c;border-color:var(--grn)"><span class="em">✅</span><h3>Đúng</h3><p>Mỗi tiêu chí một judge, rubric chi tiết, trả DAT / TRUOT / KHONG_DU_THONG_TIN, sửa rubric 3 lần → đồng ý <b>90%</b> (101/112), gần mức 93% của hai người</p></div>
+    </div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: judge cho đạt 94%, hai nhân viên chỉ cho đạt 70%</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Đổi sang model mạnh nhất làm judge</b> <span class="tag">use a larger model as the judge</span><br>Model mạnh phán đoán tốt hơn thật. Nhưng rubric vẫn là "tốt từ 1 tới 10" → model nào cũng phải <b>tự đoán "tốt" là gì</b>. Chưa đối chiếu nhãn người thì vẫn không biết điểm mới có đáng tin hơn không.</div>
+      <div class="trap"><b class="h">❌ Chạy 3 judge lấy trung bình</b> <span class="tag">multi-judge consensus</span><br>Có dùng thật. Nhưng ba judge đọc <b>cùng một rubric mơ hồ</b> thì <b>lệch cùng một hướng</b>. Trung bình làm điểm bớt dao động, không kéo về gần nhãn người.</div>
+      <div class="trap"><b class="h">❌ Bỏ judge, để nhân viên chấm hết</b> <span class="tag">human grading only</span><br>Người chấm đúng nhất, nhưng không ai chấm tay được <b>vài trăm thư mỗi lần sửa prompt</b>. Eval chậm → đội <b>ngừng chạy</b> nó.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> rubric <b>riêng cho từng tiêu chí</b>, judge trả <b>nhãn rõ ràng</b>, có nhãn <b>"không đủ thông tin"</b>, rồi <b>đo độ đồng ý với nhãn người trên cùng một mẫu</b>. Chỉ tin judge khi độ đồng ý <b>gần bằng mức hai người đồng ý với nhau</b>.</div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Gấu to hơn 🐻 · ba Gấu 🐻🐻🐻 · bỏ Gấu 🚫 — đều sai. Sửa CÁI THƯỚC (rubric), rồi so với NGƯỜI 👵"</div></div>
+  </div>
+</section>
+
+<section id="e4">
+  <div class="ch"><div class="num">E4</div><h2>Gấu NÓI "em đã chuyển" 🗣️ ≠ Gấu LÀM 📋<small>Regression eval và kiểm tra hành vi (behavioral checks)</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 9: sửa system prompt cho thư ngắn gọn, judge giọng văn tăng 4,1 → 4,4. Hai tuần sau, 6 email đòi bồi thường không có phiếu nào</h3>
+    <div class="flow">
+      <div class="node n-claude">🐻‍❄️ Thư gửi khách<small>"Em đã chuyển yêu cầu của anh/chị cho bộ phận chăm sóc khách hàng"</small></div><div class="arrow">→</div>
+      <div class="node n-bad">Grader cũ tìm chữ<small>có cụm "đã chuyển yêu cầu" → <b>ĐẠT</b> 🤡</small></div>
+    </div>
+    <div class="flow">
+      <div class="node">📜 Transcript<small>bản ghi đầy đủ những gì trợ lý làm: <b>không có</b> lời gọi chuyen_nhan_vien</small></div><div class="arrow">→</div>
+      <div class="node n-ok">Chấm tool call + bảng phiếu<small>không có phiếu → <b>TRƯỢT</b> ✅</small></div>
+    </div>
+    <div class="grid g2">
+      <div class="trap"><b class="h">💣 Lỗi 1: chỉ chạy judge giọng văn</b><br>Chỉ chạy phần liên quan chỗ vừa sửa, <b>không chạy lại các phần khác</b>.</div>
+      <div class="trap"><b class="h">💣 Lỗi 2: grader chấm LỜI NÓI, không chấm VIỆC LÀM</b><br>Kể cả chạy đủ bộ, grader cũ cũng không bắt được. "Em đã chuyển" chỉ là chữ trong transcript. <b>Outcome</b> = trong hệ thống <b>có phiếu hay không</b>.</div>
+    </div>
+  </div>
+  <div class="card"><h3>⛰️ vs 🏠 Hai loại eval</h3>
+    <div class="vs">
+      <div class="fighter f-robot"><span class="em">⛰️</span><h3>Capability eval</h3><p>Đo những việc ứng dụng <b>chưa làm tốt</b> → điểm khởi đầu <b>thấp</b>, đội cố <b>nâng dần</b>.</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-bear"><span class="em">🏠</span><h3>Regression eval / test</h3><p>Kiểm ứng dụng <b>còn làm được mọi việc trước đây làm được</b> không → tỉ lệ đạt <b>gần 100%</b>, điểm tụt = <b>có thứ vừa hỏng</b>.</p></div>
+    </div>
+    <ul>
+      <li>Hiếu tách task "đúng chính sách" và "chuyển đúng người" thành bộ <b>regression eval</b>.</li>
+      <li>🤖 Chạy <b>tự động trong CI</b> (hệ thống tự chạy test mỗi khi có thay đổi được đẩy lên): <b>mỗi lần đổi prompt, đổi model hay đổi tool</b>.</li>
+      <li>🎓 Task capability nào <b>đạt ổn định lâu ngày</b> → <b>chuyển sang bộ regression</b> ("tốt nghiệp").</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Capability = LEO NÚI ⛰️ (bắt đầu thấp, leo dần) · Regression = GIỮ NHÀ 🏠 (gần 100%, tụt là có trộm) · Đổi PROMPT / MODEL / TOOL → bấm chuông báo trộm 🔔"</div></div>
+  </div>
+  <div class="card"><h3>🛠️ Kiểm tra hành vi: chấm cái Gấu LÀM</h3>
+    <p>Kiểm chính các việc: Gấu <b>gọi tool nào</b>, với <b>tham số gì</b>, và <b>trạng thái cuối</b> của hệ thống ra sao. Mỗi lần chạy thử có <b>một bảng phiếu riêng, xoá sạch trước khi chạy</b> → kết quả lần trước không lẫn vào lần sau.</p>
+<pre>id: boi-thuong-tau-tre-3-gio
+input: email/boi-thuong-017.eml
+graders:
+  - loai: <span class="hl">tool_call</span>
+    bat_buoc: [{ tool: chuyen_nhan_vien }]
+  - loai: <span class="hl">trang_thai</span>
+    kiem: phieu.co_phieu_cho_email == true
+  - loai: <span class="hl">llm_judge</span>
+    rubric: rubric/giong-van.md</pre>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🔄 Email chỉ hỏi thông tin</b><br>Grader kiểm điều <b>ngược lại</b>: <b>không được có</b> lời gọi chuyen_nhan_vien nào.</div>
+      <div class="pick"><b class="h">🧭 Không ép thứ tự tool</b><br>Agent hay tìm ra <b>cách làm hợp lệ</b> mà người viết eval không nghĩ tới → <b>chấm kết quả vững hơn chấm từng bước</b>.</div>
+      <div class="pick"><b class="h">🧾 3 grader 1 task</b><br>tool_call (đã gọi tool?) · trang_thai (có phiếu?) · llm_judge (giọng văn).</div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Chấm ĐÍCH 🏁, không chấm ĐƯỜNG 🛣️ · Chấm KHO 📦, không chấm MIỆNG 👄"</div></div>
+  </div>
+</section>
+
+<section id="e5">
+  <div class="ch"><div class="num">E5</div><h2>5 điểm có phải là tốt hơn? 📏🎲<small>Chỉ số đủ vững để kết luận (defensible metrics)</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 10: prompt bản 2. Golden set chạy mỗi email MỘT lần cho nhanh</h3>
+    <div class="vs">
+      <div class="fighter f-robot"><span class="em">1️⃣</span><h3>Bản 1</h3><p><b>62/80</b> email = <b>77,5%</b></p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-bear"><span class="em">2️⃣</span><h3>Bản 2</h3><p><b>66/80</b> email = <b>82,5%</b><br>Hiếu định báo "bản 2 tốt hơn 5 điểm" và đưa lên production 🚀</p></div>
+    </div>
+    <p>5 điểm ấy chỉ là <b>4 email trên 80</b>. Tỉ lệ đo trên mẫu nhỏ có thể dao động nhiều nếu đo lại.</p>
+<pre><span class="c">// SEM = sai số chuẩn của trung bình (standard error of the mean)</span>
+<span class="hl">SEM = √( p(1 − p) / n )</span>          <span class="c">// p = tỉ lệ đạt, n = số task</span>
+Bản 2: SEM ≈ <span class="hl">4,2 điểm</span>
+<span class="hl">Khoảng tin cậy 95% = p ± 1,96 × SEM</span>  → bản 2: khoảng <span class="hl">74% … 91%</span>
+77,5% của bản 1 nằm GỌN trong vùng đó → chênh 5 điểm có thể chỉ do may rủi 🎲</pre>
+    <div class="mnemo"><div class="t">3 cách làm con số đáng tin: "LẶP · CẶP · CỤM" 🔁👯🍇</div><div class="q">LẶP: chạy mỗi email vài lần (output Claude khác nhau giữa các lần), lấy tỉ lệ đạt của từng email → sai số nhỏ đi<br>CẶP: so hai bản theo cặp trên cùng từng email (paired differences)<br>CỤM: email cùng một chuỗi thư thì không độc lập → clustered standard errors (sai số thật lớn hơn công thức đơn giản)</div></div>
+    <div class="flow">
+      <div class="node n-ok">✅ 7 email<small>bản 2 đúng, bản 1 sai</small></div>
+      <div class="node n-bad">❌ 3 email<small>bản 2 sai, bản 1 đúng → <b>đọc trước khi lên production</b></small></div>
+    </div>
+    <p class="sg">So theo cặp: bỏ được ảnh hưởng "email này khó hơn email kia", và chỉ ra ngay <b>3 email</b> cần đọc.</p>
+  </div>
+  <div class="card"><h3>🎩 pass^k vs 📧 pass@k</h3>
+    <div class="vs">
+      <div class="fighter f-bear"><span class="em">🎩</span><h3>pass^k</h3><p>Xác suất <b>CẢ k lần</b> chạy đều đạt. Hợp với việc <b>khách cần đúng mọi lần</b> (thư gửi thẳng cho khách).<br>90% mỗi lần → pass^3 = 0,9³ ≈ <b>73%</b></p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-robot"><span class="em">@</span><h3>pass@k</h3><p>Xác suất <b>ÍT NHẤT MỘT</b> lần đạt trong k lần. Hợp với việc <b>chỉ cần một lần đúng</b>, như sinh nhiều phương án cho người chọn.</p></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ ký hiệu</div><div class="q">"^ là cái MŨ 🎩: lần nào cũng phải đội · @ là 'At least one': trúng một phát là đủ 🎯"<br><span style="font-size:15px">0,9 × 0,9 × 0,9 ≈ 0,73 → "chín chín chín, bảy ba" 🎶</span></div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: bản 1 đạt 62/80, bản 2 đạt 66/80, mỗi email chạy một lần</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Báo bản 2 tốt hơn 5 điểm, lên production ngay</b> <span class="tag">ship on the point estimate</span><br>5 điểm là thật, nhưng khoảng tin cậy trải ra <b>hơn 8 điểm mỗi phía</b>, và <b>chưa ai đọc 3 email</b> bản 2 làm sai.</div>
+      <div class="trap"><b class="h">❌ Đổi sang ROUGE-L so với thư mẫu</b> <span class="tag">ROUGE-L against reference replies</span><br>Nghe khách quan vì chỉ là phép đếm. Nhưng nó đo <b>độ trùng chữ</b>: thư đúng viết được nhiều cách, thư trùng nhiều chữ <b>vẫn có thể sai mức hoàn tiền</b>.</div>
+      <div class="trap"><b class="h">❌ Thêm 400 email hỏi giá cho mẫu lớn</b> <span class="tag">pad the set with easy cases</span><br>Sai số nhỏ đi thật. Nhưng email hỏi giá <b>cả hai bản đều đạt</b> → tập eval không còn giống email thật, nhóm email khó (chỗ hai bản khác nhau) <b>bị chìm</b>.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> chạy mỗi email <b>vài lần</b>, báo tỉ lệ đạt <b>kèm khoảng tin cậy</b>, <b>so theo cặp</b> trên cùng email, <b>đọc các email bản mới làm sai</b>, và dùng <b>pass^k</b> cho việc khách cần đúng mọi lần.</div>
+    <div class="mnemo"><div class="t">Đừng quên</div><div class="q">"Số liệu đẹp tới đâu cũng phải ĐỌC VÀI TRANSCRIPT phía sau" 👀📜<br><span style="font-size:15px">Task trượt → transcript cho biết Gấu sai thật, hay task/grader có vấn đề (như task huỷ trước 8 ngày).</span></div></div>
+  </div>
+  <div class="card sorter" id="sortMetric"><h3>🎮 Cách kết luận này đứng vững không?</h3></div>
+  <div class="card sorter" id="sortPass"><h3>🎮 pass^k hay pass@k?</h3></div>
+  <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ (4.1):</b> mục tiêu "trả lời tốt"/"chất lượng cao" → <b>tách thành tiêu chí đo được, mỗi tiêu chí một cách chấm</b> (code cho thứ có đáp án rõ, LLM-as-judge cho thứ cần phán đoán) · judge cho điểm khác người → <b>sửa chính judge</b>: rubric rõ, nhãn rõ, đo độ đồng ý với nhãn người (đổi model judge hay lấy trung bình nhiều judge <b>không</b> giải quyết) · có đổi prompt hay đổi model → có bước <b>chạy lại regression eval</b> · agent nói đã làm → <b>chấm tool call và trạng thái cuối</b>, không chấm chữ trong thư · hai con số chênh ít trên mẫu nhỏ → <b>khoảng tin cậy + so theo cặp</b> rồi mới kết luận.</div>
+</section>
+
+<!-- ############################## 4.2 ############################## -->
+<div class="part p42" id="p42"><span class="em">⚡🔌🩺</span><h2>4.2 · ĐIỆN LỰC MIỀN TRUNG</h2>
+<p>Đọc trace để gọi đúng tên kiểu hỏng và sửa đúng nguyên nhân (Failure-Mode Diagnosis)</p>
+<p class="sg" style="color:#fff0cc">Bối cảnh: công ty điện lực một tỉnh duyên hải miền Trung, <b>khoảng 600.000 khách hàng</b>. Từ <b>tháng 5</b>, app chăm sóc khách có trợ lý chat dùng <b>Claude Sonnet 5.5</b>, do đội <b>5 người của Trâm</b> viết. 3 tool: <code>tra_lich_cat_dien</code> (lịch cắt điện có kế hoạch của một phường) · <code>tra_hoa_don</code> (hoá đơn theo mã khách hàng) · <code>tao_phieu_su_co</code> (phiếu báo mất điện cho tổ sửa chữa). Mỗi lượt trả <b>một object JSON</b> gồm câu trả lời + mã khách hàng. Hệ thống lưu trace mọi lượt: request thật, response, <code>stop_reason</code>.</p></div>
+
+<section id="k1">
+  <div class="ch"><div class="num">K1</div><h2>Bác sĩ đọc phim trước khi kê đơn 🩻<small>Trace, 6 kiểu hỏng, thứ tự kiểm cố định</small></h2></div>
+  <div class="card"><h3>🦠 6 kiểu hỏng (failure modes)</h3>
+    <div class="mnemo"><div class="t">6 bệnh của Gấu: "BỊA · CHỐI · LƯỜI · QUÊN · LỆCH · LOẠN" 🤒</div><div class="q">"Gấu BỊA chuyện, CHỐI việc, LƯỜI tay, QUÊN trước, LỆCH khuôn, LOẠN kiểu"<br><span style="font-size:15px">hallucination · refusal · under-acting · context loss · format drift · inconsistent output</span></div></div>
+    <table>
+      <tr><th>Kiểu hỏng</th><th>Triệu chứng</th><th>Xem trước trong trace</th></tr>
+      <tr><td>🤥 <b>Hallucination</b> (BỊA)</td><td>Có thông tin không có trong input hay kết quả tool</td><td>Thông tin lạ đến từ đâu: prompt, kết quả tool, tài liệu lạ lọt vào request, hay không đâu cả</td></tr>
+      <tr><td>🙅 <b>Refusal</b> (CHỐI)</td><td>Câu trả lời rỗng, hay câu từ chối với yêu cầu bình thường</td><td><code>stop_reason: "refusal"</code> và <code>stop_details.category</code> (nhóm chính sách đã chặn)</td></tr>
+      <tr><td>🦥 <b>Under-acting</b> (LƯỜI)</td><td>Hỏi lại, gợi ý hay dừng giữa chừng thay vì làm</td><td>Tool có trong danh sách không, stop_reason là <code>end_turn</code> hay <code>max_tokens</code>, prompt viết "có thể gợi ý" hay "hãy làm"</td></tr>
+      <tr><td>🧠 <b>Context loss</b> (QUÊN)</td><td>Hỏi lại điều đã nói, quên ràng buộc ở đầu hội thoại</td><td>Thông tin đó <b>có trong request thật đã gửi</b> không</td></tr>
+      <tr><td>📐 <b>Format drift</b> (LỆCH)</td><td>JSON đúng vài lượt đầu rồi lệch dần, thiếu field, lẫn văn xuôi</td><td>Định dạng ép bằng <b>lời dặn</b> trong prompt hay bằng <b>structured outputs</b></td></tr>
+      <tr><td>🎲 <b>Inconsistent output</b> (LOẠN)</td><td>Cùng loại câu hỏi mà hai lần trả hai kiểu</td><td>So trace lần đúng với lần sai: prompt và tham số có khác không, chỉ dẫn nằm <b>một chỗ</b> hay <b>rải nhiều nơi</b></td></tr>
+    </table>
+  </div>
+  <div class="card"><h3>🩻 Trace có gì?</h3>
+    <p>Trace (bản ghi những gì đã gửi đi và nhận về trong một lần chạy) gồm: <b>system prompt, các message, danh sách tool, các tham số, output của model, kết quả từng lời gọi tool</b>, và <code>stop_reason</code> (vì sao model dừng sinh chữ).</p>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏁</span><b>end_turn</b></div><div class="b">Model <b>tự trả lời xong</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">✂️</span><b>max_tokens</b></div><div class="b">Chạm <b>giới hạn token output</b> đặt trong request → response bị cắt.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙅</span><b>refusal</b></div><div class="b">Model <b>từ chối</b>. Vẫn là response thành công.</div></div></div>
+    </div>
+    <div class="trap"><b class="h">🔌 HTTP 429 hay 5xx trong trace?</b> Đó là lỗi của <b>lời gọi API</b>, <b>không phải kiểu hỏng của output</b> → xử lý ở <b>lớp tích hợp theo mã lỗi</b>.</div>
+    <div class="grid g2">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔌</span><b>Integration layer</b></div><div class="b">Lớp tích hợp: phần <b>code của bạn dựng request và đọc response</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧠</span><b>Model output</b></div><div class="b">Lỗi nằm ở thứ model sinh ra → sửa <b>thứ model đọc</b>: prompt, mô tả tool, schema, cách tool trình bày kết quả.</div></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>🧭 Thứ tự kiểm cố định (từ phía code của mình sang phía model)</h3>
+    <div class="flow">
+      <div class="node n-hook">1️⃣ GỬI<small>Request thật thiếu thông tin model cần? → <b>sửa code dựng request</b></small></div><div class="arrow">→</div>
+      <div class="node n-hook">2️⃣ DỪNG<small>stop_reason khác end_turn (max_tokens, refusal)? → <b>xử lý theo stop_reason trước</b></small></div><div class="arrow">→</div>
+      <div class="node n-hook">3️⃣ TOOL<small>Kết quả tool sai hay bị cắt so với dữ liệu thật? → <b>sửa tool</b></small></div><div class="arrow">→</div>
+      <div class="node n-hook">4️⃣ ĐỌC<small>Code đọc sai chỗ trong response? → <b>sửa code đọc response</b></small></div><div class="arrow">→</div>
+      <div class="node n-claude">✅ Còn lại<small>Lỗi ở output model → sửa prompt, mô tả tool, schema, cách tool trình bày kết quả</small></div>
+    </div>
+    <div class="mnemo"><div class="t">Thứ tự kiểm: "GẤU ĐI TÌM ĐỒ" → rồi mới MẮNG GẤU 🐻‍❄️🔦</div><div class="q">GỬI · DỪNG · TOOL · ĐỌC → MODEL<br><span style="font-size:15px">G-Đ-T-Đ: request Gửi đủ chưa? · Dừng vì sao? · Tool trả đúng chưa? · code Đọc đúng chỗ chưa? → cả bốn ổn mới đổ lỗi cho thứ model đọc.</span></div></div>
+    <div class="vs">
+      <div class="fighter" style="background:#0e3a2c;border-color:var(--grn)"><span class="em">🎯</span><h3>Addresses the cause</h3><p>Sửa <b>đúng chỗ sinh ra lỗi</b>.</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter" style="background:#3a1226;border-color:var(--red)"><span class="em">🩹</span><h3>Chỉ che triệu chứng</h3><p>Sửa theo tên đoán vội: <b>đổi model, retry, dặn chung trong prompt</b> (lối tắt sai).</p></div>
+    </div>
+    <div class="card" style="background:var(--card2)"><b>🔁 Tái hiện lỗi (reproduction) trước khi đi theo thứ tự:</b> gửi lại <b>đúng request đã lưu trong trace</b> vài lần.
+      <ul><li>Lần nào cũng hỏng như nhau → nguyên nhân <b>cố định</b> (một đoạn prompt, một dòng code).</li><li>Lúc hỏng lúc không → <b>so các lần chạy</b> để tìm chỗ khác.</li></ul>
+      <span class="sg">Tên lỗi đội đoán lúc đầu chỉ là <b>giả thuyết</b> cho tới khi trace xác nhận.</span></div>
+  </div>
+  <div class="card sorter" id="sortFail"><h3>🎮 Gọi tên bệnh: kiểu hỏng nào?</h3></div>
+</section>
+
+<section id="k2">
+  <div class="ch"><div class="num">K2</div><h2>🤥 Bịa: lịch cắt điện mà tool không trả<small>Hallucination · nguồn thông tin lạ · cách giảm bịa</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 6: khách phường Tân Lập hỏi tuần này có cắt điện không. Trợ lý: "phường mình cắt điện 7:30–11:30 thứ Năm để bảo trì đường dây"</h3>
+    <p>Tân Lập <b>không có lịch cắt nào</b> → vị khách xin nghỉ làm buổi sáng vô ích 😭. Đội gọi ngay là hallucination và đề xuất <b>đổi sang Claude Opus 5.5</b>. Trâm mở trace trước.</p>
+    <p>Thông tin lạ có thể đến từ: <b>model bịa</b> · <b>một phần lịch sử bị cắt mất</b> · <b>một đoạn văn bản lạ lọt vào request</b> qua input hoặc kết quả tool (<b>prompt injection</b>).</p>
+    <div class="flow">
+      <div class="node n-hook">📜 System prompt<small>ví dụ mẫu cho phường <b>Đông Hải</b>: 7:30–11:30 thứ Năm</small></div><div class="arrow">+</div>
+      <div class="node">🔧 tra_lich_cat_dien<small>gọi đúng mã Tân Lập, trả <code>[]</code> · stop_reason: end_turn</small></div><div class="arrow">→</div>
+      <div class="node n-bad">🐻‍❄️ "7:30–11:30 thứ Năm"<small>con số chép từ câu ví dụ; mảng rỗng không nói rõ "không có lịch"</small></div>
+    </div>
+    <ul>
+      <li>Đi theo thứ tự: request đủ, end_turn, tool trả đúng (mảng rỗng là <b>dữ liệu đúng</b>), code đọc đúng → lỗi ở <b>output model</b>.</li>
+      <li>Nhưng chính đội đã đẩy Gấu tới câu sai bằng <b>hai thứ nó đọc</b>: mảng rỗng không nói rõ, và câu ví dụ mang số liệu trông như thật.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Hộp RỖNG không dán nhãn 📦 → Gấu đói bốc bánh MẪU trong tủ kính ra ăn 🍰"<br><span style="font-size:15px">Hộp rỗng phải dán chữ "KHÔNG CÓ" · Bánh mẫu phải là bánh nhựa [chỗ trống]</span></div></div>
+  </div>
+  <div class="card"><h3>🔧 Cách sửa</h3>
+    <div class="grid g2">
+      <div class="pick"><b class="h">📦 Tool trả câu rõ nghĩa thay cho <code>[]</code></b><br>"Không có lịch cắt điện có kế hoạch ở phường Tân Lập trong 7 ngày tới".</div>
+      <div class="pick"><b class="h">🍰 Ví dụ trong prompt dùng chỗ trống</b><br><code>[giờ bắt đầu]–[giờ kết thúc]</code> thay cho số liệu thật.</div>
+      <div class="pick"><b class="h">🚪 Cho phép nói "chưa có thông tin"</b><br>System prompt dặn <b>chỉ nêu lịch có trong kết quả tool</b>, và cho trợ lý nói "em chưa có thông tin" khi kết quả không đủ.</div>
+      <div class="pick"><b class="h">📑 Tài liệu dài (hợp đồng mua bán điện)</b><br>Bắt trợ lý <b>trích nguyên văn đoạn liên quan trước</b>, rồi trả lời dựa trên đoạn trích đó.</div>
+    </div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: báo Tân Lập cắt điện 7:30–11:30 thứ Năm, trong khi tool trả mảng rỗng</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Đổi sang model lớn hơn</b> <span class="tag">replace the model with a larger one</span><br>Nghe như sửa thẳng "model bịa". Nhưng model nào cũng vẫn thấy mảng rỗng và câu ví dụ ấy, mà <b>chi phí mỗi lượt tăng</b>.</div>
+      <div class="trap"><b class="h">❌ Thêm "tuyệt đối không bịa thông tin"</b> <span class="tag">add a system prompt instruction not to invent information</span><br>Nhanh nhất, một dòng. Nhưng là <b>chỉ dẫn chung</b>: không nói mảng rỗng nghĩa là không có lịch, và câu ví dụ vẫn nằm đó.</div>
+      <div class="trap"><b class="h">❌ Dựng RAG trước khi xem trace</b> <span class="tag">apply RAG before investigating the traces</span><br>RAG (cho model tra tài liệu trước khi trả lời) giúp bám dữ liệu thật. Nhưng <b>tool đã trả đúng dữ liệu</b>; thêm lớp truy xuất không sửa cách model đọc kết quả rỗng.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> <b>đọc trace trước</b>, rồi sửa đúng hai nguyên nhân: tool trả <b>"không có lịch" bằng chữ</b>, ví dụ trong prompt <b>không mang số liệu thật</b>. Kèm theo: cho phép trợ lý nói là <b>chưa có thông tin</b>.</div>
+  </div>
+</section>
+
+<section id="k3">
+  <div class="ch"><div class="num">K3</div><h2>🧠 Quên: Gấu không quên, Gấu CHƯA TỪNG THẤY ✂️<small>Context loss · code tự cắt lịch sử · context rot</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 7: chat lâu thì trợ lý hỏi lại mã khách hàng đã đưa từ đầu. Có phiếu sự cố ghi sai địa chỉ</h3>
+    <p>Đội nghĩ hội thoại dài làm model quên, định viết thêm vào system prompt <b>"luôn nhớ mã khách hàng"</b> ❌.</p>
+    <p>Câu đầu tiên cần hỏi: <b>model có nhìn thấy thông tin đó không?</b> Trâm mở request thật của <b>lượt 15</b>:</p>
+<pre>messages = <span class="hl">lich_su[-12:]</span>     <span class="c"># chỉ 12 message gần nhất, "để tiết kiệm token"</span>
+<span class="c"># message chứa mã khách hàng + địa chỉ ở LƯỢT 2 đã bị cắt khỏi request từ lâu</span></pre>
+    <div class="trap"><b class="h">🔌 Lỗi ở LỚP TÍCH HỢP</b> → dặn thêm trong prompt <b>không có tác dụng</b>: model chưa từng thấy thông tin đó trong request này.</div>
+    <div class="flow">
+      <div class="node n-bad">TRƯỚC: request lượt 15 chỉ 12 message<small>→ hỏi lại mã khách hàng</small></div><div class="arrow">⇒</div>
+      <div class="node n-ok">📌 Khối trạng thái<small>mã khách hàng, địa chỉ · trong system prompt · gửi kèm MỌI request</small></div><div class="arrow">+</div>
+      <div class="node n-ok">🗜️ Tóm tắt compaction<small>các lượt cũ, do Claude viết</small></div><div class="arrow">+</div>
+      <div class="node n-ok">💬 Các lượt gần nhất<small>giữ nguyên văn</small></div>
+    </div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🗜️</span><b>Compaction</b></div><div class="b">Tính năng <b>thay các lượt cũ bằng bản tóm tắt do Claude viết ngay trên server</b> → hội thoại không vượt context window mà ý chính vẫn còn.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🪟</span><b>Context window</b></div><div class="b">Lượng token tối đa model đọc được trong <b>một request</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🍌</span><b>Context rot</b></div><div class="b">Context càng dài, model càng khó nhớ và dùng đúng từng chi tiết, <b>dù thông tin vẫn còn trong request</b>.</div></div></div>
+    </div>
+    <div class="vs">
+      <div class="fighter f-robot"><span class="em">🕳️</span><h3>Thông tin VẮNG khỏi request</h3><p>Lỗi ở <b>code dựng request</b> → sửa code (khối trạng thái, compaction).</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-bear"><span class="em">🍌</span><h3>Thông tin CÒN mà model bỏ qua</h3><p><b>Context rot</b> → <b>rút ngắn context</b>: compaction hoặc xoá bớt kết quả tool cũ.</p></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"VẮNG thì sửa CODE ✂️ · CÒN mà lờ thì RÚT NGẮN 🍌 · Dặn 'luôn nhớ' = hét vào tai người chưa từng nghe 📢🙉"</div></div>
+  </div>
+</section>
+
+<section id="k4">
+  <div class="ch"><div class="num">K4</div><h2>🦥 Lười · 📐 Lệch · 🎲 Loạn · 🔎 Regex mù<small>Under-acting, format drift, inconsistent output, và code đọc sai chỗ</small></h2></div>
+  <div class="card"><h3>🦥 Vụ án tháng 8: "nhà tôi mất điện từ 2 giờ chiều, mã khách hàng PC0412xxxx" → trợ lý: "Anh/chị có muốn em tạo phiếu báo sự cố không?"</h3>
+    <p>Nhiều khách thoát app trước khi trả lời. Trace: <code>tao_phieu_su_co</code> <b>có</b> trong danh sách tool, <code>stop_reason</code> là <b>end_turn</b>, request <b>đủ</b> mã khách hàng → model <b>tự chọn không gọi tool</b> = <b>under-acting</b>.</p>
+    <div class="vs">
+      <div class="fighter" style="background:#3a1226;border-color:var(--red)"><span class="em">😴</span><h3>Prompt cũ</h3><p>"Bạn <b>có thể đề xuất</b> tạo phiếu sự cố khi khách báo mất điện"</p></div>
+      <div class="mid">→</div>
+      <div class="fighter" style="background:#0e3a2c;border-color:var(--grn)"><span class="em">💪</span><h3>Prompt mới</h3><p>"Khi khách báo mất điện và đã có mã khách hàng hoặc địa chỉ, <b>gọi tao_phieu_su_co ngay</b> rồi báo mã phiếu cho khách."</p></div>
+    </div>
+    <ul>
+      <li>Model Claude đời mới <b>làm theo chỉ dẫn rất sát chữ</b>: prompt bảo "có thể đề xuất" thì chỉ đề xuất. Hỏi kiểu <i>"can you suggest some changes"</i> thì Claude thường <b>chỉ gợi ý</b>, không tự sửa.</li>
+      <li>Muốn mặc định làm thay vì gợi ý trong mọi trường hợp: đặt khối <code>&lt;default_to_action&gt;</code> trong system prompt.</li>
+      <li>⚠️ Nếu trace có <code>stop_reason: "max_tokens"</code> thì <b>khác hẳn</b>: response bị cắt, trông như dừng giữa chừng → <b>lớp tích hợp</b>, code phải đọc stop_reason để <b>không coi response bị cắt là đã xong</b>.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Gấu đọc chữ như LUẬT SƯ 🧑‍⚖️: 'CÓ THỂ đề xuất' → Gấu chỉ đề xuất · 'HÃY LÀM' → Gấu làm"</div></div>
+  </div>
+  <div class="card"><h3>📐 Format drift: ~2% lượt chat app báo lỗi đọc JSON, hầu hết ở chat từ mười lượt trở lên</h3>
+    <p>Object thiếu field <code>ma_khach_hang</code>, hoặc có câu văn xuôi đứng trước dấu <code>{</code>. Lúc đó định dạng chỉ ép bằng <b>một lời dặn</b> trong system prompt → chat càng dài càng dễ lệch.</p>
+<pre><span class="c">// Structured outputs: gửi kèm JSON schema để API buộc output khớp schema NGAY LÚC SINH</span>
+<span class="hl">output_config.format</span> = { JSON schema }
+<span class="c">// Vẫn phải đọc stop_reason TRƯỚC khi đọc JSON</span></pre>
+    <div class="mnemo"><div class="t">Khuôn đúc vẫn hở 3 lỗ: "CHỐI · CẮT · CHỮ HOA" 🧇</div><div class="q">Lời dặn = dặn miệng 🗣️ · Structured outputs = khuôn đúc bánh 🧇<br><span style="font-size:15px">Khớp schema trong hầu hết trường hợp, TRỪ: response bị <b>refusal</b> · bị <b>cắt vì max_tokens</b> · giá trị <b>enum lệch chữ hoa/thường</b></span></div></div>
+  </div>
+  <div class="card"><h3>🎲 Inconsistent output: hỏi hoá đơn, lúc nhận bảng gọn, lúc nhận ba đoạn văn dài</h3>
+    <ul>
+      <li>So hai trace: <b>prompt và tham số y hệt nhau</b>.</li>
+      <li>Chỉ dẫn trình bày hoá đơn <b>rải rác</b>: một phần trong system prompt, một phần trong câu <b>app tự chèn vào message người dùng</b> khi khách bấm nút "Xem hoá đơn", và hai chỗ dặn <b>hơi khác nhau</b>.</li>
+      <li>Thường <b>cùng gốc với format drift</b>: model không có chỉ dẫn định dạng rõ ràng ở <b>một chỗ cố định</b>.</li>
+      <li>✅ Sửa: <b>gom hết chỉ dẫn về system prompt</b>, nói rõ định dạng, <b>kèm một ví dụ</b>.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Hai ông bố dặn hai kiểu 👨👨 → con loạn 🎲 · MỘT chỗ, MỘT luật, MỘT ví dụ ☝️"</div></div>
+  </div>
+  <div class="card"><h3>🔎 Regex mù: nội dung đúng mà code phía sau đọc không được</h3>
+    <p>Job cũ gửi SMS xác nhận lấy mã phiếu bằng regex. Prompt cũ dặn ghi mã phiếu trên một dòng riêng. Trâm sửa prompt cho giọng thân thiện hơn, viết lại luôn câu dặn đó → khoảng <b>một phần tư</b> số lượt báo không tìm thấy mã phiếu, <b>API không trả lỗi nào</b>.</p>
+<pre>regex:     <span class="hl">^Mã phiếu: (.+)$</span>
+trả lời:   "Dạ, phiếu của anh/chị là SC-1042 ạ."   <span class="c"># không khớp regex</span></pre>
+    <div class="flow">
+      <div class="node n-ok">stop_reason end_turn<small>không bị cắt</small></div>
+      <div class="node n-ok">SC-1042 có thật<small>không bịa</small></div>
+      <div class="node n-ok">Có nêu mã phiếu<small>vẫn báo mã cho khách</small></div><div class="arrow">⇒</div>
+      <div class="node n-bad">Câu mới không khớp regex<small>🔌 lớp tích hợp: code trông vào đúng một câu chữ mà prompt không còn bắt giữ</small></div>
+    </div>
+    <div class="pick"><b class="h">✅ Sửa:</b> job đọc mã phiếu từ <b>một field trong JSON</b> thay vì dò trong câu văn + thêm bước đọc này vào <b>regression eval</b> (chạy lại sau mỗi lần sửa prompt).</div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Đừng bắt cá bằng lưới hình chữ 🎣🔤 · Lấy từ ngăn kéo có nhãn (field JSON) 🗄️"</div></div>
+  </div>
+  <div class="card sorter" id="sortLayer"><h3>🎮 Lỗi này sửa ở đâu?</h3></div>
+</section>
+
+<section id="k5">
+  <div class="ch"><div class="num">K5</div><h2>🙅 Chối: HTTP 200 mặt tươi, túi rỗng 😊🫥<small>Refusal · stop_details.category · reasoning_extraction</small></h2></div>
+  <div class="card"><h3>💥 Vụ án tháng 9: thêm field <code>suy_luan</code> vào JSON schema ("ghi lại từng bước suy luận trước khi trả lời"). Khoảng 4% lượt chat hiện "Hệ thống đang bận, vui lòng thử lại", trong khi bảng lỗi 5xx vẫn bằng 0</h3>
+<pre><span class="c">// HTTP 200, content rỗng, cuối response:</span>
+{
+  <span class="s">"stop_reason"</span>: <span class="hl">"refusal"</span>,
+  <span class="s">"stop_details"</span>: {
+    <span class="s">"type"</span>: <span class="s">"refusal"</span>,
+    <span class="s">"category"</span>: <span class="hl">"reasoning_extraction"</span>,
+    <span class="s">"explanation"</span>: <span class="s">"..."</span>
+  }
+}</pre>
+    <div class="flow">
+      <div class="node n-bad">Content rỗng<small>app hiện "đang bận"</small></div><div class="arrow">→</div>
+      <div class="node n-bad">Gửi lại y nguyên 2 lần<small>lần nào cũng bị từ chối tiếp 💸</small></div><div class="arrow">→</div>
+      <div class="node n-bad">Bảng 5xx = 0<small>không bao giờ thấy refusal</small></div>
+    </div>
+    <ul>
+      <li>Refusal là <b>response thành công</b> (HTTP 200, <code>stop_reason: "refusal"</code>) → <b>không bao giờ hiện thành lỗi 5xx</b>.</li>
+      <li><code>stop_details.category</code> cho biết <b>nhóm chính sách</b> đã chặn.</li>
+      <li><b>reasoning_extraction</b>: xuất hiện khi <b>prompt, mô tả tool hay schema đòi model chép quá trình suy luận ra output</b> (field <code>reasoning</code> hay <code>suy_luan</code> trong JSON).</li>
+      <li>Nhiều nhóm refusal khác: cách chuẩn là <b>fallback</b> (gửi sang một model dự phòng). Nhóm reasoning_extraction: <b>không có model dự phòng nào được khuyên dùng</b> → sửa chỗ đòi chép suy luận (prompt, mô tả tool hay schema), <b>không gửi lại</b>.</li>
+      <li>💸 Mỗi refusal nhóm này <b>vẫn bị tính tiền</b>, dù model chưa sinh ra output nào.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🔧 Trâm sửa</h3>
+    <div class="grid g3">
+      <div class="pick"><b class="h">✏️ Schema</b><br><code>suy_luan</code> → <code>giai_thich_ngan</code>: "một câu giải thích ngắn vì sao trợ lý trả lời như vậy".</div>
+      <div class="pick"><b class="h">🧠 Muốn xem suy luận</b><br>Bật <b>thinking</b> (suy nghĩ trước khi trả lời, trả trong các khối thinking riêng), với <code>display: "summarized"</code> để nhận <b>bản tóm tắt</b>.</div>
+      <div class="pick"><b class="h">🚦 Code app</b><br>Rẽ nhánh theo <b>stop_reason</b>, không theo content rỗng. Ghi mỗi refusal thành <b>một sự kiện riêng</b> (bảng chỉ đếm 5xx không bao giờ thấy refusal).</div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Đừng bắt Gấu chép NHẬT KÝ SUY NGHĨ ra giấy 📓🚫 · Muốn đọc thì xin BẢN TÓM TẮT thinking 🧠📝"<br><span style="font-size:15px">Refusal = nhân viên lễ tân lịch sự 😊 (200 OK), tay trắng 🫥, vẫn thu tiền 💸</span></div></div>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ: sau khi thêm suy_luan, 4% lượt trả content rỗng với stop_reason "refusal", nhóm reasoning_extraction</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Retry với exponential backoff</b> <span class="tag">retry with exponential backoff</span><br>Gửi lại, chờ lâu dần. Chữa được lỗi <b>tạm thời</b> như <b>429</b> (vượt rate limit) hay <b>529</b> (API quá tải). Refusal <b>không phải lỗi tạm thời</b>: gửi lại cho cùng model thường bị từ chối tiếp, lần nào cũng tốn tiền.</div>
+      <div class="trap"><b class="h">❌ Tăng max_tokens cho đủ chỗ viết suy luận</b> <span class="tag">increase max_tokens</span><br>Content rỗng trông như hết chỗ viết. Nhưng stop_reason là <b>refusal</b> chứ không phải max_tokens → giới hạn token <b>không liên quan</b>.</div>
+      <div class="trap"><b class="h">❌ Bật fallback sang model khác</b> <span class="tag">fall back to another model</span><br>Chuẩn cho <b>nhiều nhóm</b> refusal. Nhưng reasoning_extraction <b>không có model dự phòng được khuyên dùng</b>: nguyên nhân là field chính đội vừa thêm vào schema.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> <b>bỏ yêu cầu chép suy luận khỏi schema</b>, đổi thành một câu giải thích ngắn, đọc <b>thinking dạng tóm tắt</b> khi cần gỡ lỗi. Code <b>rẽ nhánh theo stop_reason</b> và <b>đếm refusal như một tín hiệu riêng</b>.</div>
+  </div>
+  <div class="card sorter" id="sortAction"><h3>🎮 Gặp tín hiệu này thì làm gì?</h3></div>
+  <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ (4.2):</b> đề đưa trace và hỏi cách sửa → <b>đừng chọn theo tên lỗi đội trong đề đoán sẵn</b>. Kiểm theo thứ tự: request thật đủ thông tin? · stop_reason là gì? · kết quả tool đúng? · code đọc đúng chỗ? Thông tin vắng khỏi request → <b>sửa code dựng request</b>. stop_reason là refusal hay max_tokens → <b>xử lý theo đúng giá trị đó</b>, không coi là model hỏng ngẫu nhiên. Chỉ khi cả bốn bước ổn mới sửa <b>thứ model đọc</b> (prompt, mô tả tool, schema, cách tool trình bày kết quả). Đáp án sai hay gặp: <b>đổi model lớn hơn · thêm câu dặn chung vào system prompt · retry · tăng max_tokens khi stop_reason không phải max_tokens</b>.</div>
+</section>
+
+<!-- ############################## TỔNG HỢP ############################## -->
+<section id="tc">
+  <div class="ch"><div class="num">🎯</div><h2>Thấy gì → chọn gì (cả Domain 4)<small>Bảng của trang Tổng quan + phòng khám triệu chứng</small></h2></div>
+  <table>
+    <tr><th>👀 Thấy</th><th>✅ Chọn</th></tr>
+    <tr><td>Mục tiêu "trả lời tốt"</td><td>Tiêu chí đo được, code hay judge cho từng tiêu chí</td></tr>
+    <tr><td>Judge cho điểm khác người</td><td>Rubric rõ, nhãn rõ, đo độ đồng ý với người</td></tr>
+    <tr><td>Đổi prompt hay đổi model</td><td>Chạy lại regression eval</td></tr>
+    <tr><td>Agent nói đã làm mà chưa chắc</td><td>Chấm tool call và trạng thái cuối</td></tr>
+    <tr><td><code>stop_reason: "refusal"</code></td><td>Nhóm thường: model dự phòng. <code>reasoning_extraction</code>: sửa prompt hay schema. <b>Không gửi lại y nguyên</b></td></tr>
+  </table>
+  <div class="card clinic" id="d4Clinic"></div>
+</section>
+
+<section id="quizSec">
+  <div class="ch"><div class="num">🎮</div><h2>Quiz ép não Domain 4<small>Câu hỏi và đáp án được xáo mỗi lần tải trang. Trả lời xong là hiện lý do.</small></h2></div>
+  <div class="ctl"><button class="btn" id="qShuffle">🔀 Xáo lại và làm lại từ đầu</button></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="score">Điểm: 0</div>
+</section>
+
+<section id="sheet">
+  <div class="ch"><div class="num">📄</div><h2>Cheat sheet Domain 4<small>Đọc lại trước khi vào phòng thi</small></h2></div>
+  <div class="sheet">
+    <h2 style="margin:0;color:#0f6b6b">🏝️ 4.1 Thiết kế eval</h2>
+    <ul>
+      <li>Eval = input → grader chấm output theo tiêu chí định trước. Evaluation Design = eval đo đúng một <b>stated quality goal</b>. 5 bước: tiêu chí → golden set → grader (code, behavioral, LLM-as-judge hiệu chỉnh theo người) → regression → defensible metrics.</li>
+      <li>"Trả lời tốt" không phải tiêu chí (hai người chấm khác nhau). Tiêu chí: cụ thể, đo được, khả thi với model hiện nay, gắn việc ứng dụng sinh ra để làm; thường cần nhiều tiêu chí.</li>
+      <li>Ví dụ (tour Nha Trang, ~300 email/ngày): đúng chính sách ≥ 98% (code so kết quả tool) · không bịa (judge) · chuyển đúng người: mọi khiếu nại chuyển, hỏi thông tin thì không (code) · giọng văn TB ≥ 4/5 (judge) · độ trễ 95% trong 2 phút (log). Chính sách: ≥ 7 ngày 70%, 3–6 ngày 50% (cũ: ≥ 10 ngày mới 70%).</li>
+      <li>Grader: code nhanh, rẻ, nhất quán, chỉ luật rõ (khớp chính xác, chứa cụm từ) · judge = một lần gọi Claude riêng, chấm phán đoán, phải kiểm độ tin trước · người chính xác nhất, chậm, đắt. Chọn cách nhanh và đáng tin nhất mà vẫn chấm được.</li>
+      <li>Golden set: tập task cố định, input + kết quả đúng do người duyệt. Lấy từ lỗi thật; 20–50 task đủ bắt đầu; nhiều task chấm tự động &gt; ít task chấm tay. Task tốt: rõ (hai chuyên gia chấm riêng cùng kết quả; lệch 9/80 → viết lại) · có reference solution mọi grader chấm đạt · cân bằng (25 phải chuyển + 25 chỉ hỏi thông tin). Task trượt mọi lần → nghi task/grader. Held-out 20 email: không dùng khi sửa prompt, chạy trước mỗi lần phát hành.</li>
+      <li>Judge 1 câu "1–10, ≥ 7 đạt": 120 thư, hai người đồng ý 112 (93%); trên 112: người đạt 78 (70%), judge 105 (94%), judge–người 81 (72%). Calibrate = so với nhãn người rồi sửa tới khi khớp; mốc = mức hai người đồng ý. 5 hướng: rubric chi tiết nói rõ khi nào trượt · một nhãn hoặc thang 1–5, không nhận xét tự do · mỗi tiêu chí một judge · nhãn "không đủ thông tin" · bật thinking. Nhãn DAT/TRUOT/KHONG_DU_THONG_TIN trong <code>&lt;ket_qua&gt;</code>. Đọc thư lệch, sửa rubric, đo lại cùng 112 thư; đạt khi cả hai judge đạt; lần 3: 101 (90%). Người chấm lại mẫu nhỏ mỗi tháng. Sai: model judge mạnh hơn · trung bình 3 judge · người chấm hết.</li>
+      <li>Capability eval: việc chưa làm tốt, điểm thấp, nâng dần. Regression eval: việc từng làm được, gần 100%, tụt = hỏng; chạy tự động trong CI mỗi lần đổi prompt, model, tool; task capability đạt ổn định lâu → chuyển sang regression.</li>
+      <li>Behavioral checks: tool nào, tham số gì, trạng thái cuối (outcome). Không chấm chữ "em đã chuyển". Grader <code>tool_call</code> (bat_buoc chuyen_nhan_vien) + <code>trang_thai</code> (phieu.co_phieu_cho_email == true) + <code>llm_judge</code> (rubric giọng văn). Email chỉ hỏi thông tin: không được có chuyen_nhan_vien. Bảng phiếu riêng, xoá sạch trước mỗi lần chạy. Không ép thứ tự tool: chấm kết quả vững hơn chấm từng bước.</li>
+      <li>Bản 1 62/80 (77,5%) vs bản 2 66/80 (82,5%), chạy 1 lần: 5 điểm = 4 email. SEM = √(p(1 − p)/n) ≈ 4,2 điểm; CI 95% = p ± 1,96 SEM ≈ 74–91% → chứa 77,5%. Lặp (chạy vài lần) · Cặp (paired: 7 sửa đúng, 3 cần đọc) · Cụm (clustered SE cho email cùng chuỗi thư). pass^k = cả k lần đạt (0,9³ ≈ 73%), cho việc cần đúng mọi lần; pass@k = ít nhất một lần, cho sinh nhiều phương án. Sai: ship theo point estimate · ROUGE-L (đo trùng chữ) · độn 400 email dễ. Luôn đọc vài transcript sau mỗi con số.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#7a5a12">⚡ 4.2 Chẩn đoán kiểu hỏng</h2>
+    <ul>
+      <li>6 kiểu: hallucination · refusal · under-acting · context loss · format drift · inconsistent output (Bịa · Chối · Lười · Quên · Lệch · Loạn). Tên đoán chỉ là giả thuyết. Lớp tích hợp = code dựng request và đọc response; model output → sửa thứ model đọc. Sửa nguyên nhân, không che triệu chứng (đổi model, retry, dặn chung).</li>
+      <li>Trace: system prompt, messages, tools, tham số, output, kết quả tool, <code>stop_reason</code> (end_turn = xong · max_tokens = chạm giới hạn output · refusal = từ chối). HTTP 429/5xx = lỗi lời gọi API, xử lý ở lớp tích hợp theo mã lỗi.</li>
+      <li>Thứ tự kiểm (Gấu Đi Tìm Đồ): request thiếu thông tin → sửa code dựng request · stop_reason ≠ end_turn → xử lý theo stop_reason · tool sai/bị cắt → sửa tool · code đọc sai chỗ → sửa code đọc · còn lại → prompt, mô tả tool, schema, cách tool trình bày kết quả. Tái hiện: gửi lại đúng request đã lưu vài lần; luôn hỏng → nguyên nhân cố định; lúc được lúc không → so các lần.</li>
+      <li>Hallucination (Tân Lập, tool trả <code>[]</code>, giờ chép từ ví dụ Đông Hải trong system prompt). Nguồn thông tin lạ: model bịa, lịch sử bị cắt, prompt injection. Sửa: tool trả "Không có lịch cắt điện có kế hoạch ở phường Tân Lập trong 7 ngày tới" · ví dụ dùng <code>[giờ bắt đầu]–[giờ kết thúc]</code> · chỉ nêu lịch có trong kết quả tool, cho nói "em chưa có thông tin" · tài liệu dài: trích nguyên văn trước rồi trả lời. Sai: model lớn hơn (Opus 5.5) · "tuyệt đối không bịa" · RAG trước khi xem trace.</li>
+      <li>Context loss: request lượt 15 chỉ có <code>lich_su[-12:]</code>, mã KH ở lượt 2 bị cắt → lớp tích hợp; "luôn nhớ mã khách hàng" vô ích. Sửa: khối trạng thái trong system prompt gửi kèm mọi request + compaction (tóm tắt lượt cũ do Claude viết trên server). Thông tin còn mà bị bỏ qua = context rot → rút ngắn (compaction, xoá kết quả tool cũ).</li>
+      <li>Under-acting: tool có, end_turn, đủ mã, prompt "có thể đề xuất" → viết thành chỉ dẫn hành động ("gọi tao_phieu_su_co ngay rồi báo mã phiếu"); <code>&lt;default_to_action&gt;</code>. Model đời mới làm theo sát chữ. stop_reason max_tokens = bị cắt → lớp tích hợp, code đọc stop_reason.</li>
+      <li>Format drift (~2% lượt, chat ≥ 10 lượt, thiếu ma_khach_hang, văn xuôi trước {) → structured outputs (JSON schema trong <code>output_config.format</code>); ngoại lệ: refusal, max_tokens, enum lệch hoa/thường → đọc stop_reason trước JSON. Inconsistent output: chỉ dẫn rải ở system prompt và câu app chèn vào user message → gom về system prompt, nói rõ định dạng, kèm một ví dụ.</li>
+      <li>Regex <code>^Mã phiếu: (.+)$</code> hỏng ~1/4 lượt sau sửa prompt ("Dạ, phiếu của anh/chị là SC-1042 ạ.") → lớp tích hợp; đọc mã từ field JSON + thêm vào regression eval.</li>
+      <li>Refusal: HTTP 200, content rỗng, <code>stop_reason: "refusal"</code>, <code>stop_details.category</code>. Không bao giờ là 5xx. reasoning_extraction = prompt/mô tả tool/schema đòi chép suy luận (field reasoning, suy_luan); không có model dự phòng được khuyên; sửa chỗ đòi chép, không gửi lại; vẫn tính tiền. Nhóm khác: fallback model dự phòng. Sửa: <code>giai_thich_ngan</code>, thinking <code>display: "summarized"</code>, rẽ nhánh theo stop_reason, đếm refusal riêng. Sai: retry backoff (chỉ cho 429, 529) · tăng max_tokens · fallback.</li>
+    </ul>
+    <h3>Câu hỏi vạn năng</h3>
+    <p><b>"Cái này đo LỜI NÓI hay VIỆC LÀM?"</b> · <b>"Judge đã so với người chưa?"</b> · <b>"Chênh này có nằm trong khoảng tin cậy không?"</b> · <b>"Request thật có thông tin đó không, stop_reason là gì?"</b></p>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Domain 4 chiếm 10%: các câu thường gài "đổi model lớn hơn", "lấy trung bình nhiều judge", "retry" và "ship ngay vì hơn 5 điểm".<br>Dựa trên các bài CCDV-F 4.1 (đối chiếu docs 21/11/2026), 4.2 (đối chiếu docs 10/12/2026) và trang Tổng quan.</footer>
+</div>
+<script>
+function makeSorter(id, choices, items){
+  const root=document.getElementById(id);
+  items.forEach(it=>{
+    const ans=typeof it.a==='number'?choices[it.a]:it.a;
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<div class="txt">'+it.q+'</div>';
+    const fb=document.createElement('div');fb.className='fb';
+    choices.forEach(c=>{const b=document.createElement('button');b.textContent=c;
+      b.onclick=()=>{d.classList.remove('ok','no');d.classList.add(c===ans?'ok':'no');fb.textContent=(c===ans?'✅ ':'❌ Đáp án: '+ans+'. ')+it.why;};
+      d.appendChild(b);});
+    d.appendChild(fb);root.appendChild(d);
+  });
+}
+makeSorter('sortGrader',['🧮 Code','⚖️ LLM-as-judge','📊 Log hệ thống','👵 Người chấm'],[
+  {q:"Mức hoàn tiền trong thư có khớp kết quả tra_chinh_sach_huy không",a:0,why:"Một đáp án đúng duy nhất → code, so với kết quả tool."},
+  {q:"Thư có nêu tour, giá hay ưu đãi nào ngoài kết quả tool không (không bịa)",a:1,why:"Cần phán đoán → LLM-as-judge, rubric riêng cho tiêu chí này."},
+  {q:"Email khiếu nại có được chuyển cho nhân viên không",a:0,why:"Chuyển đúng người chấm bằng code (và nên chấm tool call, trạng thái cuối)."},
+  {q:"Giọng văn đạt điểm trung bình từ 4/5 theo rubric của công ty",a:1,why:"Giọng văn cần phán đoán → judge."},
+  {q:"95% email có thư trả lời trong vòng 2 phút",a:2,why:"Độ trễ đo bằng log của hệ thống."},
+  {q:"Giá tour nêu trong thư khớp kết quả tra_tour",a:0,why:"Đúng chính sách (giá, mức hoàn tiền) → code."},
+  {q:"Thư có chứa đúng một cụm từ bắt buộc",a:0,why:"Luật rõ như khớp chính xác hay chứa cụm từ → code."},
+  {q:"Tạo bộ nhãn chuẩn trên 120 thư để hiệu chỉnh judge",a:3,why:"Hai nhân viên chấm độc lập: chậm, đắt, nhưng chính xác nhất, dùng khi thật cần."}
+]);
+makeSorter('sortTask',['✅ Ổn','❌ Có vấn đề'],[
+  {q:"Đáp án ghi hoàn 50% cho khách huỷ trước 8 ngày (viết theo chính sách trước tháng 6)",a:1,why:"Lỗi ở đáp án của task, không ở trợ lý."},
+  {q:"Email mà chị Hạnh và anh Quân chấm riêng vẫn ra cùng kết quả đạt/trượt",a:0,why:"Task rõ tới mức hai chuyên gia chấm riêng cùng kết quả."},
+  {q:"Task không có đáp án tham chiếu nào mà grader chấm đạt",a:1,why:"Cần reference solution: chứng minh task giải được và grader cấu hình đúng."},
+  {q:"Golden set chỉ gồm email phải chuyển cho nhân viên",a:1,why:"Trợ lý chuyển mọi email cũng đạt tuyệt đối → cần cả loại không cần chuyển (25 + 25)."},
+  {q:"Ưu tiên lấy những loại email trợ lý đã trả lời sai trong tháng đầu",a:0,why:"Golden set lấy từ lỗi thật."},
+  {q:"Dùng 20 email held-out để sửa prompt hằng ngày",a:1,why:"Held-out không dùng khi sửa prompt, chỉ chạy trước mỗi lần phát hành."},
+  {q:"Chọn nhiều task chấm tự động thay vì ít task chấm tay",a:0,why:"Khi phải chọn, nhiều task chấm tự động tốt hơn."},
+  {q:"Đọc thử 15 email thấy 'ổn' rồi cho chạy thật",a:1,why:"Cảm giác ổn không cho biết sai ở đâu, sai bao nhiêu; 15 email không có ca sát mốc 6 ngày."},
+  {q:"Bắt đầu với khoảng 30 task lấy từ lỗi thật",a:0,why:"20–50 task là đủ bắt đầu vì giai đoạn đầu mỗi lần sửa thường tạo khác biệt lớn."}
+]);
+makeSorter('sortMetric',['✅ Đứng vững','❌ Chưa vững'],[
+  {q:"Báo 'bản 2 tốt hơn 5 điểm' từ một lần chạy trên 80 email",a:1,why:"Khoảng tin cậy 95% của bản 2 (~74–91%) chứa 77,5% của bản 1."},
+  {q:"Báo tỉ lệ đạt kèm khoảng tin cậy 95% (p ± 1,96 SEM)",a:0,why:"Cho thấy mức dao động thật."},
+  {q:"So theo cặp trên cùng email, đọc 3 email bản mới làm sai",a:0,why:"Paired differences bỏ ảnh hưởng email khó/dễ và chỉ ra email cần đọc."},
+  {q:"Đổi sang ROUGE-L so với thư mẫu của nhân viên",a:1,why:"ROUGE-L đo trùng chữ; thư trùng chữ vẫn có thể sai mức hoàn tiền."},
+  {q:"Thêm 400 email hỏi giá cho mẫu lớn hơn",a:1,why:"Cả hai bản đều đạt; nhóm email khó bị chìm, tập eval không còn giống thật."},
+  {q:"Chạy mỗi email vài lần, lấy tỉ lệ đạt của từng email",a:0,why:"Output Claude khác nhau giữa các lần → nhiều lần cho sai số nhỏ hơn."},
+  {q:"Nhiều email cùng một chuỗi thư mà vẫn dùng công thức SEM đơn giản",a:1,why:"Không độc lập → sai số thật lớn hơn; dùng clustered standard errors."},
+  {q:"Dùng judge chưa đối chiếu với nhãn người làm chỉ số chính",a:1,why:"Điểm judge chỉ có nghĩa khi khớp với người chấm giỏi."}
+]);
+makeSorter('sortPass',['🎩 pass^k','🎯 pass@k'],[
+  {q:"Thư gửi thẳng cho khách, khách mong lần nào cũng đúng",a:0,why:"Cần đúng mọi lần → pass^k."},
+  {q:"Sinh nhiều phương án cho người chọn, chỉ cần một phương án đúng",a:1,why:"Chỉ cần một lần đúng → pass@k."},
+  {q:"Xác suất CẢ k lần chạy đều đạt",a:0,why:"Định nghĩa pass^k; 0,9³ ≈ 73%."},
+  {q:"Xác suất có ÍT NHẤT MỘT lần đạt trong k lần",a:1,why:"Định nghĩa pass@k."},
+  {q:"Mỗi lần 90% đạt, tính ra 0,9 × 0,9 × 0,9 ≈ 73%",a:0,why:"pass^3."}
+]);
+makeSorter('sortFail',['🤥 Bịa','🙅 Chối','🦥 Lười','🧠 Quên','📐 Lệch','🎲 Loạn'],[
+  {q:"Báo lịch cắt điện 7:30–11:30 trong khi tra_lich_cat_dien trả []",a:0,why:"Hallucination: thông tin không có trong input hay kết quả tool."},
+  {q:"HTTP 200, content rỗng, stop_reason: 'refusal'",a:1,why:"Refusal; xem stop_details.category."},
+  {q:"Khách đã đưa mã, trợ lý hỏi 'có muốn em tạo phiếu không?' thay vì tạo",a:2,why:"Under-acting: tool có, end_turn, nhưng model chỉ gợi ý."},
+  {q:"Hỏi lại mã khách hàng đã đưa ở lượt 2",a:3,why:"Context loss: kiểm thông tin có trong request thật không."},
+  {q:"JSON đúng vài lượt đầu, sau đó thiếu field ma_khach_hang, có văn xuôi trước {",a:4,why:"Format drift: ép bằng lời dặn → chuyển sang structured outputs."},
+  {q:"Cùng loại câu hỏi hoá đơn, lúc trả bảng gọn, lúc trả ba đoạn văn",a:5,why:"Inconsistent output: chỉ dẫn rải nhiều nơi."},
+  {q:"Quên ràng buộc đã nêu ở đầu hội thoại",a:3,why:"Context loss."},
+  {q:"Câu từ chối với một yêu cầu bình thường",a:1,why:"Refusal."},
+  {q:"Dừng giữa chừng thay vì làm, stop_reason end_turn, prompt viết 'có thể gợi ý'",a:2,why:"Under-acting (nếu là max_tokens thì là response bị cắt, lớp tích hợp)."}
+]);
+makeSorter('sortLayer',['🔌 Lớp tích hợp (code)','🧠 Thứ model đọc (prompt, tool, schema)'],[
+  {q:"Hàm dựng request cắt lich_su[-12:], mất message chứa mã khách hàng",a:0,why:"Thông tin vắng khỏi request → sửa code dựng request."},
+  {q:"Regex ^Mã phiếu: (.+)$ không khớp câu trả lời mới",a:0,why:"Code đọc sai chỗ → đọc từ field JSON."},
+  {q:"Response bị cắt vì max_tokens mà code coi như đã xong",a:0,why:"Code phải đọc stop_reason."},
+  {q:"App thấy content rỗng thì báo 'đang bận' và gửi lại",a:0,why:"Code phải rẽ nhánh theo stop_reason, không theo content rỗng."},
+  {q:"Trace có HTTP 429",a:0,why:"Lỗi lời gọi API, xử lý ở lớp tích hợp theo mã lỗi."},
+  {q:"Tool trả [] không nói rõ, ví dụ trong prompt mang số liệu thật",a:1,why:"Bốn bước đều ổn → sửa cách tool trình bày kết quả và ví dụ trong prompt."},
+  {q:"System prompt viết 'Bạn có thể đề xuất tạo phiếu sự cố'",a:1,why:"Viết lại thành chỉ dẫn hành động."},
+  {q:"Chỉ dẫn trình bày hoá đơn rải ở hai nơi, dặn hơi khác nhau",a:1,why:"Gom về system prompt, nói rõ định dạng, kèm một ví dụ."},
+  {q:"JSON schema có field suy_luan đòi chép từng bước suy luận",a:1,why:"Sửa schema (giai_thich_ngan); stop_reason refusal được xử lý theo đúng nhóm."}
+]);
+makeSorter('sortAction',['🔁 Retry backoff','🛟 Fallback model dự phòng','✏️ Sửa prompt/schema','🚦 Code đọc stop_reason'],[
+  {q:"HTTP 429 (vượt rate limit)",a:0,why:"Lỗi tạm thời → retry với exponential backoff."},
+  {q:"HTTP 529 (API đang quá tải)",a:0,why:"Lỗi tạm thời → retry với exponential backoff."},
+  {q:"stop_reason 'refusal', nhóm thường (không phải reasoning_extraction)",a:1,why:"Cách chuẩn cho nhiều nhóm refusal là fallback sang model dự phòng."},
+  {q:"stop_reason 'refusal', category reasoning_extraction",a:2,why:"Không có model dự phòng được khuyên; bỏ yêu cầu chép suy luận, không gửi lại."},
+  {q:"stop_reason 'max_tokens', app hiển thị như câu trả lời đã xong",a:3,why:"Response bị cắt; code phải đọc stop_reason."},
+  {q:"Content rỗng, app hiện 'Hệ thống đang bận' trong khi 5xx = 0",a:3,why:"Rẽ nhánh theo stop_reason, ghi refusal thành sự kiện riêng."}
+]);
+
+/* ===== Clinic ===== */
+(function(){
+  const C=[
+    ['Đề cho mục tiêu "trả lời tốt" / "chất lượng cao"','Tách thành tiêu chí cụ thể, đo được, mỗi tiêu chí một cách chấm: code cho thứ có đáp án rõ, LLM-as-judge cho thứ cần phán đoán, log cho độ trễ.','❌ Đọc thử vài chục câu trả lời thấy "ổn" · ❌ Một judge chấm 1–10 cho mọi thứ'],
+    ['Một task trong golden set trượt ở MỌI lần chạy','Nghi task hoặc grader trước: kiểm đáp án (vd viết theo chính sách cũ) và cấu hình grader; task cần reference solution mà mọi grader chấm đạt.','❌ Đổi model ngay'],
+    ['Hai chuyên gia chấm riêng một task ra kết quả khác nhau','Viết lại task cho rõ (task mơ hồ chỉ thêm nhiễu).',''],
+    ['Golden set toàn ca "phải chuyển cho nhân viên"','Thêm ca không cần chuyển (vd 25 + 25), nếu không trợ lý chuyển hết cũng đạt tuyệt đối.',''],
+    ['Sợ prompt mới chỉ hợp với email đội đã nhìn khi sửa','Tập held-out, không dùng khi sửa prompt, chỉ chạy trước mỗi lần phát hành.',''],
+    ['Judge cho đạt 94%, người chỉ cho đạt 70%','Sửa chính judge: rubric riêng từng tiêu chí, nhãn rõ (DAT/TRUOT/KHONG_DU_THONG_TIN), bật thinking, đo độ đồng ý với nhãn người trên cùng mẫu; tin khi gần mức hai người đồng ý.','❌ Model judge mạnh hơn · ❌ Trung bình 3 judge · ❌ Người chấm hết'],
+    ['Judge đã khớp người, sợ nó lệch dần theo thời gian','Người chấm lại một mẫu nhỏ mỗi tháng.',''],
+    ['Vừa đổi prompt, model hoặc tool','Chạy lại toàn bộ regression eval, tự động trong CI.','❌ Chỉ chạy judge liên quan chỗ vừa sửa'],
+    ['Agent viết "em đã chuyển yêu cầu" nhưng không chắc đã làm','Chấm tool call (chuyen_nhan_vien) và trạng thái cuối (có phiếu), bảng phiếu riêng xoá sạch mỗi lần chạy.','❌ Grader tìm cụm từ trong thư · ❌ Ép thứ tự tool cố định'],
+    ['Bản mới hơn bản cũ 5 điểm trên 80 task, chạy một lần','Chạy mỗi ca vài lần, báo khoảng tin cậy (p ± 1,96 SEM), so theo cặp, đọc các ca bản mới làm sai.','❌ Ship ngay · ❌ ROUGE-L · ❌ Độn 400 ca dễ'],
+    ['Nhiều ca thuộc cùng một chuỗi thư','Clustered standard errors (sai số thật lớn hơn công thức đơn giản).',''],
+    ['Việc phải đúng mọi lần (thư gửi thẳng cho khách)','Đo pass^k (cả k lần đều đạt). Chỉ cần một lần đúng thì pass@k.',''],
+    ['Câu trả lời có số liệu lạ, tool trả mảng rỗng []','Đọc trace; tool trả "không có" bằng chữ, ví dụ trong prompt dùng chỗ trống, cho phép nói "chưa có thông tin".','❌ Model lớn hơn · ❌ "Tuyệt đối không bịa" · ❌ RAG trước khi xem trace'],
+    ['Trả lời câu hỏi về tài liệu dài (hợp đồng)','Bắt trích nguyên văn đoạn liên quan trước, rồi trả lời dựa trên đoạn trích.',''],
+    ['Chat dài thì trợ lý hỏi lại điều khách đã nói','Mở request thật: nếu thông tin vắng (vd lich_su[-12:]) → sửa code: khối trạng thái trong system prompt gửi kèm mọi request + compaction.','❌ Thêm "luôn nhớ mã khách hàng" vào prompt'],
+    ['Thông tin vẫn có trong request mà model bỏ qua','Context rot → rút ngắn context: compaction hoặc xoá bớt kết quả tool cũ.',''],
+    ['Model hỏi "có muốn em làm không?" thay vì làm, stop_reason end_turn','Under-acting → viết lại thành chỉ dẫn hành động; có thể thêm khối &lt;default_to_action&gt;.',''],
+    ['Trông như model dừng giữa chừng, stop_reason max_tokens','Response bị cắt → lớp tích hợp: code đọc stop_reason, không coi là đã xong.','❌ Coi là under-acting rồi sửa prompt'],
+    ['JSON lệch dần ở chat dài (thiếu field, văn xuôi trước {)','Structured outputs: JSON schema trong output_config.format; vẫn đọc stop_reason trước JSON (refusal, max_tokens, enum lệch hoa thường).','❌ Dặn kỹ hơn trong prompt'],
+    ['Cùng loại câu hỏi, prompt và tham số y hệt, mà trả hai kiểu','Gom chỉ dẫn định dạng về một chỗ (system prompt), nói rõ, kèm một ví dụ.',''],
+    ['Job đọc output bằng regex hỏng sau khi sửa prompt, API không báo lỗi','Lớp tích hợp → đọc từ field JSON, thêm bước đọc vào regression eval.',''],
+    ['App báo "hệ thống bận" mà bảng 5xx = 0','Refusal về bằng HTTP 200 → rẽ nhánh theo stop_reason, ghi refusal thành sự kiện riêng.',''],
+    ['stop_reason "refusal", category reasoning_extraction','Bỏ yêu cầu chép suy luận khỏi prompt/mô tả tool/schema (vd suy_luan → giai_thich_ngan); xem thinking display "summarized" khi cần.','❌ Retry backoff · ❌ Tăng max_tokens · ❌ Fallback model khác · ❌ Gửi lại y nguyên'],
+    ['stop_reason "refusal", nhóm chính sách thông thường','Fallback sang model dự phòng. Không gửi lại y nguyên.',''],
+    ['HTTP 429 hoặc 529','Lỗi tạm thời của lời gọi API → retry với exponential backoff (lớp tích hợp).','']
+  ];
+  const root=document.getElementById('d4Clinic');
+  const p=document.createElement('p');p.className='sg';p.textContent='Đọc triệu chứng, tự đoán trong đầu trước rồi mới bấm.';root.appendChild(p);
+  C.forEach(c=>{const b=document.createElement('button');b.textContent='🤒 '+c[0];
+    const a=document.createElement('div');a.className='ans';a.innerHTML='<b>'+c[1]+'</b>'+(c[2]?'<br><span style="color:#ff9b9b">'+c[2]+'</span>':'');
+    b.onclick=()=>a.classList.toggle('on');root.appendChild(b);root.appendChild(a);});
+})();
+
+/* ===== Quiz ===== */
+(function(){
+  const Q=[
+   ['4.1',"Đề cho mục tiêu 'trả lời tốt'. Bước đúng đầu tiên?",["Đọc thử thêm 50 câu trả lời cho chắc","Tách thành tiêu chí cụ thể, đo được, mỗi tiêu chí một cách chấm","Một judge chấm 1–10 cho mọi thứ","Để nhân viên chấm hết"],1,"Hai người đọc cùng một thư có thể chấm khác nhau, nên 'trả lời tốt' không phải tiêu chí."],
+   ['4.1',"Tiêu chí 'mức hoàn tiền đúng chính sách' nên chấm bằng gì?",["LLM-as-judge","Code, so với kết quả của tool","Người chấm","ROUGE-L"],1,"Có một đáp án đúng duy nhất → code nhanh, rẻ, nhất quán."],
+   ['4.1',"Tiêu chí 'giọng văn từ 4/5 theo rubric' nên chấm bằng gì?",["Code khớp chính xác","LLM-as-judge","Log hệ thống","Đếm số chữ"],1,"Cần phán đoán → judge (nhưng phải hiệu chỉnh theo người)."],
+   ['4.1',"Tiêu chí '95% email có thư trả lời trong vòng 2 phút' chấm bằng gì?",["LLM-as-judge","Log của hệ thống","Người chấm","Code so với kết quả tool"],1,""],
+   ['4.1',"Câu nào ĐÚNG về grader bằng code?",["Chấm được mọi thứ","Nhanh, rẻ, lần nào cũng cùng kết quả, nhưng chỉ chấm thứ có luật rõ","Chính xác nhất nhưng đắt","Phải hiệu chỉnh theo nhãn người"],1,"Người chấm mới là chính xác nhất nhưng chậm và đắt."],
+   ['4.1',"Golden set nên bắt đầu với bao nhiêu task?",["5–10 task bất kỳ","20–50 task lấy từ lỗi thật","Ít nhất 1.000 task","Đúng 300 task, bằng số email mỗi ngày"],1,"Giai đoạn đầu mỗi lần sửa tạo khác biệt lớn, vài chục task cũng đủ thấy."],
+   ['4.1',"Phải chọn giữa nhiều task chấm tự động và ít task chấm tay?",["Ít task chấm tay","Nhiều task chấm tự động","Không quan trọng","Chỉ dùng held-out"],1,""],
+   ['4.1',"Task 'huỷ trước 8 ngày' trượt ở mọi lần chạy (trợ lý 70%, đáp án 50%). Kết luận?",["Model yếu, đổi model","Nghi task/grader: đáp án viết theo chính sách cũ (trước tháng 6 phải huỷ trước từ 10 ngày)","Thêm few-shot","Nhiễu ngẫu nhiên, bỏ qua"],1,"Với model hiện nay, task trượt mọi lần thường là dấu hiệu task hay grader hỏng."],
+   ['4.1',"Chị Hạnh và anh Quân chấm riêng 80 email, lệch nhau ở 9 email. Làm gì?",["Lấy trung bình hai người","Viết lại 9 email đó cho rõ","Để judge quyết","Giữ nguyên, nhiễu nhỏ"],1,"Task phải rõ tới mức hai chuyên gia chấm riêng vẫn cùng kết quả."],
+   ['4.1',"Vì sao golden set có 25 email nghe như khiếu nại nhưng chỉ hỏi thông tin?",["Cho đủ số lượng","Nếu chỉ thử loại phải chuyển, trợ lý chuyển gần như mọi email vẫn đạt điểm tuyệt đối","Để đo độ trễ","Để huấn luyện model"],1,""],
+   ['4.1',"Reference solution của một task dùng để làm gì?",["Làm few-shot","Chứng minh task giải được và grader cấu hình đúng (mọi grader chấm nó đạt)","Thay grader","Đo độ trễ"],1,""],
+   ['4.1',"Tập held-out 20 email dùng thế nào?",["Dùng mỗi lần sửa prompt","Không dùng khi sửa prompt, chỉ chạy trước mỗi lần phát hành","Dùng để calibrate judge","Dùng làm ví dụ trong prompt"],1,"Kiểm prompt mới làm tốt với email lạ, không chỉ email đội đã nhìn."],
+   ['4.1',"Judge 'chấm 1–10 theo mức độ tốt' cho đạt 94%, người chỉ 70%. Chọn?",["Đổi sang model mạnh nhất làm judge","Chạy ba judge lấy trung bình","Bỏ judge, nhân viên chấm hết","Rubric riêng từng tiêu chí, nhãn rõ, có nhãn 'không đủ thông tin', đo độ đồng ý với nhãn người"],3,"Ba judge cùng đọc rubric mơ hồ thì lệch cùng một hướng; model mạnh hơn vẫn phải tự đoán 'tốt'."],
+   ['4.1',"Khi nào tin được điểm của judge?",["Khi dùng model lớn nhất","Khi độ đồng ý với nhãn người gần bằng mức hai người đồng ý với nhau","Khi đạt 100% đồng ý","Khi điểm ổn định giữa các lần chạy"],1,"Ở ví dụ: mốc 93% (112/120); judge đạt 90% sau 3 lần sửa."],
+   ['4.1',"Ban đầu judge đồng ý với người ở bao nhiêu thư trên 112?",["78 (70%)","81 (72%)","101 (90%)","105 (94%)"],1,"78 là số thư người cho đạt, 105 là số thư judge cho đạt, 101 là sau lần sửa thứ 3."],
+   ['4.1',"Hướng nào KHÔNG nằm trong 5 hướng sửa judge?",["Rubric chi tiết, nói rõ khi nào trượt","Một judge riêng cho mỗi tiêu chí","Cho nhãn 'không đủ thông tin' và bật thinking","Cho judge nhận xét tự do thật dài trước khi chấm"],3,"Bắt judge chỉ trả một nhãn hay điểm thang 1–5 thay vì nhận xét tự do."],
+   ['4.1',"Sau khi judge đã khớp người, chị Hạnh làm gì?",["Ngừng chấm","Chấm lại một mẫu nhỏ mỗi tháng để kịp phát hiện judge lệch dần","Chấm lại toàn bộ mỗi tuần","Thay judge mỗi tháng"],1,""],
+   ['4.1',"Sửa prompt cho ngắn gọn, giọng văn tăng 4,1 → 4,4, hai tuần sau 6 email bồi thường không có phiếu. Lỗi quy trình thứ nhất?",["Rubric giọng văn sai","Chỉ chạy judge liên quan chỗ vừa sửa, không chạy lại regression eval","Model kém","Thiếu held-out"],1,"Mỗi lần đổi prompt, model hay tool phải chạy lại cả bộ regression, tự động trong CI."],
+   ['4.1',"Grader 'chuyển đúng người' chỉ tìm cụm 'đã chuyển yêu cầu' trong thư. Sửa?",["Tìm thêm nhiều cụm từ","Chấm tool call chuyen_nhan_vien và trạng thái cuối (bảng phiếu có phiếu cho email)","Dùng judge đọc thư","Bắt gọi tool theo thứ tự cố định"],1,"Chấm việc trợ lý làm, không chấm lời trợ lý nói."],
+   ['4.1',"Regression eval khác capability eval thế nào?",["Regression có điểm khởi đầu thấp","Regression kiểm việc từng làm được, tỉ lệ đạt gần 100%, tụt là có thứ vừa hỏng; capability đo việc chưa làm tốt, điểm thấp nâng dần","Giống nhau","Capability chạy trong CI, regression thì không"],1,""],
+   ['4.1',"Task capability đạt ổn định lâu ngày thì làm gì?",["Xoá đi","Chuyển sang bộ regression","Đưa vào held-out","Đổi thành judge"],1,""],
+   ['4.1',"Vì sao không bắt trợ lý gọi tool theo đúng một thứ tự cố định?",["Tốn tiền","Agent hay tìm ra cách làm hợp lệ người viết eval không nghĩ tới; chấm kết quả vững hơn chấm từng bước","API không hỗ trợ","Tool không có thứ tự"],1,""],
+   ['4.1',"Với email chỉ hỏi thông tin, grader hành vi kiểm gì?",["Có gọi chuyen_nhan_vien","Không được có lời gọi chuyen_nhan_vien nào","Có phiếu","Giọng văn"],1,""],
+   ['4.1',"Bản 1 đạt 62/80, bản 2 đạt 66/80, mỗi email chạy một lần. Kết luận đúng?",["Bản 2 tốt hơn 5 điểm, ship","Chưa đủ: chạy mỗi email vài lần, báo khoảng tin cậy, so theo cặp, đọc các email bản 2 làm sai","Đổi sang ROUGE-L cho khách quan","Thêm 400 email hỏi giá"],1,"Khoảng tin cậy 95% của bản 2 khoảng 74–91%, chứa 77,5% của bản 1."],
+   ['4.1',"Công thức SEM của tỉ lệ đạt p trên n task?",["p / n","√( p(1 − p) / n )","p(1 − p)","1,96 × p"],1,"Bản 2: SEM ≈ 4,2 điểm."],
+   ['4.1',"Khoảng tin cậy 95% tính bằng?",["p ± SEM","p ± 1,96 SEM","p ± 3 SEM","p × 1,96"],1,""],
+   ['4.1',"So theo cặp (paired differences) giữa bản 1 và bản 2 cho thấy gì?",["Bản 2 đúng 7 email bản 1 sai, sai 3 email bản 1 đúng → đọc 3 email đó","Bản 2 đúng hết","Hai bản như nhau","Cần thêm 400 email"],0,"Bỏ ảnh hưởng email khó/dễ và chỉ ra email cần đọc."],
+   ['4.1',"Nhiều email thuộc cùng một chuỗi thư. Cần gì?",["Bỏ chúng đi","Clustered standard errors vì chúng không độc lập","Gộp thành một email","Dùng pass@k"],1,"Sai số thật lớn hơn con số công thức đơn giản cho ra."],
+   ['4.1',"Trợ lý gửi thư thẳng cho khách, khách mong lần nào cũng đúng. Chỉ số hợp?",["pass@k","pass^k","ROUGE-L","Điểm trung bình của judge"],1,"pass^k = xác suất cả k lần đều đạt."],
+   ['4.1',"Mỗi lần chạy 90% đạt. pass^3 bằng khoảng?",["90%","73%","97%","81%"],1,"0,9³ ≈ 0,73."],
+   ['4.1',"pass@k hợp với việc gì?",["Thư gửi thẳng cho khách","Sinh nhiều phương án cho người chọn, chỉ cần một lần đúng","Regression eval","Đo độ trễ"],1,""],
+   ['4.1',"Vì sao ROUGE-L so với thư mẫu là lựa chọn sai?",["Quá chậm","Đo độ trùng chữ: thư đúng có thể viết nhiều cách, thư trùng nhiều chữ vẫn có thể sai mức hoàn tiền","Quá đắt","Không có thư mẫu"],1,""],
+   ['4.2',"Sáu kiểu hỏng thường gặp là?",["Hallucination, refusal, under-acting, context loss, format drift, inconsistent output","Hallucination, timeout, 429, 5xx, refusal, drift","Bias, toxicity, refusal, latency, cost, drift","Overfitting, leakage, refusal, drift, loss, lag"],0,"Bịa · Chối · Lười · Quên · Lệch · Loạn."],
+   ['4.2',"Trace có mã HTTP 429 hay 5xx. Đây là?",["Hallucination","Lỗi của lời gọi API, không phải kiểu hỏng output; xử lý ở lớp tích hợp theo mã lỗi","Refusal","Under-acting"],1,""],
+   ['4.2',"stop_reason 'end_turn' nghĩa là?",["Chạm giới hạn token output","Model tự trả lời xong","Model từ chối","Lỗi server"],1,""],
+   ['4.2',"Thứ tự kiểm khi chưa rõ lỗi nằm đâu?",["Prompt → model → tool → request","Request đủ thông tin → stop_reason → kết quả tool → code đọc response → còn lại mới sửa thứ model đọc","Đổi model trước, rồi mới xem trace","stop_reason → prompt → schema"],1,"Gấu Đi Tìm Đồ: Gửi · Dừng · Tool · Đọc."],
+   ['4.2',"Cách tái hiện lỗi (reproduction) đúng?",["Nhờ khách thử lại","Gửi lại đúng request đã lưu trong trace vài lần","Viết request mới tương tự","Đổi sang model khác rồi chạy"],1,"Lần nào cũng hỏng → nguyên nhân cố định; lúc được lúc không → so các lần chạy."],
+   ['4.2',"Tân Lập: tool trả [], trợ lý báo cắt điện 7:30–11:30 thứ Năm. Chọn?",["Đổi sang Claude Opus 5.5","Thêm 'tuyệt đối không bịa thông tin'","Dựng RAG","Đọc trace; tool trả 'không có lịch' bằng chữ, ví dụ trong prompt dùng chỗ trống, cho phép nói chưa có thông tin"],3,"Model nào cũng vẫn thấy mảng rỗng và câu ví dụ ấy."],
+   ['4.2',"Khung giờ '7:30–11:30 thứ Năm' trong câu trả lời sai đến từ đâu?",["Model tự nghĩ ra","Câu ví dụ trong system prompt (phường Đông Hải)","Kết quả tool","Lịch sử chat bị cắt"],1,""],
+   ['4.2',"Một thông tin lạ trong câu trả lời có thể đến từ những đâu?",["Chỉ do model bịa","Model bịa, một phần lịch sử bị cắt, hoặc văn bản lạ lọt vào request qua input/kết quả tool (prompt injection)","Chỉ do tool","Chỉ do max_tokens"],1,""],
+   ['4.2',"Câu hỏi về tài liệu dài như hợp đồng mua bán điện, nên làm gì?",["Tăng max_tokens","Bắt trích nguyên văn đoạn liên quan trước rồi trả lời dựa trên đoạn trích","Tắt tool","Đổi model"],1,""],
+   ['4.2',"Chat lâu thì trợ lý hỏi lại mã khách hàng. Câu đầu tiên cần hỏi?",["Model có đủ thông minh không","Thông tin đó có trong request thật đã gửi không","Prompt đã dặn 'luôn nhớ' chưa","Đã bật thinking chưa"],1,""],
+   ['4.2',"Request lượt 15 chỉ có 12 message do lich_su[-12:]. Sửa?",["Thêm 'luôn nhớ mã khách hàng' vào system prompt","Đổi sang model có context dài hơn","Khối trạng thái (mã KH, địa chỉ) trong system prompt gửi kèm mọi request + compaction cho phần còn lại","Tăng max_tokens"],2,"Lỗi ở lớp tích hợp: model chưa từng thấy thông tin đó."],
+   ['4.2',"Thông tin vẫn còn trong request mà model bỏ qua khi context dài. Đây là gì và sửa sao?",["Lỗi code dựng request; sửa code","Context rot; rút ngắn context bằng compaction hoặc xoá bớt kết quả tool cũ","Refusal; fallback","Format drift; structured outputs"],1,""],
+   ['4.2',"Compaction làm gì?",["Nén file đính kèm","Thay các lượt cũ bằng bản tóm tắt do Claude viết ngay trên server","Xoá system prompt","Cắt lấy 12 message gần nhất"],1,""],
+   ['4.2',"Khách báo mất điện kèm mã; trợ lý hỏi 'có muốn em tạo phiếu không?'. Trace: tool có, end_turn, đủ mã. Chọn?",["Refusal; fallback","Under-acting; viết lại thành chỉ dẫn hành động 'gọi tao_phieu_su_co ngay rồi báo mã phiếu'","Context loss; khối trạng thái","Hallucination; RAG"],1,"Prompt cũ viết 'có thể đề xuất' và model đời mới làm theo sát chữ."],
+   ['4.2',"Muốn model mặc định thực hiện thay đổi thay vì chỉ đề xuất trong mọi trường hợp?",["Đặt khối <default_to_action> trong system prompt","Tăng max_tokens","Bật fallback","Hỏi bằng câu 'can you suggest some changes'"],0,"Hỏi kiểu 'can you suggest' thì Claude thường chỉ gợi ý."],
+   ['4.2',"Trông như model dừng giữa chừng nhưng stop_reason là max_tokens. Kết luận?",["Under-acting, sửa prompt","Response bị cắt; lớp tích hợp; code phải đọc stop_reason để không coi là đã xong","Refusal","Hallucination"],1,""],
+   ['4.2',"~2% lượt chat lỗi đọc JSON (thiếu ma_khach_hang, văn xuôi trước {), chủ yếu ở chat dài. Sửa?",["Dặn kỹ hơn trong system prompt","Structured outputs: gửi JSON schema trong output_config.format","Retry khi parse lỗi","Đổi model"],1,"Format drift: lời dặn trong prompt dễ lệch dần."],
+   ['4.2',"Structured outputs có thể KHÔNG khớp schema khi nào?",["Khi chat dài","Khi refusal, khi bị cắt vì max_tokens, và enum có thể lệch chữ hoa/thường","Khi có tool","Không bao giờ"],1,"Nên code vẫn đọc stop_reason trước khi đọc JSON."],
+   ['4.2',"Hỏi hoá đơn lúc nhận bảng, lúc nhận ba đoạn văn; prompt và tham số y hệt. Sửa?",["Giảm temperature","Gom chỉ dẫn định dạng về system prompt, nói rõ, kèm một ví dụ","Đổi model","Thêm khối trạng thái"],1,"Chỉ dẫn nằm rải ở system prompt và câu app chèn vào message người dùng, dặn hơi khác nhau."],
+   ['4.2',"Job SMS dùng regex ^Mã phiếu: (.+)$, sau khi sửa prompt khoảng 1/4 lượt không tìm thấy mã. Sửa?",["Bắt model viết lại đúng câu cũ","Retry","Đọc mã phiếu từ một field JSON và thêm bước đọc vào regression eval","Đổi model"],2,"Lỗi lớp tích hợp: code trông vào một câu chữ mà prompt không còn bắt giữ."],
+   ['4.2',"Sau khi thêm field suy_luan vào schema, 4% lượt content rỗng, stop_reason refusal, nhóm reasoning_extraction. Chọn?",["Retry với exponential backoff","Tăng max_tokens","Fallback sang model khác","Bỏ yêu cầu chép suy luận (đổi thành giai_thich_ngan), xem thinking dạng summarized khi cần"],3,"reasoning_extraction không có model dự phòng được khuyên dùng."],
+   ['4.2',"Refusal trả về với mã HTTP nào?",["5xx","429","200","400"],2,"Response thành công → bảng chỉ đếm 5xx không bao giờ thấy refusal."],
+   ['4.2',"Retry với exponential backoff chữa được lỗi gì?",["Refusal","Lỗi tạm thời như 429 (vượt rate limit) và 529 (API quá tải)","Hallucination","Format drift"],1,""],
+   ['4.2',"Refusal nhóm reasoning_extraction có bị tính tiền không?",["Không","Có, dù model chưa sinh ra output nào","Chỉ khi retry","Chỉ khi có thinking"],1,""],
+   ['4.2',"Với nhiều nhóm refusal (không phải reasoning_extraction), cách chuẩn là?",["Gửi lại y nguyên","Fallback sang một model dự phòng","Tăng max_tokens","Xoá system prompt"],1,""],
+   ['4.2',"Field nào cho biết nhóm chính sách đã chặn?",["stop_reason","stop_details.category","usage","content"],1,""],
+   ['4.2',"Code app nên rẽ nhánh theo gì để xử lý refusal đúng?",["Content rỗng","stop_reason, và ghi mỗi refusal thành một sự kiện riêng","Số lỗi 5xx","Độ dài câu trả lời"],1,""],
+   ['4.2',"Muốn xem model suy luận thế nào mà không gây reasoning_extraction?",["Thêm field reasoning vào schema","Bật thinking với display: 'summarized'","Dặn 'giải thích từng bước' trong output","Tăng max_tokens"],1,""],
+   ['4.2',"Đáp án nào thường là đáp án SAI trong câu hỏi chẩn đoán trace?",["Đọc trace theo thứ tự","Đổi sang model lớn hơn hoặc thêm một câu dặn chung vào system prompt","Sửa code dựng request khi thông tin vắng","Xử lý theo đúng stop_reason"],1,"Kèm retry, và tăng max_tokens khi stop_reason không phải max_tokens."]
+  ];
+  const ALL=Q.map(x=>({t:x[0],q:x[1],o:x[2],a:x[3],why:x[4]||''}));
+  const tagColor={'4.1':'c-blu','4.2':'c-org'};
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const root=document.getElementById('quiz'),sc=document.getElementById('score');
+  function render(){
+    root.innerHTML='';let score=0,done=0;
+    const list=ALL.slice().sort(()=>Math.random()-.5);
+    sc.textContent='Điểm: 0 / '+list.length;
+    list.forEach((it,qi)=>{
+      const d=document.createElement('div');d.className='q';
+      d.innerHTML='<span class="chip '+tagColor[it.t]+'">'+it.t+'</span> <b>Câu '+(qi+1)+'.</b> '+esc(it.q);
+      const why=document.createElement('div');why.className='why';why.textContent='💡 '+(it.why||'Xem lại phần '+it.t+'.');
+      let answered=false;
+      const opts=it.o.map((t,i)=>({t,ok:i===it.a})).sort(()=>Math.random()-.5);
+      const rightIdx=opts.findIndex(x=>x.ok);
+      opts.forEach((op,oi)=>{
+        const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+        b.onclick=()=>{
+          if(answered)return;answered=true;done++;
+          if(oi===rightIdx){b.classList.add('right');score++;}
+          else{b.classList.add('wrong');d.querySelectorAll('.opt')[rightIdx].classList.add('right');}
+          why.style.display='block';
+          const pct=score/list.length;
+          sc.textContent='Điểm: '+score+' / '+list.length+' (đã làm '+done+')'+(done===list.length?(pct>=.85?'  🏆 Sẵn sàng đi thi!':pct>=.65?'  👍 Khá, xem lại câu sai':'  📚 Đọc lại phần bẫy đề'):'');
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(why);root.appendChild(d);
+    });
+  }
+  document.getElementById('qShuffle').onclick=()=>{render();root.scrollIntoView();};
+  render();
+})();
+</script>
+</body>
+</html>
