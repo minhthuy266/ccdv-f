@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F Domain 3 – Claude Code (3.1 · 3.2) – bản nhớ lâu</title>
+<style>
+:root{
+  --bg:#0f1226; --card:#1b1f3b; --card2:#242a52; --ink:#f5f6ff; --mute:#aab0d8;
+  --pink:#ff4fa3; --yel:#ffd93d; --grn:#3ddc97; --blu:#4cc9f0; --red:#ff5d5d; --pur:#a78bfa; --org:#ff9f43;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5c 0,transparent 60%),radial-gradient(900px 500px at 100% 10%,#0b3b5c 0,transparent 55%),var(--bg);
+  color:var(--ink);font-family:"Segoe UI",system-ui,Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#0b0e22;color:var(--yel);padding:1px 6px;border-radius:6px;font-size:.92em}
+pre{background:#0a0d20;border:2px solid #343b7a;border-radius:14px;padding:14px 16px;overflow:auto;font-size:13.5px;line-height:1.5;color:#dfe3ff}
+pre .k{color:var(--pink)} pre .s{color:var(--grn)} pre .c{color:#7e86c0} pre .f{color:var(--blu)} pre .hl{background:#ffd93d33;border-radius:4px;padding:0 3px;color:var(--yel);font-weight:700}
+a{color:var(--blu)}
+nav{position:sticky;top:0;z-index:50;background:#0f1226ee;backdrop-filter:blur(8px);border-bottom:2px solid #343b7a;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;background:var(--card2);border:2px solid #3b4388;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;flex:none}
+nav a:hover{background:var(--pink);border-color:var(--pink)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 16px 80px}
+header.hero{text-align:center;padding:46px 10px 20px}
+.hero h1{font-size:clamp(28px,5vw,52px);margin:8px 0;line-height:1.1;text-shadow:4px 4px 0 #ff4fa355}
+.hero .big{font-size:clamp(50px,10vw,100px);letter-spacing:6px;animation:bob 2.4s ease-in-out infinite}
+.hero p{color:var(--mute);max-width:720px;margin:6px auto}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffd93d99}50%{box-shadow:0 0 0 12px #ffd93d00}}
+section{margin:46px 0;scroll-margin-top:60px}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ch .num{flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--org));display:grid;place-items:center;font-size:26px;font-weight:900;transform:rotate(-6deg);box-shadow:4px 4px 0 #000a}
+.ch h2{margin:0;font-size:clamp(22px,3.4vw,32px);line-height:1.15}
+.ch small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.card{background:var(--card);border:2px solid #343b7a;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:5px 5px 0 #0008}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.mnemo{background:linear-gradient(135deg,#ffd93d,#ff9f43);color:#1b1230;border-radius:16px;padding:12px 16px;margin:12px 0;font-weight:800;box-shadow:5px 5px 0 #000a;animation:pulse 2.6s infinite}
+.mnemo .t{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;opacity:.7}
+.mnemo .q{font-size:clamp(18px,3vw,26px)}
+.trap{background:#3a1226;border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin:12px 0}
+.trap b.h{color:var(--red)}
+.pick{background:#0e3a2c;border:2px solid var(--grn);border-radius:16px;padding:12px 16px;margin:12px 0}
+.pick b.h{color:var(--grn)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:13px;margin:2px;color:#111}
+.c-pink{background:var(--pink)}.c-yel{background:var(--yel)}.c-grn{background:var(--grn)}.c-blu{background:var(--blu)}.c-red{background:var(--red)}.c-pur{background:var(--pur)}.c-org{background:var(--org)}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+@media(max-width:700px){.vs{grid-template-columns:1fr}.vs .mid{transform:rotate(90deg)}}
+.fighter{border-radius:18px;padding:14px;text-align:center;border:3px solid;box-shadow:5px 5px 0 #000a}
+.fighter .em{font-size:64px;line-height:1.1;display:block}
+.fighter h3{margin:4px 0}
+.f-bear{background:#2a1a3f;border-color:var(--pur)}
+.f-robot{background:#0f2f3d;border-color:var(--blu)}
+.vs .mid{align-self:center;font-size:34px;font-weight:900;color:var(--yel);text-shadow:3px 3px 0 #000}
+.tag{font-size:12px;background:#000a;border-radius:8px;padding:2px 8px;color:var(--yel)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border:2px solid #343b7a;padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--card2)}
+tr:hover td{background:#ffffff08}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}
+.node{background:var(--card2);border:3px solid #555ea8;border-radius:14px;padding:8px 12px;text-align:center;font-weight:700;min-width:96px}
+.node small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.arrow{font-size:24px;color:var(--yel);font-weight:900}
+.n-hook{border-color:var(--blu);background:#0f2f3d}.n-claude{border-color:var(--pur);background:#2a1a3f}.n-bad{border-color:var(--red);background:#3a1226}.n-ok{border-color:var(--grn);background:#0e3a2c}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:var(--card2);border:3px solid #3b4388;border-radius:14px;padding:8px 6px;text-align:center;transition:.25s;position:relative;min-height:128px}
+.step .n{font-size:12px;color:var(--mute)}
+.step .e{font-size:30px;display:block}
+.step b{font-size:14px}
+.step small{display:block;color:var(--mute);font-size:11.5px;line-height:1.25;margin-top:2px}
+.step.pass{border-color:var(--yel);background:#3a3410}
+.step.stop-run{border-color:var(--grn);background:#0e3a2c;animation:pop .4s}
+.step.stop-block{border-color:var(--red);background:#3a1226;animation:shake .4s}
+.step.skip{opacity:.35}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;align-items:center}
+.ctl label{font-weight:700;font-size:14px}
+select,button{font:inherit}
+select{background:#0a0d20;color:var(--ink);border:2px solid #3b4388;border-radius:10px;padding:6px 8px}
+button.btn{background:var(--pink);color:#fff;border:0;border-radius:12px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000a}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000a}
+.result{border-radius:14px;padding:10px 14px;font-weight:800;margin-top:8px}
+.result.ok{background:#0e3a2c;border:2px solid var(--grn)}
+.result.no{background:#3a1226;border:2px solid var(--red)}
+.result.ask{background:#3a3410;border:2px solid var(--yel)}
+.flip{perspective:900px;cursor:pointer;min-height:150px}
+.flip .in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid #555ea8;box-shadow:4px 4px 0 #000a}
+.flip .f{background:var(--card2)}
+.flip .b{background:#0e3a2c;border-color:var(--grn);transform:rotateY(180deg);font-size:14px}
+.flip .f .em{font-size:40px}
+.quiz .q{background:var(--card);border:2px solid #343b7a;border-radius:16px;padding:14px;margin:12px 0}
+.quiz .opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:14.5px}
+.quiz .opt:hover{border-color:var(--yel)}
+.quiz .opt.right{background:#0e3a2c;border-color:var(--grn)}
+.quiz .opt.wrong{background:#3a1226;border-color:var(--red);animation:shake .3s}
+.quiz .why{display:none;margin-top:6px;color:var(--yel);font-size:14px}
+.score{position:sticky;bottom:8px;background:var(--pink);color:#fff;border-radius:999px;padding:8px 18px;font-weight:900;width:fit-content;margin:0 auto;box-shadow:4px 4px 0 #000a}
+.timeline{border-left:5px solid var(--pink);margin-left:14px;padding-left:18px}
+.timeline .ev{margin:14px 0;position:relative}
+.timeline .ev:before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--yel);border:3px solid var(--bg)}
+.timeline .ev b{color:var(--yel)}
+.sheet{background:#fff;color:#1a1a2e;border-radius:18px;padding:16px 18px;border:4px solid var(--yel)}
+.sheet h3{margin:8px 0 4px;color:#d6246e}
+.sheet li{margin:3px 0}
+.sheet code{background:#eef;color:#a0145a}
+ul{padding-left:20px;margin:6px 0}
+.big-em{font-size:42px}
+.sg{font-size:13px;color:var(--mute)}
+footer{text-align:center;color:var(--mute);padding:20px}
+.part{margin:70px 0 10px;border-radius:24px;padding:22px 20px;text-align:center;box-shadow:6px 6px 0 #000a;border:3px solid #fff3;scroll-margin-top:60px}
+.part .em{font-size:60px;display:block;animation:bob 3s ease-in-out infinite}
+.part h2{margin:6px 0;font-size:clamp(24px,4vw,40px)}
+.part p{margin:4px 0;opacity:.9}
+.p11{background:linear-gradient(135deg,#1e5f74,#133b5c)}
+.p12{background:linear-gradient(135deg,#5b2a86,#2a1a5e)}
+.p13{background:linear-gradient(135deg,#7a3b12,#4a1d3f)}
+nav a.pa{background:var(--yel);color:#1b1230;border-color:var(--yel)}
+.clinic button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--card2);color:var(--ink);border:2px solid #3b4388;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-size:14.5px}
+.clinic button:hover{border-color:var(--yel)}
+.clinic .ans{display:none;background:#0e3a2c;border:2px solid var(--grn);border-radius:12px;padding:8px 12px;margin:-2px 0 10px 18px;font-size:14px}
+.clinic .ans.on{display:block;animation:pop .3s}
+.tree .qq{background:var(--card2);border:2px solid #3b4388;border-radius:14px;padding:10px 12px;margin:8px 0}
+.tree .qq button{margin:4px 6px 0 0}
+
+.p31{background:linear-gradient(135deg,#1f5a6b,#0f2f3d)}
+.p32{background:linear-gradient(135deg,#6b3a1f,#3d1f0f)}
+.sorter .item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card2);border:2px solid #3b4388;border-radius:12px;padding:8px 10px;margin:6px 0}
+.sorter .item .txt{flex:1;min-width:220px}
+.sorter .item button{background:#555ea8;color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+.sorter .item.ok{border-color:var(--grn);background:#0e3a2c}
+.sorter .item.no{border-color:var(--red);background:#3a1226}
+.sorter .fb{width:100%;font-size:13px;color:var(--yel);display:none}
+.sorter .item.ok .fb,.sorter .item.no .fb{display:block}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;margin:10px 0}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(2,1fr)}}
+.rung{border-radius:14px;padding:8px;text-align:center;border:3px solid #3b4388;background:var(--card2)}
+.rung .e{font-size:30px;display:block}
+.rung small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="pa" href="index.html">🏠 Trang chủ</a>
+  <a class="pa" href="#p31">🚌 3.1</a><a href="#f1">📱 Bề mặt</a><a href="#f2">🔒 CLAUDE.md vs deny</a><a href="#f3">⏪ Session</a><a href="#f4">🪜 Permission mode</a><a href="#f5">🤖 claude -p</a>
+  <a class="pa" href="#p32">🛵 3.2</a><a href="#g1">❓ 5 câu hỏi</a><a href="#g2">🪝 Hook</a><a href="#g3">📘 Skill + rules</a><a href="#g4">🕵️ Subagent</a><a href="#g5">📦 Plugin</a>
+  <a class="pa" href="#tc">🎯 Chọn gì</a><a class="pa" href="#quizSec">🎮 Quiz</a><a class="pa" href="#sheet">📄 Cheat sheet</a>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="big">🚌🐻‍❄️💻🛵</div>
+  <h1>DOMAIN 3: GẤU ĐI LÀM LẬP TRÌNH VIÊN</h1>
+  <p><b>CCDV-F · Domain 3 · Claude Code · 8% đề (khoảng 5 câu tính điểm)</b><br>
+  Lần này 🐻‍❄️ <b>Gấu (Claude)</b> làm việc trong Claude Code. Gấu có trí nhớ ngắn (compaction), hay quên lời dặn miệng, và mỗi nơi Gấu ngồi làm (máy nhà hay máy trên cloud) lại có một bộ đồ nghề khác nhau.</p>
+  <div class="grid g2" style="max-width:900px;margin:16px auto 0;text-align:left">
+    <a href="#p31" class="card" style="text-decoration:none;color:inherit;border-color:var(--blu)"><span class="big-em">🚌</span><br><b>3.1 Hãng Vé Xe Khách</b><br><span class="sg">Vận hành Claude Code: bề mặt, CLAUDE.md và settings, session, permission mode, claude -p</span></a>
+    <a href="#p32" class="card" style="text-decoration:none;color:inherit;border-color:var(--org)"><span class="big-em">🛵</span><br><b>3.2 App Giao Đồ Ăn</b><br><span class="sg">Chọn cơ chế mở rộng: hook, CLAUDE.md, rules, skill, subagent, plugin, marketplace</span></a>
+  </div>
+  <div class="mnemo" style="max-width:900px;margin:16px auto"><div class="t">Sợi chỉ đỏ của cả Domain 3</div><div class="q">"NÓI MIỆNG thì bay · GIẤY NHỚ thì có thể lờ · Ổ KHOÁ mới chặn được" 🗣️📝🔒<br><span style="font-size:15px;font-weight:600">Lời dặn trong chat mất khi compaction. CLAUDE.md được đọc lại nhưng chỉ là lời dặn. Chỉ settings (luật deny) và hook mới chắc chắn chặn hoặc chạy.</span></div></div>
+  <p class="sg">👉 Bấm thẻ để lật · 5 trò tương tác: cloud session thấy gì, /rewind có cứu được không, chọn permission mode, chọn cơ chế mở rộng, plugin đúng hay sai · Quiz và cheat sheet ở cuối trang.</p>
+</header>
+
+<!-- ############################## 3.1 ############################## -->
+<div class="part p31" id="p31"><span class="em">🚌🎫</span><h2>3.1 · HÃNG VÉ XE KHÁCH</h2>
+<p>Vận hành Claude Code đúng trên mọi bề mặt</p>
+<p class="sg" style="color:#d6f3ff">Bối cảnh: đội 6 người ở Đà Nẵng, repo <code>ve-xe</code>. Trưởng nhóm Thảo và Vy dùng CLI, hai người dùng VS Code, một người dùng Desktop. Long (phụ trách sản phẩm) giao việc từ <b>điện thoại</b>. Mỗi đêm máy build chung chạy job <code>claude -p</code> cập nhật snapshot sơ đồ ghế.</p></div>
+
+<section id="f1">
+  <div class="ch"><div class="num">F1</div><h2>Máy nhà vs Máy trên mây ☁️<small>6 bề mặt, chung engine, khác bộ file</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: Long giao việc từ điện thoại, pull request làm tròn giá tới đồng lẻ (hãng luôn làm tròn lên bội số 1.000đ)</h3>
+    <p>Log ghi: <i>không tìm thấy skill tinh-gia, nên tự viết công thức</i>. Skill đó có thật, nhưng nằm trong <code>~/.claude/skills/tinh-gia/</code> <b>trên máy Thảo</b>.</p>
+    <div class="vs">
+      <div class="fighter f-robot"><span class="em">🏠</span><h3>Máy nhà: CLI · Desktop · VS Code · JetBrains</h3><p><b>Dùng chung</b> một bộ cấu hình, bộ nhớ dự án và MCP server. <b>CLI</b> là bề mặt đầy đủ nhất, và là nơi <b>duy nhất</b> chạy được script và Agent SDK. Desktop/IDE thiếu vài tính năng nhưng xem diff dễ hơn.</p></div>
+      <div class="mid">VS</div>
+      <div class="fighter f-bear"><span class="em">☁️</span><h3>Cloud session: Web · Mobile</h3><p>Chạy trên máy chủ Anthropic, làm việc trên <b>bản clone của repo</b> → <b>chỉ có những gì đã commit</b>. Vẫn chạy tiếp khi tắt màn hình. Điện thoại chỉ là <b>cái điều khiển TV</b> 📺.</p></div>
+    </div>
+    <table>
+      <tr><th>Cấu hình</th><th>Máy nhà</th><th>Cloud session</th></tr>
+      <tr><td>CLAUDE.md, <code>.claude/rules/</code>, <code>.claude/skills/</code>, <code>.claude/agents/</code> của repo</td><td>✅</td><td>✅ (có trong bản clone)</td></tr>
+      <tr><td><code>.claude/settings.json</code> (hook, luật quyền), <code>.mcp.json</code> của repo</td><td>✅</td><td>✅ <b>nếu session chỉ mở một repo</b></td></tr>
+      <tr><td><code>~/.claude/CLAUDE.md</code>, <code>~/.claude/skills/</code>, plugin bật ở settings cấp user</td><td>✅</td><td>❌</td></tr>
+      <tr><td>MCP server thêm bằng <code>claude mcp add</code> (scope mặc định)</td><td>✅</td><td>❌ (lưu ở <code>~/.claude.json</code> trên máy bạn)</td></tr>
+    </table>
+    <ul>
+      <li>📲 App điện thoại cũng điều khiển được session <b>đang chạy trên máy tính</b>, nếu bật <b>Remote Control</b> cho session đó.</li>
+      <li>✅ Đội sửa: chuyển skill vào <code>.claude/skills/tinh-gia/</code> của repo và commit.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Kéo cloud session về laptop</div><div class="q">🛸 <code style="color:#d6246e">claude --teleport</code> kéo session từ mây về · 🗄️ <code style="color:#d6246e">claude --resume</code> chỉ lục ngăn kéo trên máy (không thấy cloud session)</div></div>
+  </div>
+  <div class="card sorter" id="sortCloud"><h3>🎮 Cloud session có thấy thứ này không?</h3></div>
+</section>
+
+<section id="f2">
+  <div class="ch"><div class="num">F2</div><h2>Nói miệng 🗣️ · Giấy nhớ 📝 · Ổ khoá 🔒<small>Chat bị compaction · CLAUDE.md · luật deny trong settings</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: Thảo dặn trong chat "đừng sửa db/migrations/". Hai tiếng sau context đầy, Claude Code tự nén (compaction). Ít phút sau Claude sửa thẳng <code>0042_them_cot_ghe.sql</code></h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">🗣️ Nói miệng trong chat</b><br>Là một phần hội thoại → khi hội thoại bị thay bằng bản tóm tắt, lời dặn <b>có thể rơi mất</b>.</div>
+      <div class="card" style="background:#3a3410;border-color:var(--yel)"><b style="color:var(--yel)">📝 Giấy nhớ CLAUDE.md</b><br>Sau mỗi lần compaction, CLAUDE.md ở gốc dự án được <b>đọc lại từ đĩa</b>. Nhưng nó chỉ là <b>lời dặn</b>, Claude Code không bắt Claude phải làm theo.</div>
+      <div class="pick"><b class="h">🔒 Ổ khoá: luật deny</b><br>Nằm ở settings. <b>Chính Claude Code chặn</b> hành động, không cần Claude đồng ý.</div>
+    </div>
+<pre><span class="c">// .claude/settings.json</span>
+{ <span class="s">"permissions"</span>: { <span class="s">"deny"</span>: [<span class="hl">"Edit(/db/migrations/*)"</span>] } }
+<span class="c">//  "/" đầu = tính từ gốc dự án · "*" = mọi file nằm thẳng trong db/migrations/</span></pre>
+    <ul>
+      <li>Luật deny chặn <b>tool sửa file</b> và cả <b>lệnh shell sửa file mà Claude Code nhận ra</b> (<code>sed</code>, ghi file bằng <code>&gt;</code>).</li>
+      <li>❗ Nó <b>không chặn</b> được một script Python tự mở file ra ghi → muốn chặn cả trường hợp đó thì bật <b>sandbox</b> (giới hạn quyền ở mức hệ điều hành).</li>
+    </ul>
+  </div>
+  <div class="card"><h3>📚 CLAUDE.md được nạp khi nào?</h3>
+    <div class="flow">
+      <div class="node">👑 Managed<small>admin cài</small></div><div class="arrow">→</div>
+      <div class="node">🏠 ~/.claude/CLAUDE.md</div><div class="arrow">→</div>
+      <div class="node">📂 Mọi CLAUDE.md + CLAUDE.local.md<small>từ gốc hệ thống xuống tới thư mục mở Claude Code</small></div>
+      <div class="arrow">⋯</div>
+      <div class="node n-hook">📁 CLAUDE.md của thư mục con<small>nạp KHI CẦN, lúc Claude đọc hoặc sửa file trong đó</small></div>
+    </div>
+    <ul>
+      <li>Các file <b>không ghi đè</b> nhau mà được <b>nối hết vào context</b>, file gần thư mục làm việc nằm sau → không có "file này thắng file kia". Hai file nói ngược nhau thì không đoán được → <b>sửa cho hết mâu thuẫn</b>.</li>
+      <li>⚖️ Còn <b>settings</b> thì có thứ tự ưu tiên rõ: <b>managed &gt; --settings (CLI) &gt; local &gt; project &gt; user</b> ("Mẹ Cầm Lệnh, Làng Phải Ừm"). Luật quyền <b>gộp từ mọi cấp</b>, xét <b>deny → ask → allow</b> → allow trong file local của ai đó <b>không gỡ được</b> deny.</li>
+    </ul>
+  </div>
+  <div class="card"><h3>🪤 BẪY ĐỀ</h3>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ Viết vào CLAUDE.md bằng chữ HOA, "BẮT BUỘC"</b><br>Còn lại sau compaction, nhưng Claude <b>vẫn có thể không làm theo</b>.</div>
+      <div class="trap"><b class="h">❌ Tắt compaction</b><br>Sửa nhầm chỗ: context đầy thì vẫn phải dừng hoặc nén, và lời dặn vẫn chỉ là lời dặn.</div>
+      <div class="trap"><b class="h">❌ Chạy ở plan mode</b><br>Chặn mọi lần sửa, kể cả file được phép sửa → duyệt tay cả buổi; duyệt xong thì migration lại không được bảo vệ.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> luật <b>deny</b> cho <code>db/migrations/</code> trong <code>.claude/settings.json</code> + ghi <b>lý do</b> vào CLAUDE.md (để Claude biết phải tạo migration mới thay vì cứ thử sửa).</div>
+  </div>
+</section>
+
+<section id="f3">
+  <div class="ch"><div class="num">F3</div><h2>Cỗ máy thời gian ⏪ (có lỗ hổng)<small>Tiếp tục, rẽ nhánh, tua lại session</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: Claude sửa 4 file bằng tool Edit, rồi chạy codemod qua Bash sửa thêm 37 file. Vy mở <code>/rewind</code> (hoặc bấm Esc hai lần), chọn Restore code: 4 file về như cũ, 37 file vẫn mang thay đổi</h3>
+    <div class="grid g2">
+      <div class="pick"><b class="h">✅ /rewind cứu được</b><br>File do <b>tool sửa file</b> của Claude đụng tới. Trước mỗi prompt, Claude Code tạo một <b>checkpoint</b>.</div>
+      <div class="trap"><b class="h">❌ /rewind KHÔNG cứu được</b><br>File chỉ bị <b>lệnh Bash</b> thay đổi · file do <b>subagent</b> sửa (thường không được khôi phục) → phải hoàn tác bằng <b>git</b>.</div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Rewind chỉ tua được BÚT của Gấu ✏️, không tua được BÚA của Bash 🔨" → commit hoặc stash trước khi thử hướng lớn.</div></div>
+    <table>
+      <tr><th>Bạn muốn</th><th>Lệnh</th></tr>
+      <tr><td>Mở lại session gần nhất trong thư mục này</td><td><code>claude --continue</code></td></tr>
+      <tr><td>Chọn session cũ, hoặc mở theo tên hay ID</td><td><code>claude --resume</code>, <code>/resume</code></td></tr>
+      <tr><td>Rẽ hội thoại sang bản sao, giữ bản gốc</td><td><code>/branch</code>, hoặc <code>claude --continue --fork-session</code></td></tr>
+      <tr><td>Thử hai hướng code mà file không đè nhau</td><td><code>claude --worktree</code> (git worktree riêng)</td></tr>
+      <tr><td>Tua hội thoại, code hoặc cả hai về một prompt trước</td><td><code>/rewind</code></td></tr>
+      <tr><td>Bắt đầu lại với context trống (session cũ vẫn lưu)</td><td><code>/clear</code></td></tr>
+      <tr><td>Nén hội thoại, có thể dặn tập trung vào gì</td><td><code>/compact [chỉ dẫn]</code></td></tr>
+      <tr><td>Xem thứ gì đang chiếm context</td><td><code>/context</code></td></tr>
+      <tr><td>Kéo cloud session về máy</td><td><code>claude --teleport</code></td></tr>
+    </table>
+    <div class="grid g2">
+      <div class="trap"><b class="h">🌿 /branch chép TRANSCRIPT, không chép FILE</b><br>Hai nhánh hội thoại vẫn sửa chung một bản code trên đĩa → muốn tách code thì dùng <b>worktree</b>.</div>
+      <div class="trap"><b class="h">🤖 Session của claude -p / Agent SDK</b><br>Không hiện trong danh sách <code>--resume</code>/<code>--continue</code> → truyền session ID: <code>claude -p --resume &lt;id&gt; "..."</code>. Khi resume <b>không nhớ flag cũ</b> (<code>--allowedTools</code>, <code>--mcp-config</code>, <code>--settings</code>) → phải truyền lại. Model cũ đã ngừng hoặc bị loại thì Claude Code tự chọn model khác, <b>không báo lỗi</b>.</div>
+    </div>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏗️</span><b>/init</b></div><div class="b">Tạo file CLAUDE.md đầu tiên.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧠</span><b>/memory</b></div><div class="b">Sửa các file CLAUDE.md.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🛂</span><b>/permissions</b></div><div class="b">Xem và sửa luật quyền theo từng cấp.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🎛️</span><b>/model</b></div><div class="b">Đổi model.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔌</span><b>/mcp</b></div><div class="b">Quản lý MCP server.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🪝</span><b>/hooks</b></div><div class="b">Xem các hook đang cấu hình.</div></div></div>
+    </div>
+  </div>
+  <div class="card sorter" id="sortRewind"><h3>🎮 /rewind có cứu được không?</h3></div>
+</section>
+
+<section id="f4">
+  <div class="ch"><div class="num">F4</div><h2>Cái thang niềm tin 🪜<small>6 permission mode</small></h2></div>
+  <div class="ladder">
+    <div class="rung" style="border-color:var(--grn)"><span class="e">🧐</span><b>default</b><small>Chỉ đọc file trong thư mục làm việc<br><i>Code lạ, việc nhạy cảm</i></small></div>
+    <div class="rung" style="border-color:var(--blu)"><span class="e">✍️</span><b>acceptEdits</b><small>Đọc, sửa file, lệnh file thường gặp (mkdir, mv, cp)<br><i>Lặp nhanh trên code đang xem</i></small></div>
+    <div class="rung" style="border-color:var(--pur)"><span class="e">🗺️</span><b>plan</b><small>Đọc + lệnh mà model kiểm tra của auto cho qua. Sửa file phải chờ duyệt kế hoạch<br><i>Tìm hiểu codebase</i></small></div>
+    <div class="rung" style="border-color:var(--yel)"><span class="e">🤖</span><b>auto</b><small>Mọi thứ, nhưng một <b>model riêng xét từng hành động</b><br><i>Việc dài, đỡ bấm duyệt</i></small></div>
+    <div class="rung" style="border-color:var(--org)"><span class="e">🙅</span><b>dontAsk</b><small>Đọc + tool đã cho phép sẵn. Việc khác <b>từ chối luôn</b><br><i>CI, script đã giới hạn quyền</i></small></div>
+    <div class="rung" style="border-color:var(--red)"><span class="e">☢️</span><b>bypassPermissions</b><small>Mọi thứ<br><i><b>Chỉ</b> trong container/VM cách ly</i></small></div>
+  </div>
+  <div class="mnemo"><div class="t">Thứ tự 6 mode: "Đọc · Chép · Kế · Tự · Đừng · Bỏ"</div><div class="q">default · acceptEdits · plan · auto · dontAsk · bypass<br><span style="font-size:15px">Luật DENY vẫn chặn ở MỌI mode, kể cả bypassPermissions 🔒</span></div></div>
+  <div class="card"><h3>💥 Vụ án: job đêm báo "thành công" 5 hôm liền mà snapshot không đổi chút nào</h3>
+    <div class="flow">
+      <div class="node">claude -p<small>không truyền mode → <b>default</b></small></div><div class="arrow">→</div>
+      <div class="node n-bad">Sửa snapshot<small>cần người duyệt, mà không có ai → <b>từ chối luôn</b></small></div><div class="arrow">→</div>
+      <div class="node n-bad">Kết thúc<small><b>mã thoát 0</b></small></div><div class="arrow">→</div>
+      <div class="node n-bad">permission_denials<small>script không đọc tới</small></div>
+    </div>
+    <ul>
+      <li>Trên máy Thảo chạy bình thường vì session tương tác ở bản mới <b>bắt đầu ở auto</b> (nếu tài khoản dùng được auto mode). Còn <code>claude -p</code> không truyền mode thì ở <b>default</b>.</li>
+      <li>Claude Code chọn mode theo thứ tự: <b>flag <code>--permission-mode</code></b> → <code>permissions.defaultMode</code> trong settings → mặc định có sẵn.</li>
+      <li>🚫 <b>Repo không thể tự nới quyền cho bạn</b>: đặt <code>auto</code> hay <code>bypassPermissions</code> trong <code>.claude/settings.json</code> hoặc <code>settings.local.json</code> thì <b>không có tác dụng</b>.</li>
+    </ul>
+    <div class="grid g3">
+      <div class="trap"><b class="h">❌ --dangerously-skip-permissions</b><br>Bật bypass → chạy được mọi lệnh trên máy build dùng chung (không phải container cách ly).</div>
+      <div class="trap"><b class="h">❌ "defaultMode": "bypassPermissions" trong .claude/settings.json</b><br>Không có tác dụng. Kể cả có tác dụng cũng nới quyền cho mọi người mở repo.</div>
+      <div class="trap"><b class="h">❌ Chuyển sang plan mode</b><br>Vẫn chặn sửa cho tới khi có người duyệt, mà job đêm không có ai.</div>
+    </div>
+    <div class="pick"><b class="h">✅ ĐÁP ÁN:</b> <code>--permission-mode dontAsk</code> + <code>--allowedTools "Edit" "Bash(npm test *)"</code>. Luật deny cho migrations vẫn áp lên job.</div>
+  </div>
+  <div class="card sorter" id="sortMode"><h3>🎮 Tình huống này chọn mode nào?</h3></div>
+</section>
+
+<section id="f5">
+  <div class="ch"><div class="num">F5</div><h2>Đọc báo cáo của robot 🤖<small>claude -p: text · json · stream-json</small></h2></div>
+  <div class="card">
+    <p>Script cũ lấy hết chữ trên stdout rồi tìm chữ "xong" → không biết có bị từ chối gì, tốn bao nhiêu.</p>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📄</span><b>text</b><small>mặc định</small></div><div class="b">Chỉ in câu trả lời dạng chữ.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧾</span><b>json</b></div><div class="b">Một object: <code>result</code>, <code>session_id</code>, <code>usage</code>, <code>total_cost_usd</code>. Thêm <code>--json-schema</code> thì output đúng schema nằm ở <code>structured_output</code>. Trường này <b>không có</b> khi không tạo được output hợp lệ (vd Claude từ chối) → <b>kiểm có hay không rồi mới dùng</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📡</span><b>stream-json</b></div><div class="b">Mỗi dòng là một event JSON. <code>system/init</code> thường đứng đầu, dòng cuối là message <code>result</code> (câu trả lời, chi phí, session). Muốn thấy từng token thì thêm <code>--verbose --include-partial-messages</code>.</div></div></div>
+    </div>
+<pre>claude -p <span class="s">"cập nhật snapshot sơ đồ ghế"</span> \
+  <span class="hl">--permission-mode dontAsk --allowedTools "Edit" "Bash(npm test *)"</span> \
+  <span class="hl">--output-format stream-json --verbose</span> \
+  | node scripts/day-len-bang-theo-doi.js     <span class="c"># fail job khi result có permission_denials không rỗng</span></pre>
+    <ul>
+      <li>✅ Cho job <b>fail khi <code>permission_denials</code> không rỗng</b>, và kiểm cả <b>mã thoát</b> (hỏng thật như chưa đăng nhập hay thiếu API key thì mã khác 0).</li>
+      <li>⚠️ <code>--bare</code> khởi động nhanh hơn nhưng <b>bỏ qua CLAUDE.md, skill, hook, plugin, MCP server</b> của repo → job cần quy ước trong CLAUDE.md thì đừng thêm.</li>
+    </ul>
+    <div class="pick"><b class="h">TRONG ĐỀ CHỌN GÌ:</b> đúng ở chỗ này, sai ở chỗ khác → hỏi <b>"chỗ chạy sai đọc được file nào, và đang ở mode nào?"</b>. Cloud session chỉ có file đã commit · <code>claude -p</code> không truyền mode thì ở default, không ai duyệt · lời dặn trong chat mất sau compaction · "không bao giờ được xảy ra" → <b>deny hoặc hook</b> · job không người trông → <b>dontAsk + tool cụ thể</b>, bypass chỉ khi đề nói rõ là container cách ly.</div>
+  </div>
+</section>
+
+<!-- ############################## 3.2 ############################## -->
+<div class="part p32" id="p32"><span class="em">🛵🍜</span><h2>3.2 · APP GIAO ĐỒ ĂN</h2>
+<p>Chọn và đóng gói cách mở rộng Claude Code cho quy trình của đội</p>
+<p class="sg" style="color:#ffe6d6">Bối cảnh: Cần Thơ, 22 lập trình viên, 4 repo (<code>app-khach</code>, <code>app-quan</code>, <code>app-tai-xe</code>, <code>thanh-toan</code>). TypeScript + pnpm. Khoa dẫn nhóm nền tảng 3 người, lo công cụ chung, trong đó có cách các nhóm dùng Claude Code.</p></div>
+
+<section id="g1">
+  <div class="ch"><div class="num">G1</div><h2>5 câu hỏi chọn đồ nghề 🧰<small>Mỗi câu dẫn tới một cơ chế</small></h2></div>
+  <div class="mnemo"><div class="t">5 câu hỏi: "PHẢI · BIẾT · LÀM · ĐỌC · NHIỀU" ("Phải biết làm, đọc nhiều")</div><div class="q">🪝 PHẢI xảy ra mọi lần? → Hook<br>📖 Gấu cần BIẾT gì? (mọi session / một thư mục) → CLAUDE.md / rules file<br>📘 Quy trình để LÀM một việc cụ thể? → Skill (/ten-skill)<br>🕵️ ĐỌC nhiều, output lớn? → Subagent<br>📦 Dùng ở NHIỀU repo, nhiều nhóm? → Plugin + marketplace</div></div>
+  <div class="grid g3">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🪝</span><b>Hook</b></div><div class="b">Lệnh shell, HTTP request hoặc prompt mà Claude Code <b>tự chạy</b> ở thời điểm cố định (trước/sau mỗi lần gọi tool…). <b>Luôn chạy</b>, Claude không bỏ qua được, và <b>không tốn context</b> trừ khi trả output về.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📖</span><b>CLAUDE.md / rules</b></div><div class="b">CLAUDE.md: đọc ở đầu <b>mọi</b> session. Rules file trong <code>.claude/rules/</code> có field <code>paths</code>: chỉ nạp khi Claude làm với file khớp mẫu.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📘</span><b>Skill</b></div><div class="b">Thư mục có <code>SKILL.md</code>. Đầu session Claude chỉ thấy <b>mô tả</b>, nội dung đầy đủ nạp khi dùng tới. Gõ <code>/ten-skill</code> để tự gọi. File cũ trong <code>.claude/commands/</code> vẫn chạy nhưng đã <b>gộp vào skill</b> → lệnh mới viết thành skill.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🕵️</span><b>Subagent</b></div><div class="b">Claude phụ chạy trong <b>context riêng</b>, có thể dùng bộ tool và model khác, chỉ gửi <b>bản tóm tắt</b> về session chính.</div></div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📦</span><b>Plugin</b></div><div class="b">Thư mục gom skill, subagent, hook, MCP server. Cài một lần là có đủ. Phát qua <b>marketplace</b> (một repo liệt kê plugin).</div></div></div>
+  </div>
+  <table>
+    <tr><th>Việc lặp lại</th><th>Cơ chế</th><th>Đặt ở</th></tr>
+    <tr><td>Reviewer nhắc format ở gần như mọi PR</td><td>🪝 Hook PostToolUse</td><td>hooks trong <code>.claude/settings.json</code></td></tr>
+    <tr><td>Checklist 9 bước mỗi lần phát hành app</td><td>📘 Skill <code>/phat-hanh</code></td><td><code>.claude/skills/phat-hanh/SKILL.md</code></td></tr>
+    <tr><td>CLAUDE.md của app-quan dài 640 dòng</td><td>📖 Rules file có paths + một skill</td><td><code>.claude/rules/api.md</code></td></tr>
+    <tr><td>Đọc log mỗi lần có sự cố đơn hàng</td><td>🕵️ Subagent chỉ có quyền đọc</td><td><code>.claude/agents/doc-log.md</code></td></tr>
+    <tr><td>Ba app cần cùng bộ cấu hình</td><td>📦 Plugin trên marketplace</td><td>repo <code>claude-plugins</code></td></tr>
+  </table>
+  <div class="card sorter" id="sortMech"><h3>🎮 Việc này dùng cơ chế nào?</h3></div>
+</section>
+
+<section id="g2">
+  <div class="ch"><div class="num">G2</div><h2>Robot rửa bát 🪝🍽️<small>Hook chạy ESLint sau mỗi lần sửa</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: 31/40 PR của app-tai-xe bị nhắc format, dù CLAUDE.md có dòng "chạy eslint --fix sau khi sửa file"</h3>
+    <p>CLAUDE.md là chỉ dẫn để đọc → Claude lúc làm lúc không, nhất là trong session dài. Việc lần nào cũng phải làm y như nhau, không cần suy nghĩ, thì đừng trông vào trí nhớ của Gấu.</p>
+<pre>{ <span class="s">"hooks"</span>: { <span class="hl">"PostToolUse"</span>: [ {
+    <span class="hl">"matcher": "Edit|Write"</span>,
+    <span class="s">"hooks"</span>: [ { <span class="s">"type"</span>: <span class="s">"command"</span>,
+                 <span class="s">"command"</span>: <span class="s">"f=$(jq -r '.tool_input.file_path') &amp;&amp; npx eslint --fix \"$f\""</span> } ]
+} ] } }</pre>
+    <div class="grid g3">
+      <div class="pick"><b class="h">🎯 matcher <code>Edit|Write</code></b><br>Không chạy ở các lần Claude chỉ đọc file.</div>
+      <div class="pick"><b class="h">⏮️ PreToolUse để CHẶN trước</b><br>Vd cấm ghi vào <code>.env</code>. <b>PostToolUse</b> chạy sau khi tool xong.</div>
+      <div class="pick"><b class="h">🚪 Exit code 2</b><br>Script của hook thoát mã 2 → Claude Code <b>chặn lời gọi tool</b> và gửi <b>stderr</b> cho Claude để biết lý do.</div>
+    </div>
+    <p class="sg">Hook chỉ lo phần máy móc. Lỗi mà <code>eslint --fix</code> không tự sửa được thì viết thêm một skill hướng dẫn Claude cách sửa.</p>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Viết lại dòng trong CLAUDE.md cho rõ, nhấn mạnh hơn (làm theo nhiều hơn chứ không phải lần nào cũng làm) · ❌ Skill <code>/format</code> gọi trước khi commit (vẫn trông vào chuyện có ai nhớ, chỉ đổi người phải nhớ từ Claude sang lập trình viên) · ❌ Subagent rà format trước PR (gọi hay không vẫn do Claude quyết, lại tốn thêm một lượt).<br><b style="color:var(--grn)">✅ Hook PostToolUse, matcher Edit|Write.</b></div>
+  </div>
+</section>
+
+<section id="g3">
+  <div class="ch"><div class="num">G3</div><h2>Sách hướng dẫn 📘 + Giấy dán từng phòng 🏷️<small>Skill cho quy trình · rules file cho quy ước từng thư mục</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: hỏi "bản phát hành tới có gì mới?" thì Claude tự nạp skill phat-hanh, tăng version lên 4.12.0 và viết changelog. Phải hoàn tác cả hai</h3>
+    <p>Mặc định <b>cả bạn lẫn Claude</b> đều gọi được skill. Claude đọc mô tả của mọi skill ở đầu session và tự nạp skill nào hợp với việc đang làm.</p>
+<pre>---
+name: phat-hanh
+description: Phát hành app di động lên kênh beta theo checklist 9 bước của đội
+<span class="hl">disable-model-invocation: true</span>      <span class="c"># chỉ chạy khi người gõ /phat-hanh; mô tả cũng biến khỏi context</span>
+<span class="hl">allowed-tools:</span>                       <span class="c"># chạy không cần xin phép, CHỈ trong lượt gọi skill này</span>
+  - Bash(pnpm test:e2e *)
+  - Bash(git tag *)
+---
+1. Tăng version trong `app.json` theo loại thay đổi.
+2. Viết changelog từ các PR đã merge kể từ tag trước. ...</pre>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔐</span><b>disable-model-invocation: true</b></div><div class="b">Chỉ <b>người</b> gọi được (gõ /tên). Claude <b>không thấy mô tả</b>, nên không tự nạp. Dùng cho skill có <b>tác dụng thật</b>: deploy, phát hành, gửi tin.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙈</span><b>user-invocable: false</b></div><div class="b">Ngược lại: <b>không hiện trong menu /</b>, nhưng Claude <b>vẫn tự nạp</b> được khi cần. Dùng cho skill chỉ là kiến thức nền.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">⏳</span><b>allowed-tools</b></div><div class="b">Cho chạy các lệnh đã liệt kê mà không xin phép, nhưng <b>chỉ trong lượt gọi skill đó</b>. Tới tin nhắn kế tiếp của bạn là hết.</div></div></div>
+    </div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"disable-model = KHOÁ NÚT TỰ BẤM của Gấu 🔐 · user-invocable false = GIẤU KHỎI MENU người 🙈"</div></div>
+  </div>
+  <div class="card"><h3>✂️ Ăn kiêng cho CLAUDE.md: 640 dòng → khoảng 150 dòng</h3>
+    <ul>
+      <li>📏 Mỗi CLAUDE.md nên <b>dưới 200 dòng</b>: file dài tốn context ở mọi request và làm Claude bám chỉ dẫn kém hơn.</li>
+      <li>🏷️ Quy ước phần API → <code>.claude/rules/api.md</code> với <code>paths: ["api/**"]</code>, chỉ nạp khi làm với file trong <code>api/</code>.</li>
+      <li>📘 Mô tả định dạng file thực đơn (chỉ cần khi sửa tính năng nhập thực đơn) → chuyển thành <b>skill</b>.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="g4">
+  <div class="ch"><div class="num">G4</div><h2>Thám tử đọc log 🕵️<small>Subagent chỉ có quyền đọc</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: 1.800 đơn kẹt "đang tìm tài xế". Claude đọc hàng trăm file log 3 ngày ngay trong session chính, context đầy, nén 2 lần, mất luôn giả thuyết lúc đầu</h3>
+<pre><span class="c"># .claude/agents/doc-log.md</span>
+---
+name: doc-log
+description: Đọc log của các dịch vụ để tìm nguyên nhân sự cố đơn hàng. Dùng khi cần rà log nhiều giờ hay nhiều ngày.
+<span class="hl">tools: Read, Grep, Glob</span>        <span class="c"># không sửa được file nào</span>
+model: sonnet
+---
+Đọc log trong khoảng thời gian được giao. Trả về tối đa 10 dòng: mốc giờ bắt đầu lỗi,
+thông báo lỗi lặp nhiều nhất, dịch vụ phát ra lỗi, và file log làm bằng chứng.</pre>
+    <ul>
+      <li>Phần dưới frontmatter trở thành <b>system prompt của subagent</b>, <b>thay cho</b> system prompt mặc định của Claude Code. Subagent <b>vẫn đọc CLAUDE.md</b> của dự án như thường.</li>
+      <li>🆚 <b>Skill</b> nạp thẳng vào context bạn đang dùng. <b>Subagent</b> dùng context riêng.</li>
+      <li>🤝 Dùng chung được: subagent nạp sẵn skill qua field <code>skills</code> · skill đặt <code>context: fork</code> thì chạy trong một subagent riêng.</li>
+    </ul>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">"Skill = sách mở ngay trên bàn mình 📖 · Subagent = thuê thám tử đọc ở phòng khác, chỉ mang về 10 dòng 🕵️"</div></div>
+  </div>
+</section>
+
+<section id="g5">
+  <div class="ch"><div class="num">G5</div><h2>Đóng hộp gửi đi 📦<small>Plugin · marketplace · enabledPlugins · managed settings</small></h2></div>
+  <div class="card"><h3>💥 Vụ án: chép hook, skill, subagent sang 3 repo. Sửa doc-log ở app-tai-xe mà quên sửa 2 bản kia, sự cố kế tiếp ở app-khach vẫn ra bản tóm tắt kiểu cũ</h3>
+<pre>claude-plugins/
+├── .claude-plugin/<span class="hl">marketplace.json</span>     <span class="c">name: "giao-do-an", danh sách plugin + source</span>
+└── plugins/nen-tang/
+    ├── .claude-plugin/<span class="hl">plugin.json</span>      <span class="c">manifest: name, version (CHỈ file này trong .claude-plugin/)</span>
+    ├── skills/phat-hanh/SKILL.md
+    ├── agents/doc-log.md
+    ├── hooks/hooks.json
+    └── .mcp.json                       <span class="c">MCP server dùng chung, nếu có</span></pre>
+    <div class="grid g3">
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">📁</span><b>.claude-plugin/</b></div><div class="b">Chỉ đặt <code>plugin.json</code>. Skill hay subagent đặt vào đây sẽ <b>không được nạp</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🚫</span><b>CLAUDE.md trong plugin?</b></div><div class="b">Plugin <b>không nạp</b> CLAUDE.md ở gốc của nó → viết chỉ dẫn thành <b>skill</b>. Rules file cũng <b>không đi theo plugin</b> (vẫn ở repo).</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🏷️</span><b>Tiền tố tên</b></div><div class="b">Skill của plugin mang tên plugin: <code>/nen-tang:phat-hanh</code> → skill cùng tên ở hai plugin không đè nhau.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🙉</span><b>Subagent của plugin</b></div><div class="b"><b>Bỏ qua</b> <code>permissionMode</code>, <code>hooks</code>, <code>mcpServers</code> trong frontmatter → hook và MCP khai ở <b>cấp plugin</b>.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🧪</span><b>Kiểm tra trước khi phát</b></div><div class="b"><code>claude plugin validate</code> kiểm cấu trúc · <code>claude --plugin-dir ./plugins/nen-tang</code> chạy thử không cần cài.</div></div></div>
+      <div class="flip" onclick="this.classList.toggle('on')"><div class="in"><div class="f"><span class="em">🔢</span><b>version</b></div><div class="b">plugin.json có version thì máy đã cài <b>giữ nguyên</b> version đó, chỉ nhận bản mới khi bạn <b>tăng số</b>.</div></div></div>
+    </div>
+  </div>
+  <div class="card"><h3>🚚 Đưa plugin tới máy từng người</h3>
+<pre><span class="c">// .claude/settings.json của mỗi repo — key "giao-do-an" phải TRÙNG name trong marketplace.json</span>
+{ <span class="hl">"extraKnownMarketplaces"</span>: { <span class="s">"giao-do-an"</span>: { <span class="s">"source"</span>: { <span class="s">"source"</span>: <span class="s">"github"</span>, <span class="s">"repo"</span>: <span class="s">"giao-do-an/claude-plugins"</span> } } },
+  <span class="hl">"enabledPlugins"</span>: { <span class="s">"nen-tang@giao-do-an"</span>: true } }</pre>
+    <div class="grid g2">
+      <div class="card" style="background:var(--card2)"><b>📦 Khai trong repo</b><ol>
+        <li>Marketplace chỉ được đăng ký <b>sau khi người dùng trust</b> thư mục repo.</li>
+        <li>Khai enabledPlugins <b>chưa có nghĩa là đã cài</b> → mỗi người chạy <code>claude plugin install nen-tang@giao-do-an --scope project</code> <b>một lần</b>.</li></ol></div>
+      <div class="card" style="background:var(--card2);border-color:var(--yel)"><b>👑 Khai trong managed settings (admin)</b><br>Mọi máy <b>tự cài</b> ở session kế tiếp, không ai phải làm gì, và người dùng <b>không tắt được</b> trong settings riêng của họ.</div>
+    </div>
+    <div class="trap"><b class="h">🪤 BẪY:</b> ❌ Script chép <code>.claude/</code> sang các repo mỗi tuần (bản sao không có version, ai sửa tay thì tuần sau bị ghi đè) · ❌ Bảo mỗi người chép vào <code>~/.claude/</code> (cấp user nằm trên từng máy, không đi theo repo, không tới được cloud session) · ❌ Gộp vào một CLAUDE.md chung của công ty (không chứa được hook hay subagent, và nạp vào mọi session).<br><b style="color:var(--grn)">✅ Plugin có version + marketplace + enabledPlugins (bắt buộc mọi máy thì dùng managed settings).</b></div>
+    <div class="mnemo"><div class="t">Nhớ</div><div class="q">Đề có chữ "NHIỀU REPO", "NHIỀU NHÓM", "PHÂN PHỐI" → gần như luôn là 📦 PLUGIN + MARKETPLACE</div></div>
+  </div>
+  <div class="card sorter" id="sortPlugin"><h3>🎮 Plugin: đúng hay sai?</h3></div>
+</section>
+
+<!-- ############################## TỔNG HỢP ############################## -->
+<section id="tc">
+  <div class="ch"><div class="num">🎯</div><h2>Thấy gì → chọn gì (cả Domain 3)<small>Bấm vào triệu chứng, tự đoán trước rồi mới xem</small></h2></div>
+  <div class="card clinic" id="d3Clinic"></div>
+</section>
+
+<section id="quizSec">
+  <div class="ch"><div class="num">🎮</div><h2>Quiz ép não Domain 3<small>Câu hỏi và đáp án được xáo mỗi lần tải trang. Trả lời sai là hiện lý do.</small></h2></div>
+  <div class="ctl"><button class="btn" id="qShuffle">🔀 Xáo lại và làm lại từ đầu</button></div>
+  <div class="quiz" id="quiz"></div>
+  <div class="score" id="score">Điểm: 0</div>
+</section>
+
+<section id="sheet">
+  <div class="ch"><div class="num">📄</div><h2>Cheat sheet Domain 3<small>Đọc lại trước khi vào phòng thi</small></h2></div>
+  <div class="sheet">
+    <h2 style="margin:0;color:#1f5a6b">🚌 3.1 Vận hành Claude Code</h2>
+    <ul>
+      <li>Máy nhà (CLI, Desktop, VS Code, JetBrains) dùng chung cấu hình, bộ nhớ, MCP. CLI đầy đủ nhất, là nơi duy nhất chạy script và Agent SDK.</li>
+      <li>Cloud session (web, mobile) = bản clone repo: chỉ có file đã commit (CLAUDE.md, rules, skills, agents; settings.json và .mcp.json khi chỉ mở một repo). Không có <code>~/.claude/*</code> hay MCP thêm bằng <code>claude mcp add</code> ở scope mặc định. Remote Control để điện thoại điều khiển session trên máy. <code>--teleport</code> kéo cloud session về; <code>--resume</code> không thấy cloud session.</li>
+      <li>Lời dặn trong chat mất khi compaction. CLAUDE.md được đọc lại sau compaction nhưng chỉ là lời dặn. Không bao giờ được xảy ra → <b>deny</b> trong <code>.claude/settings.json</code> + lý do ở CLAUDE.md. <code>Edit(/db/migrations/*)</code>: "/" là gốc dự án; chặn tool sửa file và sed, &gt;; không chặn script Python tự ghi → sandbox.</li>
+      <li>CLAUDE.md: managed → user → mọi CLAUDE.md/CLAUDE.local.md từ gốc xuống thư mục làm việc; thư mục con nạp khi cần. Nối hết, không ghi đè. Settings: managed &gt; --settings &gt; local &gt; project &gt; user; luật quyền gộp, deny &gt; ask &gt; allow.</li>
+      <li><code>/rewind</code> (Esc hai lần): checkpoint trước mỗi prompt, chỉ tua file do tool sửa file đụng tới; Bash và (thường) subagent thì không → git. <code>--continue</code>, <code>--resume</code>, <code>/branch</code> (chép transcript, không chép file), <code>--fork-session</code>, <code>--worktree</code>, <code>/clear</code>, <code>/compact [chỉ dẫn]</code>, <code>/context</code>, <code>/init</code>, <code>/memory</code>, <code>/permissions</code>, <code>/model</code>, <code>/mcp</code>, <code>/hooks</code>.</li>
+      <li>Session của claude -p/SDK: resume bằng ID, truyền lại flag; model đã ngừng thì tự chọn model khác, không báo lỗi.</li>
+      <li>Mode: default (đọc) · acceptEdits (sửa + mkdir/mv/cp) · plan (sửa phải chờ duyệt) · auto (model riêng xét từng hành động) · dontAsk (tool cho sẵn, còn lại từ chối, hợp CI) · bypassPermissions (chỉ container/VM cách ly). Deny áp mọi mode. Thứ tự chọn: flag → <code>permissions.defaultMode</code> → mặc định. Repo không tự nới được (auto/bypass trong settings của project hay local không có tác dụng). Session tương tác bản mới bắt đầu ở auto; <code>claude -p</code> ở default → từ chối sửa mà vẫn thoát 0.</li>
+      <li>Output: text · json (<code>result</code>, <code>session_id</code>, <code>usage</code>, <code>total_cost_usd</code>, <code>structured_output</code> với <code>--json-schema</code>; kiểm trường này có không) · stream-json (system/init đầu, result cuối; <code>--verbose --include-partial-messages</code>). Fail job khi <code>permission_denials</code> không rỗng, và kiểm mã thoát. <code>--bare</code> bỏ CLAUDE.md, skill, hook, plugin, MCP.</li>
+    </ul>
+    <h2 style="margin:14px 0 0;color:#6b3a1f">🛵 3.2 Mở rộng Claude Code</h2>
+    <ul>
+      <li>Phải xảy ra mọi lần → hook · kiến thức mọi session → CLAUDE.md (&lt; 200 dòng) · kiến thức một phần code → <code>.claude/rules/</code> có <code>paths</code> · quy trình hoặc tài liệu cho một việc → skill (<code>/ten-skill</code>; <code>.claude/commands/</code> đã gộp vào skill) · đọc nhiều, chỉ cần kết luận → subagent · nhiều repo, nhiều nhóm → plugin + marketplace.</li>
+      <li>Hook: lệnh, HTTP hoặc prompt; luôn chạy; không tốn context. PostToolUse matcher <code>Edit|Write</code> + <code>jq .tool_input.file_path</code>. Chặn trước thì dùng PreToolUse. Exit 2 → chặn tool, stderr gửi cho Claude.</li>
+      <li>Skill: chỉ mô tả nằm sẵn trong context. <code>disable-model-invocation: true</code> → chỉ người gọi được, mô tả biến khỏi context (dùng cho deploy, phát hành, gửi tin). <code>user-invocable: false</code> → ẩn khỏi menu /, Claude vẫn tự nạp. <code>allowed-tools</code> chỉ có hiệu lực trong lượt gọi skill.</li>
+      <li>Subagent <code>.claude/agents/x.md</code>: name, description, tools (chỉ đọc: Read, Grep, Glob), model; phần thân thay system prompt mặc định; vẫn đọc CLAUDE.md. Field <code>skills</code> để nạp sẵn skill; skill đặt <code>context: fork</code> thì chạy trong subagent.</li>
+      <li>Plugin: <code>.claude-plugin/</code> chỉ chứa <code>plugin.json</code>; skills/, agents/, hooks/hooks.json, .mcp.json; không nạp CLAUDE.md của plugin, rules không đi theo; tiền tố <code>/plugin:skill</code>; subagent của plugin bỏ qua permissionMode, hooks, mcpServers; <code>claude plugin validate</code>, <code>--plugin-dir</code>; có version thì chỉ cập nhật khi tăng số.</li>
+      <li>Phân phối: <code>extraKnownMarketplaces</code> (key trùng name) + <code>enabledPlugins</code> trong <code>.claude/settings.json</code> → cần trust, rồi mỗi người <code>claude plugin install … --scope project</code> một lần. Managed settings → tự cài, người dùng không tắt được.</li>
+    </ul>
+    <h3>Câu hỏi vạn năng</h3>
+    <p><b>"Chỗ chạy sai đọc được file nào, đang ở mode nào?"</b> · <b>"Cái này là lời dặn hay ổ khoá?"</b> · <b>"Có phải dùng ở nhiều repo không?"</b></p>
+  </div>
+</section>
+
+<footer>🍀 Chúc thi tốt! Domain 3 chỉ chiếm 8% nhưng các câu thường gài rất "gắt" ở chỗ cloud session, compaction và permission mode.<br>Dựa trên các bài CCDV-F 3.1, 3.2 và trang Tổng quan (đối chiếu docs 21/11/2026).</footer>
+</div>
+
+<script>
+function makeSorter(id, choices, items){
+  const root=document.getElementById(id);
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML='<div class="txt">'+it.q+'</div>';
+    const fb=document.createElement('div');fb.className='fb';
+    choices.forEach(c=>{const b=document.createElement('button');b.textContent=c;
+      b.onclick=()=>{d.classList.remove('ok','no');d.classList.add(c===it.a?'ok':'no');fb.textContent=(c===it.a?'✅ ':'❌ Đáp án: '+it.a+'. ')+it.why;};
+      d.appendChild(b);});
+    d.appendChild(fb);root.appendChild(d);
+  });
+}
+makeSorter('sortCloud',['✅ Thấy','❌ Không thấy'],[
+  {q:'Skill trong ~/.claude/skills/tinh-gia/ trên máy Thảo',a:'❌ Không thấy',why:'Cấp user, chỉ có trên máy đó.'},
+  {q:'Skill trong .claude/skills/tinh-gia/ đã commit vào repo',a:'✅ Thấy',why:'Nằm trong bản clone.'},
+  {q:'MCP server thêm bằng claude mcp add (scope mặc định)',a:'❌ Không thấy',why:'Lưu ở ~/.claude.json trên máy bạn.'},
+  {q:'Luật deny trong .claude/settings.json, session chỉ mở một repo',a:'✅ Thấy',why:'settings.json và .mcp.json của repo có tác dụng khi session chỉ mở một repo.'},
+  {q:'File CLAUDE.md đang sửa nhưng CHƯA commit',a:'❌ Không thấy',why:'Bản clone chỉ có những gì đã commit.'},
+  {q:'.claude/agents/doc-log.md đã commit',a:'✅ Thấy',why:'agents/ của repo có trong bản clone.'},
+  {q:'Plugin bật trong ~/.claude/settings.json',a:'❌ Không thấy',why:'Plugin bật ở settings cấp user không tới cloud session.'}
+]);
+makeSorter('sortRewind',['✅ Cứu được','❌ Không, dùng git'],[
+  {q:'4 file Claude sửa bằng tool Edit',a:'✅ Cứu được',why:'Checkpoint theo dõi file mà tool sửa file đụng tới.'},
+  {q:'37 file do codemod chạy qua Bash sửa',a:'❌ Không, dùng git',why:'File chỉ bị lệnh Bash đổi thì không được theo dõi.'},
+  {q:'File do subagent sửa',a:'❌ Không, dùng git',why:'Thường không được khôi phục.'},
+  {q:'Muốn tua hội thoại về một prompt trước (không cần tua code)',a:'✅ Cứu được',why:'/rewind tua được hội thoại, code hoặc cả hai.'},
+  {q:'File tạo bằng lệnh Bash "echo ... > out.txt"',a:'❌ Không, dùng git',why:'Thay đổi do Bash.'}
+]);
+makeSorter('sortMode',['default','acceptEdits','plan','auto','dontAsk','bypassPermissions'],[
+  {q:'Job CI claude -p không người trông, chỉ cần Edit và npm test',a:'dontAsk',why:'dontAsk + --allowedTools cụ thể.'},
+  {q:'Mới vào codebase lạ, muốn tìm hiểu trước khi đổi gì',a:'plan',why:'plan: đọc và lên kế hoạch, sửa phải chờ duyệt.'},
+  {q:'Đang lặp nhanh trên code mình đang xem, không muốn bấm duyệt mỗi lần sửa',a:'acceptEdits',why:'Cho sửa file và các lệnh file thường gặp.'},
+  {q:'Việc dài, muốn đỡ phải bấm duyệt nhưng vẫn có cái xét từng hành động',a:'auto',why:'auto: một model riêng xét từng hành động.'},
+  {q:'Chạy trong container cách ly dùng một lần rồi bỏ',a:'bypassPermissions',why:'Chỉ dùng bypass trong container/VM cách ly.'},
+  {q:'Làm việc nhạy cảm trên repo lạ, muốn duyệt mọi thứ',a:'default',why:'default: chỉ đọc file không cần hỏi.'}
+]);
+makeSorter('sortMech',['🪝 Hook','📖 CLAUDE.md','🏷️ Rules','📘 Skill','🕵️ Subagent','📦 Plugin'],[
+  {q:'Chạy prettier sau MỌI lần Claude sửa file',a:'🪝 Hook',why:'Phải xảy ra mọi lần → PostToolUse.'},
+  {q:'Cấm ghi vào file .env, chặn trước khi tool chạy',a:'🪝 Hook',why:'PreToolUse (hoặc luật deny).'},
+  {q:'Quy ước đặt tên chỉ áp cho thư mục api/',a:'🏷️ Rules',why:'.claude/rules/ với paths: ["api/**"].'},
+  {q:'Lệnh build và test mà session nào cũng cần biết',a:'📖 CLAUDE.md',why:'Kiến thức cho mọi session, giữ dưới 200 dòng.'},
+  {q:'Checklist 9 bước khi phát hành app',a:'📘 Skill',why:'Quy trình chỉ cần lúc làm một việc; thêm disable-model-invocation: true.'},
+  {q:'Rà log 3 ngày để tìm nguyên nhân sự cố',a:'🕵️ Subagent',why:'Đọc nhiều, chỉ cần kết luận; context riêng, tool chỉ đọc.'},
+  {q:'4 nhóm, 4 repo cần cùng bộ hook, skill, subagent, đồng bộ version',a:'📦 Plugin',why:'Nhiều repo, nhiều nhóm → plugin + marketplace.'},
+  {q:'Tài liệu định dạng file thực đơn, chỉ cần khi sửa tính năng nhập thực đơn',a:'📘 Skill',why:'Tài liệu chỉ cần cho một việc → skill (chỉ mô tả nằm sẵn trong context).'}
+]);
+makeSorter('sortPlugin',['✅ Đúng','❌ Sai'],[
+  {q:'Đặt skills/ bên trong .claude-plugin/',a:'❌ Sai',why:'.claude-plugin/ chỉ chứa plugin.json; skill đặt ở đó không được nạp.'},
+  {q:'Đặt CLAUDE.md ở gốc plugin để phát chỉ dẫn',a:'❌ Sai',why:'Plugin không nạp CLAUDE.md của nó → viết thành skill.'},
+  {q:'Gọi skill của plugin bằng /nen-tang:phat-hanh',a:'✅ Đúng',why:'Có tiền tố tên plugin.'},
+  {q:'Khai hooks trong frontmatter của subagent trong plugin',a:'❌ Sai',why:'Subagent của plugin bỏ qua permissionMode, hooks, mcpServers → khai ở cấp plugin.'},
+  {q:'Khai enabledPlugins trong repo là mọi người tự có plugin ngay',a:'❌ Sai',why:'Cần trust + mỗi người chạy claude plugin install --scope project một lần. Muốn tự cài thì dùng managed settings.'},
+  {q:'Key trong extraKnownMarketplaces phải trùng name trong marketplace.json',a:'✅ Đúng',why:'Vd "giao-do-an".'},
+  {q:'Plugin bật bằng managed settings thì người dùng tắt được trong settings riêng',a:'❌ Sai',why:'Không tắt được.'},
+  {q:'Chạy thử plugin bằng claude --plugin-dir ./plugins/nen-tang mà không cần cài',a:'✅ Đúng',why:'Và claude plugin validate để kiểm cấu trúc.'}
+]);
+
+/* ===== Clinic ===== */
+(function(){
+  const C=[
+    ['Đúng trên máy dev, sai trên cloud session (web/mobile)','Commit thứ cần dùng vào repo (skill, CLAUDE.md, agents…). Cloud session chỉ có file đã commit.','❌ Chép vào ~/.claude'],
+    ['Lời dặn trong chat bị quên sau một session dài','Compaction làm rơi lời dặn → luật deny trong .claude/settings.json + lý do ở CLAUDE.md.','❌ CLAUDE.md chữ HOA · ❌ Tắt compaction · ❌ Plan mode'],
+    ['claude --resume không thấy session giao từ điện thoại','Dùng claude --teleport để kéo cloud session về.',''],
+    ['/rewind xong mà nhiều file vẫn mang thay đổi','Các file đó do Bash (hoặc subagent) sửa → git restore; commit/stash trước khi thử hướng lớn.',''],
+    ['Hai nhánh /branch sửa đè file của nhau','/branch chỉ chép transcript → dùng claude --worktree.',''],
+    ['Resume session claude -p thì mất quyền đã cấp','Resume không nhớ --allowedTools, --mcp-config, --settings → truyền lại.',''],
+    ['Job claude -p báo thành công mà không sửa được file nào','Mode default không có người duyệt → --permission-mode dontAsk + --allowedTools; fail job khi permission_denials không rỗng.','❌ --dangerously-skip-permissions · ❌ defaultMode bypass trong settings repo · ❌ plan'],
+    ['Đặt "defaultMode": "bypassPermissions" trong .claude/settings.json mà không ăn','Repo không tự nới quyền được; giá trị này không có tác dụng.',''],
+    ['Job cần quy ước CLAUDE.md nhưng chạy với --bare','--bare bỏ CLAUDE.md, skill, hook, plugin, MCP → bỏ --bare.',''],
+    ['Script cần dùng structured_output nhưng có lần bị lỗi','Kiểm trường structured_output có tồn tại không (không có khi Claude từ chối).',''],
+    ['CLAUDE.md dặn chạy lint mà vẫn sót ở nhiều PR','Hook PostToolUse, matcher Edit|Write.','❌ Dặn kỹ hơn · ❌ Skill /format · ❌ Subagent rà format'],
+    ['Claude tự chạy skill deploy/phát hành khi không ai yêu cầu','disable-model-invocation: true.',''],
+    ['CLAUDE.md dài 640 dòng, Claude bám chỉ dẫn kém','Giữ dưới 200 dòng: tách quy ước từng phần ra .claude/rules/ có paths, tài liệu hiếm dùng thành skill.',''],
+    ['Đọc log trong session chính làm context đầy và mất giả thuyết','Subagent chỉ có quyền đọc (Read, Grep, Glob), trả về tóm tắt ngắn.',''],
+    ['Ba repo giữ ba bản sao cấu hình, bản nào cũng lệch','Plugin có version + marketplace + enabledPlugins (bắt buộc mọi máy thì managed settings).','❌ Script chép .claude · ❌ ~/.claude · ❌ Một CLAUDE.md chung'],
+    ['Plugin đã khai enabledPlugins nhưng máy đồng nghiệp chưa có','Trust repo + claude plugin install … --scope project một lần (hoặc managed settings để tự cài).',''],
+    ['Skill trong plugin không được nạp','Kiểm: có đặt nhầm trong .claude-plugin/ không? (chỉ plugin.json được nằm đó)','']
+  ];
+  const root=document.getElementById('d3Clinic');
+  const p=document.createElement('p');p.className='sg';p.textContent='Đọc triệu chứng, tự đoán trong đầu trước rồi mới bấm.';root.appendChild(p);
+  C.forEach(c=>{const b=document.createElement('button');b.textContent='🤒 '+c[0];
+    const a=document.createElement('div');a.className='ans';a.innerHTML='<b>'+c[1]+'</b>'+(c[2]?'<br><span style="color:#ff9b9b">'+c[2]+'</span>':'');
+    b.onclick=()=>a.classList.toggle('on');root.appendChild(b);root.appendChild(a);});
+})();
+
+/* ===== Quiz ===== */
+(function(){
+  const Q=[
+   ['3.1',"Long giao việc từ điện thoại, Claude báo không tìm thấy skill tinh-gia (nằm trong ~/.claude/skills/ của Thảo). Sửa?",["Thảo bật Remote Control","Chuyển skill vào .claude/skills/ của repo và commit","Dặn Claude trong prompt","Cài skill lên điện thoại"],1,"Cloud session làm việc trên bản clone, chỉ có file đã commit."],
+   ['3.1',"Bề mặt nào là nơi DUY NHẤT chạy được script và Agent SDK?",["Desktop","VS Code","CLI","Web"],2,"CLI là bề mặt đầy đủ nhất."],
+   ['3.1',"MCP server thêm bằng claude mcp add (scope mặc định) có dùng được trong cloud session không?",["Có","Không, vì lưu ở ~/.claude.json trên máy bạn","Có nếu chỉ mở một repo","Chỉ trên mobile"],1,""],
+   ['3.1',"Muốn làm tiếp trên laptop một cloud session đang dở. Lệnh nào?",["claude --resume","claude --continue","claude --teleport","/branch"],2,"--resume chỉ đọc lịch sử trên máy."],
+   ['3.1',"Thảo dặn trong chat 'đừng sửa db/migrations/', sau compaction Claude sửa migration. Cách bảo đảm ĐÚNG?",["Ghi vào CLAUDE.md bằng chữ in hoa","Tắt compaction","Chạy ở plan mode","Luật deny Edit(/db/migrations/*) trong .claude/settings.json + lý do ở CLAUDE.md"],3,"CLAUDE.md chỉ là lời dặn; deny thì Claude Code chặn."],
+   ['3.1',"Sau compaction, thứ gì được Claude Code đọc lại từ đĩa?",["Mọi lời dặn trong chat","CLAUDE.md ở gốc dự án","settings.local.json","Không gì cả"],1,"Nhưng nó vẫn chỉ là lời dặn."],
+   ['3.1',"Luật deny Edit(/db/migrations/*) KHÔNG chặn được trường hợp nào?",["Tool Edit","Lệnh sed","Ghi file bằng >","Một script Python tự mở file ra ghi"],3,"Muốn chặn cả trường hợp đó thì bật sandbox."],
+   ['3.1',"Hai file CLAUDE.md (gốc và thư mục con) nói ngược nhau. Điều gì xảy ra?",["File gần thư mục làm việc thắng","File gốc thắng","Cả hai được nối vào context; không đoán được Claude theo bên nào → sửa cho hết mâu thuẫn","Báo lỗi"],2,""],
+   ['3.1',"CLAUDE.md trong một thư mục con được nạp khi nào?",["Luôn lúc mở session","Khi Claude đọc hoặc sửa file trong thư mục đó","Không bao giờ","Khi chạy /init"],1,""],
+   ['3.1',"Allow trong settings.local.json của một người có gỡ được deny trong .claude/settings.json không?",["Có, local ưu tiên hơn project","Không: luật quyền gộp từ mọi cấp và xét deny → ask → allow","Có nếu ở bypass","Tuỳ"],1,""],
+   ['3.1',"/rewind → Restore code. 4 file sửa bằng Edit về như cũ, 37 file do codemod qua Bash vẫn đổi. Vì sao?",["Bug","Checkpoint chỉ theo dõi file do tool sửa file đụng tới; thay đổi do Bash phải hoàn tác bằng git","Phải bấm Esc 3 lần","Do compaction"],1,""],
+   ['3.1',"/branch rồi thử hai hướng thì file bị đè lên nhau. Vì sao và dùng gì?",["Bug; dùng /rewind","/branch chỉ chép transcript, không chép file → dùng claude --worktree","Phải dùng --continue","Phải /clear"],1,""],
+   ['3.1',"Resume một session claude -p bằng ID thì quyền --allowedTools cũ không còn. Vì sao?",["Session bị hỏng","Resume không nhớ các flag như --allowedTools, --mcp-config, --settings → phải truyền lại","Hết hạn","Do model đổi"],1,""],
+   ['3.1',"Session resume mà model cũ đã ngừng hoạt động. Claude Code làm gì?",["Báo lỗi và dừng","Chọn model theo thứ tự thông thường, không báo lỗi","Dùng Haiku","Hỏi người dùng"],1,""],
+   ['3.1',"Lệnh nào xem thứ gì đang chiếm context?",["/memory","/context","/compact","/hooks"],1,""],
+   ['3.1',"Lệnh nào tạo file CLAUDE.md đầu tiên?",["/memory","/init","/permissions","/hooks"],1,""],
+   ['3.1',"Job claude -p không truyền mode, báo thành công 5 hôm mà không sửa file nào. Nguyên nhân?",["Model kém","claude -p bắt đầu ở default; không ai duyệt nên mọi lần sửa bị từ chối, vẫn thoát 0, chỉ ghi trong permission_denials","Hết token","Hook lỗi"],1,""],
+   ['3.1',"Cách sửa đúng cho job đêm ở trên (máy build dùng chung)?",["--dangerously-skip-permissions","defaultMode bypassPermissions trong .claude/settings.json","plan mode","--permission-mode dontAsk + --allowedTools 'Edit' 'Bash(npm test *)'"],3,"bypass chỉ dùng trong container cách ly."],
+   ['3.1',"Đặt 'defaultMode': 'auto' trong .claude/settings.json của repo thì sao?",["Mọi người mở repo đều vào auto","Không có tác dụng: repo không tự nới quyền cho bạn được","Báo lỗi","Chỉ áp cho CI"],1,""],
+   ['3.1',"Thứ tự Claude Code chọn permission mode khi mở session?",["settings → flag → mặc định","flag --permission-mode → permissions.defaultMode → mặc định có sẵn","mặc định → flag","managed → flag"],1,""],
+   ['3.1',"Mode nào: một model riêng xét từng hành động trước khi cho chạy?",["dontAsk","acceptEdits","auto","plan"],2,""],
+   ['3.1',"Mode acceptEdits cho chạy không cần hỏi những gì?",["Mọi thứ","Đọc, sửa file, lệnh file thường gặp như mkdir, mv, cp","Chỉ đọc","Tool đã cho phép sẵn"],1,""],
+   ['3.1',"Luật deny có hiệu lực ở bypassPermissions không?",["Không","Có, deny chặn ở mọi mode","Chỉ khi có hook","Chỉ trên CI"],1,""],
+   ['3.1',"claude -p --output-format json --json-schema ... Câu trả lời đúng schema nằm ở đâu, và cần lưu ý gì?",["result; luôn có","structured_output; có thể không có (vd Claude từ chối) nên kiểm trước khi dùng","usage; luôn có","session_id"],1,""],
+   ['3.1',"stream-json: event đầu và message cuối thường là gì?",["message_start / message_stop","system/init / result","init / done","text / json"],1,"Muốn thấy từng token thì thêm --verbose --include-partial-messages."],
+   ['3.1',"Thêm --bare vào job cần quy ước trong CLAUDE.md thì sao?",["Nhanh hơn, không mất gì","Bỏ qua CLAUDE.md, skill, hook, plugin, MCP của repo → job mất quy ước","Tắt quyền","Đổi model"],1,""],
+   ['3.2',"31/40 PR bị nhắc format dù CLAUDE.md dặn chạy eslint --fix. Chọn?",["Viết lại CLAUDE.md rõ hơn","Skill /format","Subagent rà format","Hook PostToolUse, matcher Edit|Write chạy ESLint"],3,"Phải xảy ra mọi lần → hook."],
+   ['3.2',"Muốn chặn ghi vào .env TRƯỚC khi tool chạy thì dùng sự kiện hook nào?",["PostToolUse","PreToolUse","Stop","SessionStart"],1,""],
+   ['3.2',"Script hook thoát với mã 2 thì sao?",["Bỏ qua","Claude Code chặn lời gọi tool và gửi stderr cho Claude","Dừng session","Retry"],1,""],
+   ['3.2',"Câu nào ĐÚNG về hook?",["Claude có thể bỏ qua hook","Hook luôn chạy, và không tốn context trừ khi trả output về","Hook chỉ là lệnh shell","Hook nạp vào CLAUDE.md"],1,"Hook có thể là lệnh shell, HTTP request hoặc prompt."],
+   ['3.2',"Hỏi 'bản phát hành tới có gì mới?' thì Claude tự chạy skill phat-hanh và tăng version. Sửa?",["user-invocable: false","disable-model-invocation: true","Xoá mô tả skill","allowed-tools rỗng"],1,"Chỉ chạy khi người gõ /phat-hanh; mô tả cũng biến khỏi context."],
+   ['3.2',"user-invocable: false làm gì?",["Chỉ người gọi được","Ẩn khỏi menu /, nhưng Claude vẫn tự nạp được khi cần","Tắt skill","Chạy trong subagent"],1,""],
+   ['3.2',"allowed-tools trong frontmatter skill có hiệu lực bao lâu?",["Suốt session","Chỉ trong lượt gọi skill đó, tới tin nhắn kế tiếp của bạn là hết","Vĩnh viễn","24 giờ"],1,""],
+   ['3.2',"Ở đầu session, Claude thấy gì của một skill (mặc định)?",["Toàn bộ SKILL.md","Chỉ phần mô tả","Không thấy gì","Chỉ tên"],1,"Nội dung đầy đủ nạp khi dùng tới."],
+   ['3.2',"Lệnh mới thì viết ở đâu, khi .claude/commands/ vẫn chạy?",["Tiếp tục .claude/commands/","Viết thành skill (commands đã gộp vào skill)","CLAUDE.md","hooks.json"],1,""],
+   ['3.2',"CLAUDE.md 640 dòng. Khuyến nghị và cách xử lý?",["Giữ nguyên","Dưới 200 dòng: quy ước từng phần → .claude/rules/ có paths; tài liệu ít dùng → skill","Chia 3 file CLAUDE.md cùng thư mục","Đưa vào settings.json"],1,""],
+   ['3.2',"Rules file với paths: ['api/**'] được nạp khi nào?",["Mọi session","Khi Claude làm với file khớp api/**","Khi gõ /api","Không bao giờ"],1,""],
+   ['3.2',"Subagent doc-log: phần thân dưới frontmatter là gì?",["Ghi chú","System prompt của subagent, thay cho system prompt mặc định của Claude Code","Một skill","Một hook"],1,"Subagent vẫn đọc CLAUDE.md của dự án."],
+   ['3.2',"Field nào giới hạn subagent chỉ đọc được, không sửa được?",["model","tools: Read, Grep, Glob","description","skills"],1,""],
+   ['3.2',"Khác biệt chính giữa skill và subagent?",["Không khác","Skill nạp vào context đang dùng; subagent dùng context riêng và chỉ gửi tóm tắt về","Skill chạy trên cloud","Subagent không có tool"],1,"Skill đặt context: fork thì chạy trong subagent; subagent nạp skill qua field skills."],
+   ['3.2',"Trong plugin, file nào được đặt trong .claude-plugin/?",["Mọi thứ","Chỉ plugin.json","skills/","CLAUDE.md"],1,"Ở repo marketplace thì .claude-plugin/ chứa marketplace.json."],
+   ['3.2',"Muốn phát chỉ dẫn cho Claude kèm theo plugin?",["Đặt CLAUDE.md ở gốc plugin","Viết chỉ dẫn thành skill (plugin không nạp CLAUDE.md của nó)","Đặt trong rules","plugin.json"],1,""],
+   ['3.2',"Skill phat-hanh trong plugin nen-tang được gọi thế nào?",["/phat-hanh","/nen-tang:phat-hanh","/plugin phat-hanh","nen-tang/phat-hanh"],1,""],
+   ['3.2',"Subagent trong plugin khai hooks và mcpServers trong frontmatter thì sao?",["Chạy bình thường","Bị bỏ qua (cùng permissionMode) → khai ở cấp plugin","Lỗi khi cài","Ghi đè hook của repo"],1,""],
+   ['3.2',"plugin.json có version 1.2.0, bạn sửa skill mà không tăng số. Máy đã cài nhận gì?",["Bản mới ngay","Vẫn giữ 1.2.0, chỉ nhận bản mới khi tăng số","Bị gỡ","Báo lỗi"],1,""],
+   ['3.2',"Repo đã khai extraKnownMarketplaces + enabledPlugins, nhưng máy đồng nghiệp chưa có plugin. Vì sao?",["Sai tên","Cần trust repo, rồi mỗi người chạy claude plugin install … --scope project một lần","Phải restart máy","Cần managed CLAUDE.md"],1,"Muốn tự cài, không ai phải làm gì thì đặt trong managed settings."],
+   ['3.2',"Muốn mọi máy trong công ty có plugin, người dùng không tắt được?",["Khai trong .claude/settings.json","Khai trong managed settings","Khai trong ~/.claude/settings.json","Gửi email hướng dẫn"],1,""],
+   ['3.2',"Ba repo giữ ba bản sao hook, skill, subagent đã lệch nhau. Chọn?",["Script chép .claude/ mỗi tuần","Mỗi người chép vào ~/.claude/","Gộp vào một CLAUDE.md chung","Plugin có version, phát qua marketplace, bật bằng enabledPlugins"],3,"Đề có chữ 'nhiều repo/nhiều nhóm/phân phối' → plugin."],
+   ['3.2',"Kiểm tra cấu trúc plugin và chạy thử không cần cài bằng lệnh gì?",["claude plugin test; claude --dev","claude plugin validate; claude --plugin-dir ./plugins/x","claude doctor; claude -p","/plugins; /hooks"],1,""]
+  ];
+  const ALL=Q.map(x=>({t:x[0],q:x[1],o:x[2],a:x[3],why:x[4]||''}));
+  const tagColor={'3.1':'c-blu','3.2':'c-org'};
+  const root=document.getElementById('quiz'),sc=document.getElementById('score');
+  function render(){
+    root.innerHTML='';let score=0,done=0;
+    const list=ALL.slice().sort(()=>Math.random()-.5);
+    sc.textContent='Điểm: 0 / '+list.length;
+    list.forEach((it,qi)=>{
+      const d=document.createElement('div');d.className='q';
+      d.innerHTML='<span class="chip '+tagColor[it.t]+'">'+it.t+'</span> <b>Câu '+(qi+1)+'.</b> '+it.q;
+      const why=document.createElement('div');why.className='why';why.textContent='💡 '+(it.why||'Xem lại phần '+it.t+'.');
+      let answered=false;
+      const opts=it.o.map((t,i)=>({t,ok:i===it.a})).sort(()=>Math.random()-.5);
+      const rightIdx=opts.findIndex(x=>x.ok);
+      opts.forEach((op,oi)=>{
+        const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+        b.onclick=()=>{
+          if(answered)return;answered=true;done++;
+          if(oi===rightIdx){b.classList.add('right');score++;}
+          else{b.classList.add('wrong');d.querySelectorAll('.opt')[rightIdx].classList.add('right');}
+          why.style.display='block';
+          const pct=score/list.length;
+          sc.textContent='Điểm: '+score+' / '+list.length+' (đã làm '+done+')'+(done===list.length?(pct>=.85?'  🏆 Sẵn sàng đi thi!':pct>=.65?'  👍 Khá, xem lại câu sai':'  📚 Đọc lại phần bẫy đề'):'');
+        };
+        d.appendChild(b);
+      });
+      d.appendChild(why);root.appendChild(d);
+    });
+  }
+  document.getElementById('qShuffle').onclick=()=>{render();root.scrollIntoView();};
+  render();
+})();
+</script>
+</body>
+</html>
